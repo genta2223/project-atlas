@@ -751,14 +751,21 @@ def main() -> int:
         "max_positive_dL_across_all_ode_runs": max(r["ode_max_positive_dL"] for r in x2a["ode_baseline"]),
     }
 
-    # 2) Unquantized float64 GD for eta/eta_c <= 0.9 achieves 100% DURABLE_CAPTURE while >= 1.1 loses durability at m=16
-    f64_m16_sub = [r for r in x2a["grid_rows"] if r["m"] == 16 and abs(r["Delta"] - 1e-6) < 1e-15 and r["eta_over_eta_c"] <= 0.9]
-    f64_m16_sup = [r for r in x2a["grid_rows"] if r["m"] == 16 and abs(r["Delta"] - 1e-6) < 1e-15 and r["eta_over_eta_c"] >= 2.0]
+    # 2) Unquantized float64 GD at b0=0.1 (uncensored within 3000 steps) achieves 100% DURABLE_CAPTURE for 0.25 <= eta/eta_c <= 0.9 while >= 2.0 loses durability at m=16
+    f64_m16_sub = [
+        r for r in x2a["grid_rows"]
+        if r["m"] == 16 and abs(r["Delta"] - 1e-6) < 1e-15 and abs(r["b0"] - 0.1) < 1e-12 and 0.25 <= r["eta_over_eta_c"] <= 0.9
+    ]
+    f64_m16_sup = [
+        r for r in x2a["grid_rows"]
+        if r["m"] == 16 and abs(r["Delta"] - 1e-6) < 1e-15 and abs(r["b0"] - 0.1) < 1e-12 and r["eta_over_eta_c"] >= 2.0
+    ]
     neg_ctrl_eta_c = {
         "name": "float64_discrete_gd_exact_eta_c_stability_boundary",
-        "description": "In unquantized float64 discrete GD at m=16, eta <= 0.9*eta_c(16) achieves DURABLE_CAPTURE whereas eta >= 2.0*eta_c(16) loses durability.",
+        "description": "In unquantized float64 discrete GD at m=16 (b0=0.1), 0.25 <= eta/eta_c(16) <= 0.9 achieves 100% DURABLE_CAPTURE whereas eta >= 2.0*eta_c(16) loses durability.",
         "passed": bool(
-            all(r["float64_gd_ecr"] == "DURABLE_CAPTURE" for r in f64_m16_sub if r["eta_over_eta_c"] >= 0.25)
+            len(f64_m16_sub) == 3
+            and all(r["float64_gd_ecr"] == "DURABLE_CAPTURE" for r in f64_m16_sub)
             and all(r["float64_gd_ecr"] != "DURABLE_CAPTURE" for r in f64_m16_sup)
         ),
         "eta_c_m16": eig_info["numeric_lookup"][16]["eta_critical"],

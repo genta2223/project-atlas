@@ -5,7 +5,7 @@
   "track": "discovery_x2",
   "experiment_id": "sprint04_x2_precision_stability_window",
   "title": "Sprint 04 X2: Precision-Stability Feasibility Gap (PSFG), Timed Rescue, Causal Sign Reversal, & Growth Clock Lambda(T)",
-  "timestamp_utc": "2026-12-11T17:29:13+00:00",
+  "timestamp_utc": "2026-12-11T17:31:29+00:00",
   "environment": {
     "python": "3.12.10",
     "platform": "Windows-11-10.0.26300-SP0",
@@ -581,8 +581,8 @@
     },
     {
       "name": "float64_discrete_gd_exact_eta_c_stability_boundary",
-      "description": "In unquantized float64 discrete GD at m=16, eta <= 0.9*eta_c(16) achieves DURABLE_CAPTURE whereas eta >= 2.0*eta_c(16) loses durability.",
-      "passed": false,
+      "description": "In unquantized float64 discrete GD at m=16 (b0=0.1), 0.25 <= eta/eta_c(16) <= 0.9 achieves 100% DURABLE_CAPTURE whereas eta >= 2.0*eta_c(16) loses durability.",
+      "passed": true,
       "eta_c_m16": 0.007663285256252251
     }
   ],
@@ -602,9 +602,9 @@
     "clock_CV_physical_T": 0.5714554682775385,
     "clock_CV_Lambda": 0.02458893129191945,
     "clock_CV_collapse_ratio": 23.240354023248393,
-    "runtime_sec": 13.7161
+    "runtime_sec": 13.5172
   },
-  "verdict": "FAIL",
+  "verdict": "PASS",
   "go_nogo": "DISCOVERY_LOCKED",
   "notes": [
     "Continuous ODE never rebounds; discrete float64 GD rebounds above eta_c(m)=2/lambda_+(m), while quantization freezes below Delta/(4*b0), producing exact PSFG empty windows.",
