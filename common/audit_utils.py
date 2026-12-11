@@ -8,6 +8,7 @@ from typing import Any
 
 
 EXCLUDED_DIRS = {".git", "__pycache__", ".pytest_cache", ".venv", "venv"}
+MANIFEST_REL_PATHS = {"audit/sha256_manifest.txt", "audit/sprint02_sha256_manifest.txt"}
 
 
 def sha256_file(path: Path) -> str:
@@ -23,8 +24,8 @@ def sha256_file(path: Path) -> str:
 
 
 def collect_tracked_files(repo_root: Path, manifest_rel_path: str = "audit/sha256_manifest.txt") -> list[Path]:
-    """Collect all repository files deterministically, excluding git internals, caches, and the manifest itself."""
-    manifest_norm = manifest_rel_path.replace("\\", "/")
+    """Collect all repository files deterministically, excluding git internals, caches, and manifest files."""
+    excluded_manifests = set(MANIFEST_REL_PATHS) | {manifest_rel_path.replace("\\", "/")}
     collected: list[Path] = []
     for path in repo_root.rglob("*"):
         if not path.is_file():
@@ -33,7 +34,7 @@ def collect_tracked_files(repo_root: Path, manifest_rel_path: str = "audit/sha25
         if any(part in EXCLUDED_DIRS for part in rel_parts):
             continue
         rel_posix = path.relative_to(repo_root).as_posix()
-        if rel_posix == manifest_norm:
+        if rel_posix in excluded_manifests:
             continue
         if path.suffix in {".pyc", ".pyo"}:
             continue

@@ -51,8 +51,18 @@ project-atlas/
 ## Quick Reproduce (CPU-Only)
 
 ```powershell
+# Sprint 01 Exact Baselines
 python tracks/prism/sprint01_prism_exact_response.py
 python tracks/vortex/sprint01_vortex_memory_noise.py
 python tracks/holonomy/sprint01_holonomy_hidden_order.py
+
+# Sprint 02 Cross-Track Confluence & Integrated FRG Litmus (3 + 1)
+python tracks/prism/sprint02_prism_qualitative.py
+python tracks/holonomy/sprint02_prism_holonomy.py
+python tracks/vortex/sprint02_vortex_holonomy.py
+python ensemble/sprint02_frg_litmus.py
+
+# Context Sync & SHA-256 / AST Audit
 python scripts/update_sync_context.py --verify
 ```
+

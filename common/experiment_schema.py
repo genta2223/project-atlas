@@ -10,8 +10,24 @@ from typing import Any, Mapping
 
 
 SCHEMA_VERSION = "atlas.experiment.v1"
-VALID_TRACKS = ("prism", "vortex", "holonomy", "ensemble")
+VALID_TRACKS = (
+    "prism",
+    "vortex",
+    "holonomy",
+    "prism_holonomy",
+    "vortex_holonomy",
+    "ensemble",
+)
 VALID_VERDICTS = ("PASS", "FAIL", "PARTIAL")
+VALID_GO_NOGO = ("GO", "STRONG GO", "NO-GO", "CONDITIONAL-GO", "PIVOT")
+VALID_FAILURE_TYPES = (
+    "STRUCTURAL",
+    "FINITE_TIME",
+    "FINITE_PRECISION",
+    "NOISE_LIMITED",
+    "OBSERVATION_LIMITED",
+    "SUCCESS",
+)
 
 REQUIRED_TOP_LEVEL_KEYS = (
     "schema_version",
@@ -74,7 +90,7 @@ def validate_experiment_payload(payload: Mapping[str, Any]) -> list[str]:
         errors.append(f"Invalid track: {payload['track']}")
     if payload["verdict"] not in VALID_VERDICTS:
         errors.append(f"Invalid verdict: {payload['verdict']}")
-    if payload["go_nogo"] not in ("GO", "NO-GO", "CONDITIONAL-GO"):
+    if payload["go_nogo"] not in VALID_GO_NOGO:
         errors.append(f"Invalid go_nogo: {payload['go_nogo']}")
 
     if not isinstance(payload["positive_case"], Mapping) or "passed" not in payload["positive_case"]:

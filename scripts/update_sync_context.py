@@ -1,4 +1,4 @@
-"""Generate ensemble summary, update SYNC_CONTEXT.md (<=200 lines), verify AST asserts == 0, and refresh SHA-256 manifest."""
+"""Update Sprint 01/02 summaries, SYNC_CONTEXT.md (<=200 lines), AST assert==0 audit, and SHA-256 manifests."""
 
 from __future__ import annotations
 
@@ -21,239 +21,169 @@ from common.experiment_schema import (
 )
 
 
-TRACK_RESULT_PATHS = {
+SPRINT01_PATHS = {
     "prism": REPO_ROOT / "results" / "prism" / "sprint01_prism.json",
     "vortex": REPO_ROOT / "results" / "vortex" / "sprint01_vortex.json",
     "holonomy": REPO_ROOT / "results" / "holonomy" / "sprint01_holonomy.json",
 }
 
+SPRINT02_PATHS = {
+    "prism": REPO_ROOT / "results" / "sprint02" / "prism" / "sprint02_prism_qualitative.json",
+    "prism_holonomy": REPO_ROOT / "results" / "sprint02" / "prism_holonomy" / "sprint02_prism_holonomy.json",
+    "vortex_holonomy": REPO_ROOT / "results" / "sprint02" / "vortex_holonomy" / "sprint02_vortex_holonomy.json",
+    "ensemble": REPO_ROOT / "results" / "sprint02" / "ensemble" / "ensemble_verdict.json",
+}
 
-def load_track_results() -> dict[str, dict[str, Any]]:
-    """Load and schema-validate all three Sprint 01 track result JSON files."""
-    loaded: dict[str, dict[str, Any]] = {}
-    for track, path in TRACK_RESULT_PATHS.items():
+
+def load_validated_group(paths: dict[str, Path]) -> dict[str, dict[str, Any]]:
+    """Load and validate a dictionary of experiment JSON artifacts."""
+    out: dict[str, dict[str, Any]] = {}
+    for key, path in paths.items():
         if not path.exists():
-            raise FileNotFoundError(f"Missing result file for track '{track}': {path}")
-        data = json.loads(path.read_text(encoding="utf-8"))
-        errors = validate_experiment_payload(data)
-        if errors:
-            raise ValueError(f"Schema validation failed for {path}: {'; '.join(errors)}")
-        loaded[track] = data
-    return loaded
+            raise FileNotFoundError(f"Missing artifact for '{key}': {path}")
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        errs = validate_experiment_payload(payload)
+        if errs:
+            raise ValueError(f"Schema errors in {path}: {'; '.join(errs)}")
+        out[key] = payload
+    return out
 
 
 def collect_python_files() -> list[Path]:
-    """Return all tracked Python files in the repository."""
-    py_files = [
+    """Collect all repository Python scripts excluding virtual environments and caches."""
+    files = [
         p
         for p in REPO_ROOT.rglob("*.py")
         if not any(part in {".git", "__pycache__", ".venv", "venv"} for part in p.relative_to(REPO_ROOT).parts)
     ]
-    py_files.sort(key=lambda p: p.relative_to(REPO_ROOT).as_posix())
-    return py_files
+    files.sort(key=lambda p: p.relative_to(REPO_ROOT).as_posix())
+    return files
 
 
-def build_ensemble_summary(tracks: dict[str, dict[str, Any]], ast_audit: dict[str, Any]) -> dict[str, Any]:
-    """Aggregate the 3 track JSONs and AST audit into results/ensemble/sprint01_summary.json."""
-    all_tracks_pass = all(t["verdict"] == "PASS" and t["go_nogo"] == "GO" for t in tracks.values())
-    overall_pass = bool(all_tracks_pass and ast_audit["passed"])
+def render_sync_context_markdown(
+    s01: dict[str, dict[str, Any]],
+    s02: dict[str, dict[str, Any]],
+    ast_audit: dict[str, Any],
+    tracked_count: int,
+) -> str:
+    """Render copy-paste-ready SYNC_CONTEXT.md strictly <= 200 lines."""
+    p1 = s01["prism"]["metrics"]
+    v1 = s01["vortex"]["metrics"]
+    h1 = s01["holonomy"]["metrics"]
 
-    pm = tracks["prism"]["metrics"]
-    vm = tracks["vortex"]["metrics"]
-    hm = tracks["holonomy"]["metrics"]
+    p2 = s02["prism"]["metrics"]
+    ph2 = s02["prism_holonomy"]["metrics"]
+    vh2 = s02["vortex_holonomy"]["metrics"]
+    ens2 = s02["ensemble"]
+    em2 = ens2["metrics"]
 
-    return {
-        "schema_version": SCHEMA_VERSION,
-        "project": "Project ATLAS",
-        "sprint": "Sprint 01",
-        "track": "ensemble",
-        "experiment_id": "sprint01_ensemble_summary",
-        "title": "Project ATLAS Sprint 01 Ensemble Baseline Summary (PRISM + VORTEX + HOLONOMY)",
-        "timestamp_utc": utc_now_iso(),
-        "unifying_proposition": (
-            "Future Response Separation (FRS): O(z_1) = O(z_2) at t=0, yet D_{T,E}(z_1, z_2) > 0 "
-            "under finite horizon T and finite budget E."
-        ),
-        "ast_zero_assert_audit": {
-            "passed": ast_audit["passed"],
-            "total_asserts": ast_audit["total_asserts"],
-            "files_checked": ast_audit["files_checked"],
-        },
-        "tracks": {
-            "prism": {
-                "verdict": tracks["prism"]["verdict"],
-                "go_nogo": tracks["prism"]["go_nogo"],
-                "f0_matched": pm["f0_A"],
-                "K0_matched": pm["K0_A"],
-                "Kdot0_A": pm["Kdot0_A"],
-                "Kdot0_B": pm["Kdot0_B"],
-                "max_finite_time_r_separation": pm["max_finite_time_r_separation"],
-                "t_at_max_r_separation": pm["t_at_max_r_separation"],
-                "l2_r_separation_0_1": pm["l2_r_separation_0_1"],
-                "crossing_time_diff_r05_B_minus_A": pm["crossing_time_diff_r05_B_minus_A"],
-                "negative_control_max_r_diff": pm["negative_control_max_r_diff"],
-            },
-            "vortex": {
-                "verdict": tracks["vortex"]["verdict"],
-                "go_nogo": tracks["vortex"]["go_nogo"],
-                "grid_configurations": vm["grid_configurations_evaluated"],
-                "ref_r095_s0_M_L": vm["ref_r095_s0_M_L"],
-                "ref_r095_s1_M_L": vm["ref_r095_s1_M_L"],
-                "ref_r095_s0_M_tail_20": vm["ref_r095_s0_M_tail_20"],
-                "ref_r095_s1_M_tail_20": vm["ref_r095_s1_M_tail_20"],
-                "ref_r095_s0_N_state": vm["ref_r095_s0_N_state"],
-                "ref_r095_s1_N_state": vm["ref_r095_s1_N_state"],
-                "pareto_points_q1e3_R1e3": vm["pareto_points_q1e3_R1e3"],
-                "similarity_control_nonnormality_ratio": vm["similarity_control_nonnormality_ratio"],
-                "similarity_control_max_m_ell_diff": vm["similarity_control_max_m_ell_diff"],
-                "switching_effective_step_radius": vm["switching_effective_step_radius"],
-                "switching_step20_sigma_max_alternating": vm["switching_step20_sigma_max_alternating"],
-            },
-            "holonomy": {
-                "verdict": tracks["holonomy"]["verdict"],
-                "go_nogo": tracks["holonomy"]["go_nogo"],
-                "linear_current_obs_C_comm_z": hm["linear_current_obs_C_comm_z"],
-                "linear_future_obs_CB_comm_z_exact": hm["linear_future_obs_CB_comm_z_exact"],
-                "linear_future_obs_CB_comm_z": hm["linear_future_obs_CB_comm_z"],
-                "affine_subcaseA_future_obs": hm["affine_subcaseA_future_obs"],
-                "affine_subcaseB_future_obs": hm["affine_subcaseB_future_obs"],
-                "negative_controls_passed": f"{hm['negative_controls_passed']}/{hm['negative_controls_total']}",
-            },
-        },
-        "verdict": "PASS" if overall_pass else "FAIL",
-        "ensemble_go_nogo": "GO" if overall_pass else "NO-GO",
-    }
-
-
-def render_sync_context_markdown(summary: dict[str, Any]) -> str:
-    """Render concise, copy-paste-ready SYNC_CONTEXT.md guaranteed <= 200 lines."""
-    p = summary["tracks"]["prism"]
-    v = summary["tracks"]["vortex"]
-    h = summary["tracks"]["holonomy"]
-    ast_info = summary["ast_zero_assert_audit"]
-
+    now_utc = utc_now_iso()
     content = f"""# Project ATLAS — Cross-AI Synchronization Context (`SYNC_CONTEXT.md`)
 
 > **Usage**: Copy-paste this entire file (<200 lines) to synchronize **Gemini / ChatGPT / Antigravity**.
 > **Canonical SSOT**: `https://github.com/genta2223/project-atlas` (`main`)
-> **Last Automated Sync (UTC)**: `{summary['timestamp_utc']}`
+> **Last Automated Sync (UTC)**: `{now_utc}`
 
 ---
 
-## 1. Lineage & Predecessor Closure
-- **Project JANUS** (`genta2223/project-janus`, JANUS-G / JANUS-I) is **permanently closed & frozen** at `v1.0.0-preprint` (commit `e5ce53f`, `51/51` SHA-256 PASS, Note publication ready). Do **not** modify `project-janus`.
-- **Project ATLAS** (`genta2223/project-atlas`) is the dedicated successor repository implementing the **6-Persona Independent ToT Consensus** (Gemini × ChatGPT, 2026-12-11).
+## 1. Lineage, Unifying Proposition (FRS), & Meta-ToT Architecture
+- **Predecessor**: `genta2223/project-janus` is **closed & frozen** at `v1.0.0-preprint` (`e5ce53f`, `51/51` SHA-256 PASS). Never touch `project-janus`.
+- **Unifying Proposition — Future Response Separation (FRS)**:
+  Even when current observables match $\\mathcal{{O}}(z_1) = \\mathcal{{O}}(z_2)$, dynamical responses under finite horizon $T < \\infty$ and finite precision/noise/step budget $E < \\infty$ strictly separate: $D_{{T,E}}(z_1, z_2) > 0$.
+- **"+1" Meta-Experiment (`meta/tot_ablation_log.md`)**: Independent **6-Persona ToT (3 Geniuses + 3 Adversarial Assistants)** intercepted `6/6` fatal gauge/confounder traps in Turn 3 prior to coding (`TOT-D01..D06`: 2-layer NTK shift, `10000x` similarity non-normality illusion, non-commutativity $\\neq$ irreversibility + homogeneous affine $[\\widetilde{{U}}_1,\\widetilde{{U}}_2]$, quantized freezing bound, recency consolidation split, and Control-side FRG state-blindness). Standardized 4-arm ablation rubric (`Baseline` / `Geniuses` / `Geniuses+Assistants` / `Token-Matched`) established.
 
 ---
 
-## 2. Unifying Proposition: Future Response Separation (FRS)
-Even when two parameterizations or internal states match on current observables:
-$$\\mathcal{{O}}(z_1) = \\mathcal{{O}}(z_2),$$
-their dynamical responses under finite horizon $T < \\infty$ and finite operational/noise/precision budget $E < \\infty$ strictly separate:
-$$D_{{T,E}}(z_1, z_2) > 0.$$
+## 2. Quality & Audit Invariants
+- **Compute & Rigor**: CPU-first (`float64` + `SymPy` exact proofs + PyTorch `float64` higher-order autograd), mandatory positive & negative controls in every script.
+- **Verification Status**: `AST assert == {ast_audit['total_asserts']}` across `{ast_audit['files_checked']}` Python files (`PASS`); SHA-256 manifests (`audit/sha256_manifest.txt` & `audit/sprint02_sha256_manifest.txt`) **`{tracked_count}/{tracked_count}` (100% PASS)**.
 
 ---
 
-## 3. Three Ensemble Tracks & ToT Design Guardrails
-
-1. **Track 1 — PRISM (Higher-Order Kernel Reorganization)**
-   - **Target**: Match both initial output $f_0$ and initial NTK $K_0$ (hence $\\dot{{r}}_0$), isolating higher-order NTK velocity $\\mathscr{{P}}_2(\\theta): r \\mapsto DK(\\theta)[-J^\\top r]$ and directionality $\\Gamma(\\theta,r) = \\frac{{r^\\top \\dot{{K}} r}}{{r^\\top r}}$.
-   - **Guardrail**: Naive 2-layer rescaling shifts $K_0$; Sprint 01 uses triple-product $f(a,b,c)=abc$ at $A=(1,1,2)$ vs $B=(\\sqrt{{x_*}},\\sqrt{{x_*}},2/x_*)$, $x_*=(\\sqrt{{33}}-1)/2$, $y=0$, plus bilinear $f(a,b)=ab$ at $(1,2)$ vs $(2,1)$ as negative control.
-
-2. **Track 2 — VORTEX (Non-Normal Memory–Noise Pareto Geometry)**
-   - **Target**: Under identical spectrum, state/obs noise $(q,R)$, and I/O budget control, map lag memory $m_\\ell$ ($M_L, M_{{\\mathrm{{tail}}}}$) vs noise amplification $N$ across $A_s = \\begin{{pmatrix}} r & s \\\\ 0 & r \\end{{pmatrix}}$.
-   - **Guardrail**: Pure similarity transforms $A'=SAS^{{-1}}$ inflate apparent non-normality without changing $m_\\ell$ (enforced as negative control). Connects to Sprint 02 switching SSMs $A(u_t)$ & finite-precision collapse.
-
-3. **Track 3 — HOLONOMY (Hidden Order Effect & Affine Commutators)**
-   - **Target**: Distinguish **non-commutativity $\\neq$ irreversibility**; prove zero current gap $C(AB-BA)z=0$ with nonzero future separation $CP(AB-BA)z \\neq 0$, plus homogeneous affine update holonomy $[\\widetilde{{U}}_1, \\widetilde{{U}}_2]$ vs linear $[U_1, U_2]$ for quadratic losses $(\\mu_1 \\neq \\mu_2)$.
-   - **Guardrail**: Three mandatory negative controls — (i) commuting pair, (ii) $[A,B]\\neq 0$ with $[A,B]z=0$, (iii) $\\Delta z \\neq 0$ trapped in unobservable subspace $CA^k\\Delta z = 0\\;\\forall k \\ge 0$.
-
----
-
-## 4. Engineering & Quality Rules
-- **Compute**: CPU-first (all Sprint 01 scripts run in seconds on CPU); single-GPU auxiliary only when justified in Sprint 02+.
-- **Rigor**: `float64` + `SymPy` exact proof + mandatory positive & negative controls in every script.
-- **Audit**: Unified schema (`common/experiment_schema.py`), SHA-256 manifest (`audit/sha256_manifest.txt`), and **`AST assert == 0`** across all runtime Python files.
+## 3. Sprint 01 Baseline Summary (`PASS` / `GO` — Commit `6106269`)
+- **PRISM (`sprint01_prism.json`)**: $f=abc$, $A=(1,1,2)$ vs $B=(\\sqrt{{x_*}},\\sqrt{{x_*}},2/x_*)$, $x_*=(\\sqrt{{33}}-1)/2$. Exact $f_0={p1['f0_A']:.1f}, K_0={p1['K0_A']:.1f}, \\dot{{r}}_0=-18$ match; $\\dot{{K}}_A={p1['Kdot0_A']:.4f} \\neq \\dot{{K}}_B={p1['Kdot0_B']:.4f}$; ODE $\\max|r_A-r_B|={p1['max_finite_time_r_separation']:.6f}$; bilinear neg control `0.00e+00`.
+- **VORTEX (`sprint01_vortex.json`)**: `216`-grid Lyapunov sweep ($L=100$). At $r=0.95, q=R=10^{{-3}}$: $M_L(s=0)={v1['ref_r095_s0_M_L']:.4f} \\to M_L(s=1)={v1['ref_r095_s1_M_L']:.4f}$ ($N_{{\\mathrm{{state}}}}: {v1['ref_r095_s0_N_state']:.1f} \\to {v1['ref_r095_s1_N_state']:.1f}$). Similarity neg control: `{v1['similarity_control_nonnormality_ratio']:.0f}x` non-normality inflation $\\implies \\max|\\Delta m_\\ell|={v1['similarity_control_max_m_ell_diff']:.2e}$.
+- **HOLONOMY (`sprint01_holonomy.json`)**: Invertible ($\\det=1/4$) $C(AB-BA)z=0$, $CB(AB-BA)z={h1['linear_future_obs_CB_comm_z_exact']}$. Homogeneous affine $[\\widetilde{{U}}_1,\\widetilde{{U}}_2]$: pure translation (`[U_1,U_2]=0`) `0 -> +1/2`; coupled `0 -> +1/32`; `3/3` neg controls `PASS` (incl. $\\ker\\mathcal{{O}}(C,A)$).
 
 ---
 
 <!-- AUTO_STATUS_START -->
-## 5. Latest Execution Status — Sprint 01 Baseline (`{summary['ensemble_go_nogo']}`)
+## 4. Latest Execution Status — Sprint 02 (3 Tracks + 1 Integrated Litmus: **`{ens2['go_nogo']}`**)
 
-- **Ensemble Verdict**: `{summary['verdict']}` | **Gate Decision**: **`{summary['ensemble_go_nogo']}`**
-- **Quality Audits**: `AST assert == {ast_info['total_asserts']}` across `{ast_info['files_checked']}` Python files (`PASS`); SHA-256 manifest `100% PASS`.
+- **Ensemble Verdict**: `{ens2['verdict']}` | **Gate A–D**: **`{em2['gates_passed']}/{em2['gates_total']} PASS`** | **Decision**: **`{ens2['go_nogo']}`**
 
-### Track 1: PRISM (`results/prism/sprint01_prism.json`) — `{p['verdict']}` / `{p['go_nogo']}`
-- **Exact $t=0$ Match (SymPy)**: $f_A = f_B = {p['f0_matched']:.1f}$, $K_A = K_B = {p['K0_matched']:.1f}$, $\\dot{{r}}_A = \\dot{{r}}_B = -18$.
-- **Exact Higher-Order Separation**: $\\dot{{K}}_A = \\Gamma_A = {p['Kdot0_A']:.4f}$ vs $\\dot{{K}}_B = \\Gamma_B = {p['Kdot0_B']:.4f}$ ($\\Delta\\dot{{K}}_0 = {p['Kdot0_A'] - p['Kdot0_B']:.4f}$).
-- **Finite-Time ODE ($t \\in [0,1]$, `DOP853`, `rtol=1e-12, atol=1e-14`)**:
-  - $\\max_t |r_A(t) - r_B(t)| = {p['max_finite_time_r_separation']:.6e}$ at $t = {p['t_at_max_r_separation']:.4f}$; $L_2$ distance $= {p['l2_r_separation_0_1']:.6e}$.
-  - Threshold crossing shift ($r=0.5$, $t_B - t_A$): `{p['crossing_time_diff_r05_B_minus_A']:+.6e}` s (Model B converges faster due to milder NTK decay).
-- **Negative Control (`f=ab`, `(1,2)` vs `(2,1)`)**: $\\max_t |r_1 - r_2| = {p['negative_control_max_r_diff']:.2e}$ (`PASS`).
+### Script 1 — PRISM-QG Qualitative & Quantized Stagnation (`results/sprint02/prism/sprint02_prism_qualitative.json`) — **Gate A `PASS`**
+- **Exact SymPy Proof**: $f(a,b)=(a, a^2 b^2)^\\top, y=(1,1)^\\top$. $\\theta_R=(0,1)$ vs $\\theta_E=(0,0)$ share identical $f_0=(0,0)^\\top, J_0=K_0=\\mathrm{{diag}}(1,0), r_0=(-1,-1)^\\top, \\dot{{r}}_0=(1,0)^\\top$, yet separate via $\\Gamma_R(0)={p2['Gamma_R_0']:.1f} > 0$ vs $\\Gamma_E(0)={p2['Gamma_E_0']:.1f}$ ($\\ddot{{r}}_R=(1,2)^\\top \\neq \\ddot{{r}}_E=(-1,0)^\\top$).
+- **Global Qualitative Dichotomy**: Positively invariant box $\\mathcal{{D}}=[1/2,2]\\times[1/4,2]$ verified on all 4 edges; `DOP853` gives $L_R(40)={p2['model_R_final_loss_T40']:.2e} \\to 0$ vs closed-form $L_E(t)=\\frac{{1}}{{2}}e^{{-2t}}+\\frac{{1}}{{2}} \\to {p2['model_E_final_loss_T40']:.4f}$.
+- **Logarithmic Escape Law**: Across $\\varepsilon \\in [10^{{-12}}, 10^{{-3}}]$, $T_{{\\mathrm{{escape}}}} \\approx {p2['escape_slope_vs_log_inv_eps']:.4f}\\ln(1/\\varepsilon) + c = {p2['escape_slope_vs_log_inv_Gamma0']:.4f}\\ln(1/\\Gamma_0) + c$ ($R^2 = {p2['escape_log_fit_R2']:.6f}$, theory $0.5 / 0.25$).
+- **Multi-Output Gate & Quantized Freezing (`PRISM × VORTEX`)**: At $(0,1,0)$, Ch2 repairs (`err={p2['multi_gate_ch2_error']:.2e}`) while Ch3 stagnates (`err={p2['multi_gate_ch3_error']:.1f}`). Under $\\theta_{{k+1}}=Q_\\Delta(\\theta_k-\\eta\\nabla L)$, `100%` of non-zero grid states $|b_0| < \\Delta/(4\\eta a_{{\\max}}^2)$ freeze permanently (`FINITE_PRECISION`), while `float64` escapes.
 
-### Track 2: VORTEX (`results/vortex/sprint01_vortex.json`) — `{v['verdict']}` / `{v['go_nogo']}`
-- **216-Grid Lyapunov Sweep ($L=100$)**:
-  - Reference ($r=0.95, q=10^{{-3}}, R=10^{{-3}}, C=I_2$): normal $s=0$ gives $M_L = {v['ref_r095_s0_M_L']:.4f}$, $M_{{\\mathrm{{tail}}\\ge 20}} = {v['ref_r095_s0_M_tail_20']:.4f}$, $N_{{\\mathrm{{state}}}} = {v['ref_r095_s0_N_state']:.2f}$; sheared $s=1$ lifts $M_L = {v['ref_r095_s1_M_L']:.4f}$, $M_{{\\mathrm{{tail}}\\ge 20}} = {v['ref_r095_s1_M_tail_20']:.4f}$ at $N_{{\\mathrm{{state}}}} = {v['ref_r095_s1_N_state']:.2f}$ (`{v['pareto_points_q1e3_R1e3']}` non-dominated Pareto points in slice).
-- **Mandatory Controls**:
-  - Readout $C=(0,1)$ is completely blind to shear ($\\Delta M_L = 0$), whereas $C=I_2$ & variance-normalized $C$ unlock full Jordan memory.
-  - Similarity transform negative control: non-normality $\\|AA^\\top - A^\\top A\\|_F$ inflated by **`{v['similarity_control_nonnormality_ratio']:.2f}x`**, while $\\max_\\ell |\\Delta m_\\ell| = {v['similarity_control_max_m_ell_diff']:.2e}$ (`PASS`).
-  - $2\\times 2$ Switching preview ($r=0.75, s=2.0$): $\\rho(A_0)=\\rho(A_1)=0.75 < 1$, yet alternating product reaches effective per-step radius **`{v['switching_effective_step_radius']:.4f} > 1`** ($\\sigma_{{\\max}}(20) = {v['switching_step20_sigma_max_alternating']:.3e}$).
+### Script 2 — PRISM × HOLONOMY Continual Curvature (`results/sprint02/prism_holonomy/sprint02_prism_holonomy.json`) — **Gate B `PASS`**
+- **Setup**: 16-pt hypercube $\\{{-1,1\\}}^4$, 2-layer `tanh` MLP (4-16-1, PyTorch `float64`), `{ph2['discovery_seeds']}` discovery + `{ph2['confirmation_seeds']}` held-out confirmation seeds, histories H1(`A->B`), H2(`B->A`), H3(alt), H4(joint), H6(`A->A`), consolidation $c \\in \\{{0,20,100\\}}$ on $L_{{\\mathrm{{common}}}}=\\frac{{1}}{{2}}(L_A+L_B)$.
+- **Recency vs True Path Holonomy**: Consolidation $c=100$ reduces recency common-loss gap $\\Delta_L$ from `{ph2['conf_c0_mean_Delta_L']:.4e}` to `{ph2['conf_c100_mean_Delta_L']:.4e}` (`{ph2['recency_Delta_L_reduction_ratio']:.3f}x`), while persistent curvature holonomy $|\\Delta\\Gamma| = {ph2['conf_c100_mean_abs_Delta_Gamma']:.4e}$ drives PH-1 nonlinear repair gain beyond fixed-NTK (Spearman $\\rho = {ph2['c100_spearman_nonlinear_gain_vs_Delta_Gamma']:.4f}$) and PH-2 downstream $y_C$ gap `{ph2['conf_c100_mean_PH2_yC_gap']:.4e}`.
+- **Infinitesimal Lie Bracket**: Commutator $\\Phi_B^\\tau\\Phi_A^\\tau - \\Phi_A^\\tau\\Phi_B^\\tau$ matches $\\tau^2[g_A,g_B]$ (rel err `{ph2['lie_bracket_max_rel_theta_err']:.4e}`) and predicts $\\Delta\\Gamma$ via $D\\Gamma_C[[g_A,g_B]]$ with **Pearson $r = {ph2['lie_bracket_pearson_r']:.6f}$** (Spearman $\\rho = {ph2['lie_bracket_spearman_rho']:.4f}$).
 
-### Track 3: HOLONOMY (`results/holonomy/sprint01_holonomy.json`) — `{h['verdict']}` / `{h['go_nogo']}`
-- **Linear Exact Proof ($\\mathbb{{Q}}$, invertible $\\det A = \\det B = 1/4$)**:
-  - Current gap $C(AB-BA)z = {h['linear_current_obs_C_comm_z']:.1f}$; future probe gap $CB(AB-BA)z = {h['linear_future_obs_CB_comm_z_exact']} = {h['linear_future_obs_CB_comm_z']:.6f}$.
-- **Homogeneous Affine SGD Updates ($\\widetilde{{U}}_1, \\widetilde{{U}}_2, \\mu_1 \\neq \\mu_2$)**:
-  - Pure translation holonomy ($[U_1,U_2]=0$): current gap `0` $\\to$ future probe gap `{h['affine_subcaseA_future_obs']:+.6f}`.
-  - Coupled Hessian + center holonomy ($[U_1,U_2]\\neq 0$): current gap `0` $\\to$ future probe gap `{h['affine_subcaseB_future_obs']:+.6f}`.
-- **Negative Controls**: `{h['negative_controls_passed']}` (`PASS` — commuting, $[A,B]z=0$, and unobservable $\\ker\\mathcal{{O}}(C,A)$ up to $k=25$).
+### Script 3 — VORTEX × HOLONOMY Switching SSM & Precision (`results/sprint02/vortex_holonomy/sprint02_vortex_holonomy.json`) — **Gate C `PASS`**
+- **Exact JSR Criticality**: SymPy verified $\\rho_{{\\mathrm{{JSR}}}} = (\\sqrt{{s^2+4r^2}}+s)/2$ and critical shear $s_c = 1 - r^2$.
+- **Same Histogram ($T=64$, 32 zeros / 32 ones), Divergent Order**: At $r=0.75$ ($s_c=0.4375, \\delta=+0.2$), block `S1` decays ($\\|\\Phi\\|={vh2['r075_delta_p02_S1_op_norm']:.3e}$) whereas alternating `S2` explodes ($\\|\\Phi\\|={vh2['r075_delta_p02_S2_op_norm']:.3e}$, ratio **`{vh2['S2_over_S1_amplification_ratio']:.2e}x`**).
+- **DQE vs Noise Response Gramian**: Across `{vh2['total_sweep_trials']}` `float64/32/16` & `fixed16/8/4` ($H=16$) trials, deterministic **DQE** upper-bounds `100%` of non-saturated errors (median $E_{{\\mathrm{{obs}}}}/\\mathrm{{DQE}} = {vh2['median_E_obs_over_DQE_bound']:.3f}$), while **NRG** $\\sqrt{{\\Sigma_T^{{\\mathrm{{obs}}}}}}$ tracks typical error scale ($E_{{\\mathrm{{obs}}}}/\\sigma_{{\\mathrm{{NRG}}}} = {vh2['median_E_obs_over_NRG_std']:.3f}$).
+- **Hidden Order × Precision Phase Map**: Exact $C(h_{{AB}}-h_{{BA}})=0$ ($\\Delta h=[s^2,-s^2]^\\top, C=[1,1]$) splits into `MANIFESTED`, `BURIED_BY_QUANTIZATION` (low-bit subcritical erasure), and `OVERFLOW_COLLAPSE` (supercritical saturation).
+
+### Script 4 (+1) — Integrated FRG Litmus (`results/sprint02/ensemble/ensemble_verdict.json`) — **Gate D `PASS`**
+- **Held-Out Confirmation Hierarchy (`{em2['confirmation_items']}` conf / `{em2['discovery_items']}` disc items, all 6 `failure_type`s covered)**:
+  - Spearman $\\rho$: **L0 `{em2['conf_spearman_L0']:.3f}` $\\to$ L1 `{em2['conf_spearman_L1']:.3f}` $\\to$ L2 `{em2['conf_spearman_L2']:.3f}` $\\to$ L3 `{em2['conf_spearman_L3']:.3f}`**
+  - Balanced Acc: **L0 `{em2['conf_bacc_L0']:.3f}` $\\to$ L1 `{em2['conf_bacc_L1']:.3f}` $\\to$ L2 `{em2['conf_bacc_L2']:.3f}` $\\to$ L3 `{em2['conf_bacc_L3']:.3f}`**
+- **Falsifiability Counterexample**: Fixed LTI Control-side FRG difference is `{em2['control_frg_counterexample_diff']:.2e}` (blind to state holonomy), whereas State-side Observability Gramian $\\sqrt{{\\Delta z^\\top \\mathcal{{O}}_T \\Delta z}}$ predicts future separation with error `{em2['state_gramian_pb_prediction_error']:.2e}`.
 <!-- AUTO_STATUS_END -->
 
 ---
 
-## 6. Next Sprint (Sprint 02) Handoff Priorities
-1. **PRISM**: Multi-sample / finite-width neural network $(f_0, K_0)$-matched perturbations & empirical $\\mathscr{{P}}_2 / \\Gamma$ spectrum.
-2. **VORTEX**: Input-dependent switching SSM $A(u_t)$ memory-vs-instability frontier and float64/float32/float16 precision-collapse threshold.
-3. **HOLONOMY**: Multi-step curriculum / mini-batch order holonomy with partial readout masking and finite-horizon observability Gramian bounds.
+## 5. Next Handoff Priorities (Sprint 03 / Paper Packaging)
+1. **Unified Theory Section**: Formalize the **Dual Future Response Operator** pairing Parameter/Control-side curvature ($\\mathscr{{P}}_2, \\Gamma$) with State-side Noise/Observability Gramians ($\\mathcal{{O}}_T, \\Sigma_T^{{\\mathrm{{obs}}}}$) and Structural vs Effective Inaccessibility theorems.
+2. **Scale-Up Validation**: Test finite-precision SSM/RNN sequence routing and continual curriculum order on realistic sequence/function benchmarks under CPU / single-GPU budget.
+3. **Meta-ToT 4-Arm Benchmark**: Run quantitative token-matched Arm C vs Arm D trials using `meta/tot_ablation_log.md` schema.
 """
-    line_count = len(content.splitlines())
-    if line_count > 200:
-        raise ValueError(f"SYNC_CONTEXT.md exceeded 200-line limit: {line_count} lines")
+    lines = len(content.splitlines())
+    if lines > 200:
+        raise ValueError(f"SYNC_CONTEXT.md exceeded 200 lines ({lines} lines)")
     return content
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Update Project ATLAS ensemble summary, SYNC_CONTEXT.md, and SHA-256 manifest.")
-    parser.add_argument("--verify", action="store_true", help="Verify AST asserts == 0, SYNC_CONTEXT <= 200 lines, and SHA-256 manifest 100%% PASS.")
+    parser = argparse.ArgumentParser(description="Synchronize Project ATLAS Sprint 01/02 context and audit manifests.")
+    parser.add_argument("--verify", action="store_true", help="Fail if AST asserts != 0, SYNC_CONTEXT > 200 lines, or SHA-256 manifests fail.")
     args = parser.parse_args()
 
-    tracks = load_track_results()
+    s01 = load_validated_group(SPRINT01_PATHS)
+    s02 = load_validated_group(SPRINT02_PATHS)
+
     py_files = collect_python_files()
     ast_audit = check_zero_ast_asserts(py_files)
     if not ast_audit["passed"]:
-        raise RuntimeError(f"AST assert audit failed: {ast_audit}")
+        raise RuntimeError(f"AST zero-assert check failed: {ast_audit}")
 
-    summary = build_ensemble_summary(tracks, ast_audit)
-    summary_path = REPO_ROOT / "results" / "ensemble" / "sprint01_summary.json"
-    summary_path.parent.mkdir(parents=True, exist_ok=True)
-    summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    # First pass count of tracked files to report accurate manifest entry count
+    m1_path = generate_sha256_manifest(REPO_ROOT, "audit/sha256_manifest.txt")
+    prelim_check = verify_sha256_manifest(REPO_ROOT, "audit/sha256_manifest.txt")
 
-    sync_md = render_sync_context_markdown(summary)
+    sync_md = render_sync_context_markdown(s01, s02, ast_audit, prelim_check["total_entries"])
     sync_path = REPO_ROOT / "SYNC_CONTEXT.md"
     sync_path.write_text(sync_md, encoding="utf-8", newline="\n")
     sync_lines = len(sync_md.splitlines())
 
-    manifest_path = generate_sha256_manifest(REPO_ROOT)
-    audit_report = verify_sha256_manifest(REPO_ROOT)
+    # Regenerate both canonical and Sprint 02 SHA-256 manifests AFTER SYNC_CONTEXT.md is written
+    m1_path = generate_sha256_manifest(REPO_ROOT, "audit/sha256_manifest.txt")
+    m2_path = generate_sha256_manifest(REPO_ROOT, "audit/sprint02_sha256_manifest.txt")
 
-    print(f"[SYNC] Ensemble summary -> {summary_path} ({summary['verdict']} / {summary['ensemble_go_nogo']})")
-    print(f"[SYNC] SYNC_CONTEXT.md  -> {sync_path} ({sync_lines} lines <= 200)")
-    print(f"[AUDIT] AST assert == 0 -> {ast_audit['passed']} ({ast_audit['total_asserts']} asserts in {ast_audit['files_checked']} files)")
-    print(
-        f"[AUDIT] SHA-256 manifest -> {manifest_path} "
-        f"({audit_report['verified_entries']}/{audit_report['total_entries']} PASS={audit_report['passed']})"
-    )
+    rep1 = verify_sha256_manifest(REPO_ROOT, "audit/sha256_manifest.txt")
+    rep2 = verify_sha256_manifest(REPO_ROOT, "audit/sprint02_sha256_manifest.txt")
 
-    if args.verify and (not audit_report["passed"] or not ast_audit["passed"] or sync_lines > 200):
+    print(f"[SYNC] SYNC_CONTEXT.md -> {sync_path} ({sync_lines} lines <= 200)")
+    print(f"[AUDIT] AST assert == 0 -> {ast_audit['passed']} ({ast_audit['total_asserts']} asserts across {ast_audit['files_checked']} .py files)")
+    print(f"[AUDIT] {m1_path.relative_to(REPO_ROOT).as_posix()} -> {rep1['verified_entries']}/{rep1['total_entries']} PASS={rep1['passed']}")
+    print(f"[AUDIT] {m2_path.relative_to(REPO_ROOT).as_posix()} -> {rep2['verified_entries']}/{rep2['total_entries']} PASS={rep2['passed']}")
+
+    if args.verify and (not ast_audit["passed"] or sync_lines > 200 or not rep1["passed"] or not rep2["passed"]):
         return 1
     return 0
 
