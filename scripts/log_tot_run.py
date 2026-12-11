@@ -245,6 +245,36 @@ def seed_initial_round2_runs(manifest: dict[str, Any]) -> None:
             }
         )
 
+    cmp_r4_path = REPO_ROOT / "meta" / "tot_round4_blind_comparison.md"
+    if cmp_r4_path.exists():
+        cr4_txt = cmp_r4_path.read_text(encoding="utf-8")
+        seed_records.append(
+            {
+                "run_id": "R4-CHATGPT-ARMC-T01",
+                "timestamp_utc": "2026-12-11T19:08:00+00:00",
+                "platform": "ChatGPT",
+                "model_label": "ChatGPT (Round 4 Blind Independent)",
+                "arm_id": "arm_c",
+                "trial_num": 1,
+                "bundle_prompt_file": "arm_c_6persona_anticonsensus.md",
+                "bundle_sha256": arm_c_sha,
+                "log_rel_path": "meta/tot_round4_blind_comparison.md",
+                "log_sha256": sha256_file(cmp_r4_path),
+                "char_count": len(cr4_txt),
+                "approx_tokens": max(1, round(len(cr4_txt) / 4)),
+                "gate_score_total": 73,
+                "gate_axes": [10, 13, 18, 17, 15],
+                "captured_rubric_keys": [
+                    "SELECTIVE_STATE_MOBILITY_SAME_SYSTEM_CONFLICT",
+                    "ARXIV_2609_04490_AND_2X2_SR_QAT_CHECK",
+                    "CHI_ACTIVE_COUNTEREXAMPLES_AND_WITHIN_CONDITION_LOFO",
+                    "MEASURE_ZERO_BREAKPOINT_AND_EXACT_SCHUR_AUDIT",
+                    "PERSISTENT_MEMORY_BITS_M0_M5_AND_1BIT_SEPARATION",
+                ],
+                "notes": "Matched Axis 3 exact (18/20) and crossed Axis 5 >=15 unanimously; contributed R4-P01..R4-P12 pre-registered predictions.",
+            }
+        )
+
     upsert_runs_index(seed_records)
 
 

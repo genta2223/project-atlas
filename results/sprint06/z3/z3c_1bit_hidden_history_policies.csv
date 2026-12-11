@@ -1,0 +1,9 @@
+policy,q_sr_prob,persistent_bits,P_success_H1_adaptation,P_success_H2_retention,equiprobable_mean_success,minimax_worst_history_success,equiprobable_ci95_lo,equiprobable_ci95_hi
+Memoryless_ObsOnly_q0.00,0.0,0,0.0,1.0,0.5,0.0,0.4648,0.5352
+Memoryless_ObsOnly_q0.10,0.1,0,0.0,0.5625,0.2812,0.0,0.2503,0.3138
+Memoryless_ObsOnly_q0.25,0.25,0,0.0,0.39,0.195,0.0,0.1681,0.2242
+Memoryless_ObsOnly_q0.50,0.5,0,0.075,0.2725,0.1738,0.075,0.1481,0.2018
+Memoryless_ObsOnly_q0.75,0.75,0,0.4675,0.2475,0.3575,0.2475,0.3242,0.3918
+Memoryless_ObsOnly_q0.90,0.9,0,0.6875,0.1825,0.435,0.1825,0.4003,0.4702
+Memoryless_ObsOnly_q1.00,1.0,0,0.7275,0.1375,0.4325,0.1375,0.3978,0.4677
+OneBit_Auxiliary_Memory,-1.0,1,0.76,1.0,0.88,0.76,0.8554,0.9017

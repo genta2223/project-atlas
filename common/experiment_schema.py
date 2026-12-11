@@ -26,6 +26,9 @@ VALID_TRACKS = (
     "discovery_y1",
     "discovery_y2",
     "discovery_y3",
+    "discovery_z1",
+    "discovery_z2",
+    "discovery_z3",
 )
 VALID_VERDICTS = ("PASS", "FAIL", "PARTIAL", "DISCOVERY_LOGGED")
 VALID_GO_NOGO = ("GO", "STRONG GO", "NO-GO", "CONDITIONAL-GO", "PIVOT", "DISCOVERY_LOCKED")

@@ -1,0 +1,431 @@
+{
+  "schema_version": "atlas.experiment.v1",
+  "project": "Project ATLAS",
+  "sprint": "Sprint 06 (Pure Discovery)",
+  "track": "discovery_z3",
+  "experiment_id": "sprint06_z3_control_information_memory",
+  "title": "Sprint 06 Z3: Pointwise/Schur PSFG Audit, Pure-BF16 Auxiliary Memory Bit Hierarchy (M0-M5), & 1-Bit Hidden History",
+  "timestamp_utc": "2026-12-11T19:48:02+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "CPU",
+    "numpy": "2.5.5",
+    "sympy": "1.14.0",
+    "torch": "2.15.0+cpu"
+  },
+  "precision": "float64 + SymPy exact + strict layer-by-layer IEEE bfloat16 + 1-bit/8-bit/16-bit auxiliary states",
+  "unifying_proposition": "Future Response Separation (FRS): Even when current observables match O(z_1) = O(z_2), future response distance under finite horizon T and finite budget E separates: D_{T,E}(z_1, z_2) > 0.",
+  "positive_case": {
+    "name": "Exact_PSFG_Pointwise_Schur_Audit_BF16_Memory_Bit_Hierarchy_And_1Bit_Separation",
+    "description": "Certifies pointwise + interval PSFG impossibility and exact Schur C3 ceiling, maps M0..M5 persistent auxiliary memory bits with FP64-subtracted Delta P_L on 8D & Z_17 pure-BF16 MLPs, and proves 1-bit auxiliary memory breaks the 0.50 observation-only ceiling.",
+    "passed": true,
+    "z3a_pointwise_and_schur_audit": {
+      "sympy_exact_schur_formula": "(257*eta_a - 2)/(2*(eta_a - 2))",
+      "sympy_schur_identity_verified": true,
+      "det_H_at_target": 4,
+      "static_C3_trace_approx_ceiling": 0.033124,
+      "static_C3_exact_schur_ceiling": 0.033206,
+      "required_unlock_product_Delta_over_4b0": 0.0625,
+      "c3_2d_grid_32000_durable_pairs_found": 377,
+      "open_intervals_enumerated": 7337,
+      "open_interval_certified_fraction": 1.0,
+      "measure_zero_breakpoints_and_endpoints_audited": 7400,
+      "open_durable_intervals_found": 0,
+      "singleton_durable_nearest_even": 0,
+      "singleton_durable_half_away_from_zero": 0,
+      "psfg_pointwise_and_interval_verified": true
+    },
+    "z3b_bf16_memory_hierarchy": {
+      "arithmetic_precision_manifest": {
+        "weights_active": "IEEE bfloat16 (16-bit: 1 sign, 8 exp, 7 mantissa) for M0..M5; IEEE float64 for FP64_Reference",
+        "forward_activations": "Every linear layer input, weight, bias, and post-activation rounded to IEEE bfloat16 (`bf16_forward_mlp`)",
+        "backward_gradients": "Exact autograd on BF16-rounded graph, gradients immediately quantized to IEEE bfloat16",
+        "global_norm_reduction_M2": "float32 sum-of-squares reduction of BF16 gradients, scalar step rounded to IEEE bfloat16",
+        "persistent_auxiliary_bits_per_parameter": {
+          "FP64_Reference": 0.0,
+          "M0_Fixed_Scalar_BF16": 0.0,
+          "M1_Cosine_Schedule_BF16": 0.0,
+          "M2_GradNorm_Normalized_BF16": 0.0,
+          "M3_OneBit_SignMemory_BF16": 1.0,
+          "M4_Quantized_ErrorFeedback_8bit": 8.0,
+          "M5a_Momentum_BF16": 16.0,
+          "M5b_Adam_PureBF16": 32.0,
+          "M5c_MasterWeight_FP32": 16.0
+        }
+      },
+      "n_total_runs": 576,
+      "runs_per_depth_controller_cell": 16,
+      "summary_by_depth_and_controller": {
+        "L=2": {
+          "FP64_Reference": {
+            "aux_bits": 0.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.604
+          },
+          "M0_Fixed_Scalar_BF16": {
+            "aux_bits": 0.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.5803
+          },
+          "M1_Cosine_Schedule_BF16": {
+            "aux_bits": 0.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.5759
+          },
+          "M2_GradNorm_Normalized_BF16": {
+            "aux_bits": 0.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.7008
+          },
+          "M3_OneBit_SignMemory_BF16": {
+            "aux_bits": 1.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.6351
+          },
+          "M4_Quantized_ErrorFeedback_8bit": {
+            "aux_bits": 8.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.604
+          },
+          "M5a_Momentum_BF16": {
+            "aux_bits": 16.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.6549
+          },
+          "M5b_Adam_PureBF16": {
+            "aux_bits": 32.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.7954
+          },
+          "M5c_MasterWeight_FP32": {
+            "aux_bits": 16.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.6041
+          }
+        },
+        "L=4": {
+          "FP64_Reference": {
+            "aux_bits": 0.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.5586
+          },
+          "M0_Fixed_Scalar_BF16": {
+            "aux_bits": 0.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.4803
+          },
+          "M1_Cosine_Schedule_BF16": {
+            "aux_bits": 0.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.4783
+          },
+          "M2_GradNorm_Normalized_BF16": {
+            "aux_bits": 0.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.6323
+          },
+          "M3_OneBit_SignMemory_BF16": {
+            "aux_bits": 1.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.5941
+          },
+          "M4_Quantized_ErrorFeedback_8bit": {
+            "aux_bits": 8.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.5583
+          },
+          "M5a_Momentum_BF16": {
+            "aux_bits": 16.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.6352
+          },
+          "M5b_Adam_PureBF16": {
+            "aux_bits": 32.0,
+            "durable_rate": 1.0,
+            "Delta_P_minus_FP64": 0.5,
+            "mean_rel_reduction": 0.9993
+          },
+          "M5c_MasterWeight_FP32": {
+            "aux_bits": 16.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.5586
+          }
+        },
+        "L=6": {
+          "FP64_Reference": {
+            "aux_bits": 0.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.5223
+          },
+          "M0_Fixed_Scalar_BF16": {
+            "aux_bits": 0.0,
+            "durable_rate": 0.25,
+            "Delta_P_minus_FP64": -0.25,
+            "mean_rel_reduction": 0.3836
+          },
+          "M1_Cosine_Schedule_BF16": {
+            "aux_bits": 0.0,
+            "durable_rate": 0.25,
+            "Delta_P_minus_FP64": -0.25,
+            "mean_rel_reduction": 0.385
+          },
+          "M2_GradNorm_Normalized_BF16": {
+            "aux_bits": 0.0,
+            "durable_rate": 0.4375,
+            "Delta_P_minus_FP64": -0.0625,
+            "mean_rel_reduction": 0.5242
+          },
+          "M3_OneBit_SignMemory_BF16": {
+            "aux_bits": 1.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.5975
+          },
+          "M4_Quantized_ErrorFeedback_8bit": {
+            "aux_bits": 8.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.5218
+          },
+          "M5a_Momentum_BF16": {
+            "aux_bits": 16.0,
+            "durable_rate": 0.5625,
+            "Delta_P_minus_FP64": 0.0625,
+            "mean_rel_reduction": 0.6542
+          },
+          "M5b_Adam_PureBF16": {
+            "aux_bits": 32.0,
+            "durable_rate": 0.9375,
+            "Delta_P_minus_FP64": 0.4375,
+            "mean_rel_reduction": 0.9901
+          },
+          "M5c_MasterWeight_FP32": {
+            "aux_bits": 16.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.5218
+          }
+        },
+        "L=8": {
+          "FP64_Reference": {
+            "aux_bits": 0.0,
+            "durable_rate": 0.3125,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.5077
+          },
+          "M0_Fixed_Scalar_BF16": {
+            "aux_bits": 0.0,
+            "durable_rate": 0.1875,
+            "Delta_P_minus_FP64": -0.125,
+            "mean_rel_reduction": 0.3295
+          },
+          "M1_Cosine_Schedule_BF16": {
+            "aux_bits": 0.0,
+            "durable_rate": 0.25,
+            "Delta_P_minus_FP64": -0.0625,
+            "mean_rel_reduction": 0.3212
+          },
+          "M2_GradNorm_Normalized_BF16": {
+            "aux_bits": 0.0,
+            "durable_rate": 0.25,
+            "Delta_P_minus_FP64": -0.0625,
+            "mean_rel_reduction": 0.3781
+          },
+          "M3_OneBit_SignMemory_BF16": {
+            "aux_bits": 1.0,
+            "durable_rate": 0.5,
+            "Delta_P_minus_FP64": 0.1875,
+            "mean_rel_reduction": 0.5838
+          },
+          "M4_Quantized_ErrorFeedback_8bit": {
+            "aux_bits": 8.0,
+            "durable_rate": 0.3125,
+            "Delta_P_minus_FP64": 0.0,
+            "mean_rel_reduction": 0.4887
+          },
+          "M5a_Momentum_BF16": {
+            "aux_bits": 16.0,
+            "durable_rate": 0.625,
+            "Delta_P_minus_FP64": 0.3125,
+            "mean_rel_reduction": 0.6286
+          },
+          "M5b_Adam_PureBF16": {
+            "aux_bits": 32.0,
+            "durable_rate": 0.9375,
+            "Delta_P_minus_FP64": 0.625,
+            "mean_rel_reduction": 0.9878
+          },
+          "M5c_MasterWeight_FP32": {
+            "aux_bits": 16.0,
+            "durable_rate": 0.375,
+            "Delta_P_minus_FP64": 0.0625,
+            "mean_rel_reduction": 0.4978
+          }
+        }
+      }
+    },
+    "z3c_1bit_hidden_history": {
+      "observable_discrepancy_O_z1_minus_O_z2": 0.0,
+      "theoretical_minimax_memoryless_ceiling": 0.5,
+      "empirical_max_memoryless_minimax_success": 0.2475,
+      "empirical_max_memoryless_equiprob_success": 0.5,
+      "one_bit_auxiliary_minimax_success": 0.76,
+      "one_bit_auxiliary_equiprob_success": 0.88,
+      "rows": [
+        {
+          "policy": "Memoryless_ObsOnly_q0.00",
+          "q_sr_prob": 0.0,
+          "persistent_bits": 0,
+          "P_success_H1_adaptation": 0.0,
+          "P_success_H2_retention": 1.0,
+          "equiprobable_mean_success": 0.5,
+          "minimax_worst_history_success": 0.0,
+          "equiprobable_ci95_lo": 0.4648,
+          "equiprobable_ci95_hi": 0.5352
+        },
+        {
+          "policy": "Memoryless_ObsOnly_q0.10",
+          "q_sr_prob": 0.1,
+          "persistent_bits": 0,
+          "P_success_H1_adaptation": 0.0,
+          "P_success_H2_retention": 0.5625,
+          "equiprobable_mean_success": 0.2812,
+          "minimax_worst_history_success": 0.0,
+          "equiprobable_ci95_lo": 0.2503,
+          "equiprobable_ci95_hi": 0.3138
+        },
+        {
+          "policy": "Memoryless_ObsOnly_q0.25",
+          "q_sr_prob": 0.25,
+          "persistent_bits": 0,
+          "P_success_H1_adaptation": 0.0,
+          "P_success_H2_retention": 0.39,
+          "equiprobable_mean_success": 0.195,
+          "minimax_worst_history_success": 0.0,
+          "equiprobable_ci95_lo": 0.1681,
+          "equiprobable_ci95_hi": 0.2242
+        },
+        {
+          "policy": "Memoryless_ObsOnly_q0.50",
+          "q_sr_prob": 0.5,
+          "persistent_bits": 0,
+          "P_success_H1_adaptation": 0.075,
+          "P_success_H2_retention": 0.2725,
+          "equiprobable_mean_success": 0.1738,
+          "minimax_worst_history_success": 0.075,
+          "equiprobable_ci95_lo": 0.1481,
+          "equiprobable_ci95_hi": 0.2018
+        },
+        {
+          "policy": "Memoryless_ObsOnly_q0.75",
+          "q_sr_prob": 0.75,
+          "persistent_bits": 0,
+          "P_success_H1_adaptation": 0.4675,
+          "P_success_H2_retention": 0.2475,
+          "equiprobable_mean_success": 0.3575,
+          "minimax_worst_history_success": 0.2475,
+          "equiprobable_ci95_lo": 0.3242,
+          "equiprobable_ci95_hi": 0.3918
+        },
+        {
+          "policy": "Memoryless_ObsOnly_q0.90",
+          "q_sr_prob": 0.9,
+          "persistent_bits": 0,
+          "P_success_H1_adaptation": 0.6875,
+          "P_success_H2_retention": 0.1825,
+          "equiprobable_mean_success": 0.435,
+          "minimax_worst_history_success": 0.1825,
+          "equiprobable_ci95_lo": 0.4003,
+          "equiprobable_ci95_hi": 0.4702
+        },
+        {
+          "policy": "Memoryless_ObsOnly_q1.00",
+          "q_sr_prob": 1.0,
+          "persistent_bits": 0,
+          "P_success_H1_adaptation": 0.7275,
+          "P_success_H2_retention": 0.1375,
+          "equiprobable_mean_success": 0.4325,
+          "minimax_worst_history_success": 0.1375,
+          "equiprobable_ci95_lo": 0.3978,
+          "equiprobable_ci95_hi": 0.4677
+        },
+        {
+          "policy": "OneBit_Auxiliary_Memory",
+          "q_sr_prob": -1.0,
+          "persistent_bits": 1,
+          "P_success_H1_adaptation": 0.76,
+          "P_success_H2_retention": 1.0,
+          "equiprobable_mean_success": 0.88,
+          "minimax_worst_history_success": 0.76,
+          "equiprobable_ci95_lo": 0.8554,
+          "equiprobable_ci95_hi": 0.9017
+        }
+      ]
+    },
+    "anomalies_logged": [
+      "ANOM-S06-Z3-01"
+    ]
+  },
+  "negative_controls": [
+    {
+      "name": "exact_zero_observation_discrepancy_and_half_ceiling_on_memoryless_policies",
+      "description": "O(z_1) == O(z_2) == 0.0 and all memoryless observation-only policies satisfy minimax success <= 0.50.",
+      "passed": true,
+      "max_memoryless_minimax": 0.2475
+    },
+    {
+      "name": "zero_measure_zero_breakpoint_or_tie_rule_escapes_in_psfg",
+      "description": "Every measure-zero breakpoint singleton and endpoint in [1e-4, 0.25] yields 0 DURABLE_CAPTURE under both nearest-even and half-away-from-zero.",
+      "passed": true,
+      "breakpoints_checked": 7400
+    }
+  ],
+  "metrics": {
+    "psfg_pointwise_and_interval_verified": true,
+    "breakpoints_and_endpoints_audited": 7400,
+    "static_C3_exact_schur_ceiling": 0.033206,
+    "L2_M0_BF16_durable": 0.5,
+    "L8_FP64_ref_durable": 0.3125,
+    "L8_M0_Fixed_0bit_durable": 0.1875,
+    "L8_M0_DeltaP_vs_FP64": -0.125,
+    "L8_M2_GradNorm_0bit_durable": 0.25,
+    "L8_M2_DeltaP_vs_FP64": -0.0625,
+    "L8_M3_Sign1bit_durable": 0.5,
+    "L8_M3_DeltaP_vs_FP64": 0.1875,
+    "L8_M4_EF8bit_durable": 0.3125,
+    "L8_M4_DeltaP_vs_FP64": 0.0,
+    "L8_M5a_Mom16bit_durable": 0.625,
+    "L8_M5b_Adam32bit_durable": 0.9375,
+    "L8_M5b_DeltaP_vs_FP64": 0.625,
+    "L8_M5c_MasterFP32_durable": 0.375,
+    "hidden_hist_max_memoryless_minimax": 0.2475,
+    "hidden_hist_1bit_minimax": 0.76,
+    "runtime_sec": 297.318
+  },
+  "verdict": "PASS",
+  "go_nogo": "DISCOVERY_LOCKED",
+  "notes": [
+    "Audits every measure-zero rounding breakpoint singleton and endpoint under both nearest-even and half-away-from-zero.",
+    "Strict layer-by-layer IEEE bfloat16 forward/backward arithmetic manifest recorded alongside FP64-subtracted Delta P_L across 8D regression and Z_17 modular tasks.",
+    "Proves 1-bit persistent auxiliary history memory breaks the <= 0.50 minimax ceiling of all memoryless observation-only policies on O(z_1)=O(z_2)."
+  ]
+}

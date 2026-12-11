@@ -5,9 +5,9 @@ gate_id: "ATLAS-DISCOVERY-TO-REVIEW-GATE-V1"
 phase: "PURE_DISCOVERY_PHASE"
 paper_packaging_frozen: true
 status: "LOCKED"
-evaluated_at_utc: "2026-12-11T17:55:00+00:00"
-evaluated_commit_baseline: "4604ede"
-reconciled_round: "TOT-R3-S04 (Gemini Blind 67/100 vs ChatGPT Blind 65/100 -> Conservative Official 65/100)"
+evaluated_at_utc: "2026-12-11T19:08:00+00:00"
+evaluated_commit_baseline: "34bc920"
+reconciled_round: "TOT-R4-S05 (Gemini Blind 79/100 vs ChatGPT Blind 73/100 -> Conservative Official 73/100)"
 
 unlock_criteria:
   min_total_score: 85
@@ -35,68 +35,80 @@ score_history:
     chatgpt_blind_score: 65
     official_score: 65
     status: "LOCKED"
+  - round: "Post-Sprint-05 (ToT Round 4 Blind Consensus)"
+    commit: "4dcccba"
+    gemini_blind_score: 79
+    chatgpt_blind_score: 73
+    official_score: 73
+    status: "LOCKED"
 
 current_official_score:
-  total_score: 65
-  blind_score_range: [65, 67]
+  total_score: 73
+  blind_score_range: [73, 79]
   axes:
     axis_1_novelty:
-      score: 9
-      gemini_blind: 11
-      chatgpt_blind: 9
-      max_score: 20
-      rationale: >
-        Bottleneck #1 (conservative min 9 of [9, 11]): rotational sensitivity under quantization
-        collides with SpinQuant/QuaRot (ICLR 2025) unless Sprint 05 proves upper-clipping vs
-        lower-freeze regime inversion, calibration-optimized rotation SR re-inversion, and
-        moment-matched non-Gaussian accessibility separation.
-    axis_2_generality_and_universality:
       score: 10
-      gemini_blind: 10
+      gemini_blind: 13
       chatgpt_blind: 10
       max_score: 20
       rationale: >
-        Bottleneck #2 (unanimous 10/20): learned switching SSMs (X3) succeeded strongly, but
-        shallow 2-layer natural MLPs (X1-B) saturated at 0.99 durability without firing deep
-        BF16/INT8 spontaneous freezes or reversals.
-    axis_3_unexpectedness_and_anomalies:
-      score: 16
-      gemini_blind: 16
-      chatgpt_blind: 16
-      max_score: 20
-      rationale: >
-        Unanimous 16/20 (>=15 met): 0.00 wipeout of scalar 2-stage LR decay via secondary
-        quantization shelf exp(-Delta*m^3/4), 2nd ranking reversal & super-continuous SR speed,
-        and QAT O(d) basis fragility (5.43x MSE).
-    axis_4_mathematical_and_audit_strength:
-      score: 16
-      gemini_blind: 16
-      chatgpt_blind: 16
-      max_score: 20
-      rationale: >
-        Unanimous 16/20 (>=15 met): exact d=k^2 zero-mismatch lattice pairs, exact lambda_+(m),
-        23.2x Lambda(T) clock CV collapse onto H_5-H_1, blind pre-commitments, AST assert == 0,
-        and 100% SHA-256 integrity.
-    axis_5_cross_track_necessity:
-      score: 14
+        Bottleneck #1 (conservative min 10 of [10, 13]): SpinQuant upper/lower crossover and
+        open-loop vs closed-loop feedback separation advanced novelty, but September 2026
+        recurrent-state write-back stochastic rounding (arXiv:2609.04490) and RN-QAT -> SR-eval
+        mismatch confounding require same-system Adaptation-Retention joint conflict J=P(A cap R)
+        and 2x2 RN-QAT vs SR-QAT testing in Sprint 06 (Z1).
+    axis_2_generality_and_universality:
+      score: 13
       gemini_blind: 14
-      chatgpt_blind: 14
+      chatgpt_blind: 13
       max_score: 20
       rationale: >
-        Unanimous 14/20 (1 pt below 15): PRISM and VORTEX share O(d) lattice breaking and ECR,
-        requiring reverse-import of VORTEX error Gramians into PRISM MLP prediction and
-        Noise-Order Holonomy in Sprint 05 (Y3).
+        Bottleneck #2 (conservative min 13 of [13, 14]): pure IEEE bfloat16 deep ReLU/SiLU MLPs
+        broke L=2 saturation (0.80 -> 0.30 at L=8), but require gated nonlinear recurrent models
+        (GRU), Discovery + Confirmation seed splits, FP64-subtracted durability Delta P_L, and
+        within-condition / Leave-One-Family-Out predictor testing.
+    axis_3_unexpectedness_and_anomalies:
+      score: 18
+      gemini_blind: 18
+      chatgpt_blind: 18
+      max_score: 20
+      rationale: >
+        Exact unanimous 18/20 (>=15 strongly met): pre-registered P06 falsification (static 2-DOF
+        C3 0.00 wipeout vs closed-loop 1-DOF C2/C5a 1.00 win), P10 SR 64-step recurrent diffusion
+        collapse (0.90 -> 0.34), and P14 dynamic symmetry breaking on S_0=0 signed saddles.
+    axis_4_mathematical_and_audit_strength:
+      score: 17
+      gemini_blind: 18
+      chatgpt_blind: 17
+      max_score: 20
+      rationale: >
+        Conservative 17/20 (>=15 strongly met): 7,337-segment PSFG interval partition, C3 algebraic
+        ceiling, 14-prediction scorecard, AST assert == 0, and 100% SHA-256 PASS; Sprint 06 audits
+        measure-zero half-integer breakpoints, tie-rules, and exact determinant-coupled Schur bounds.
+    axis_5_cross_track_necessity:
+      score: 15
+      gemini_blind: 16
+      chatgpt_blind: 15
+      max_score: 20
+      rationale: >
+        Unanimous first crossing of >=15/20 (conservative 15 of [15, 16]): PRISM-VORTEX SR duality
+        (learning rescue vs recurrent diffusion), cross-track equal-covariance noise separation,
+        and Noise-Order Holonomy converge on Selective State Mobility.
 
 active_fatal_disqualifiers:
   - id: "FD-01"
-    description: "Three axes remain below 15/20 (Axis 1 Novelty=9, Axis 2 Generality=10, Axis 5 Cross-Track=14)."
+    description: "Two axes remain below 15/20 (Axis 1 Novelty=10, Axis 2 Generality=13)."
     resolved: false
   - id: "FD-02"
-    description: "X1-A SR super-continuous acceleration must be de-confounded from growing norm R=2*sqrt(d)*Delta and convex ||b||_2^2 Jensen bias."
+    description: "X1-A SR super-continuous acceleration de-confounded via fixed-norm R=0.032 and deterministic radial-drift control."
+    resolved: true
+  - id: "FD-03"
+    description: "Y3-A SR recurrent memory collapse must be de-confounded from RN-QAT -> SR-eval train/test mismatch via 2x2 RN-QAT vs SR-QAT matrix and arXiv:2609.04490 differentiation."
     resolved: false
 
-sprint05_mandate:
-  principle: "Fixed-Norm SR Causal Decomposition & Moment-Matched Counterexample (Y1) -> Pi_shelf/BF16, Control-Rank C0..C6 & Deep Natural MLPs (Y2) -> SpinQuant Adversarial Rotation, VORTEX->PRISM Gramian Import & Noise-Order Holonomy (Y3)"
+sprint06_mandate:
+  unifying_hypothesis: "Selective State Mobility: In quantized dynamical systems, sub-grid mobility rescues small-signal adaptation while degrading long-horizon protected retention inside the same system."
+  principle: "Same-System Adaptation-Retention Conflict & 2x2 SR-QAT on SSM/GRU (Z1) -> Exact chi_active Counterexamples, Within-Condition/LOFO I0..I3 & Linear Noise-Order Control (Z2) -> Exact Schur/Breakpoint Audit, BF16 Arithmetic Manifest, Persistent Memory Bits M0..M5 & 1-Bit Hidden-History Control (Z3)"
   prohibited_artifacts:
     - "LaTeX manuscripts (.tex)"
     - "PDF preprints (.pdf)"

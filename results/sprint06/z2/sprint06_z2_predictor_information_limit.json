@@ -1,0 +1,203 @@
+{
+  "schema_version": "atlas.experiment.v1",
+  "project": "Project ATLAS",
+  "sprint": "Sprint 06 (Pure Discovery)",
+  "track": "discovery_z2",
+  "experiment_id": "sprint06_z2_predictor_information_limit",
+  "title": "Sprint 06 Z2: Predictor Information Limits (CE1-4, Within-Condition/LOFO I0-I3, & Linear Noise-Order Control)",
+  "timestamp_utc": "2026-12-11T19:50:49+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "CPU",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu"
+  },
+  "precision": "float64 + exact IEEE bfloat16 + transition INT8 + uniform quantized SSM/GRU",
+  "unifying_proposition": "Future Response Separation (FRS): Even when current observables match O(z_1) = O(z_2), future response distance under finite horizon T and finite budget E separates: D_{T,E}(z_1, z_2) > 0.",
+  "positive_case": {
+    "name": "Exact_ChiActive_Counterexamples_WithinCondition_LOFO_And_Linear_NoiseOrder_Control",
+    "description": "Verifies all 4 exact I0 breakdown counterexamples, compares Pooled vs Within-Condition vs 3-Family LOFO across I0..I3, and decomposes Noise-Order window spread against commutative LTI and normal switching controls.",
+    "passed": true,
+    "z2a_counterexamples": {
+      "all_4_counterexamples_verified": true,
+      "rows": [
+        {
+          "counterexample_id": "CE1_Anisotropic_Overshoot_vs_Descent",
+          "max_I0_metric_discrepancy": 0.0,
+          "chi_active_exact_both": 0.5,
+          "chi_max_both": 1.04,
+          "state_A_outcome": "CONVERGED (Delta_L1=-0.320, L_40=0.0341)",
+          "state_B_outcome": "OVERSHOOT_CYCLE (Delta_L1=+0.530, L_40=5788.4289)",
+          "qualitative_separation": true,
+          "required_information_level": "I1_second_order_functional_step_response"
+        },
+        {
+          "counterexample_id": "CE2_Future_Operator_Coupling_Breaks_I0_and_I1",
+          "max_I0_metric_discrepancy": 0.0,
+          "chi_active_exact_both": 0.2,
+          "chi_max_both": 100.0,
+          "state_A_outcome": "DURABLE_CAPTURE (L_300=0.00019)",
+          "state_B_outcome": "QUANTIZATION_TRAP (L_300=0.50001)",
+          "qualitative_separation": true,
+          "required_information_level": "I3_multi_step_rollout_probe"
+        },
+        {
+          "counterexample_id": "CE3_Equal_Covariance_SubGrid_vs_Impulse_Noise",
+          "max_I0_metric_discrepancy": 0.0,
+          "chi_active_exact_both": 0.5,
+          "chi_max_both": 100.0,
+          "state_A_outcome": "QUANTIZATION_TRAP (NoiseA durable=0.000)",
+          "state_B_outcome": "DURABLE_CAPTURE (NoiseB durable=0.812)",
+          "qualitative_separation": true,
+          "required_information_level": "Threshold_Crossing_Tail_Measure"
+        },
+        {
+          "counterexample_id": "CE4_Identical_Weights_NTK_Separated_By_Hidden_Momentum_State",
+          "max_I0_metric_discrepancy": 0.0,
+          "chi_active_exact_both": 0.0,
+          "chi_max_both": 0.2,
+          "state_A_outcome": "QUANTIZATION_TRAP (v0=0 -> L_350=0.50000)",
+          "state_B_outcome": "DURABLE_CAPTURE (v0=-0.012 -> L_350=0.00000)",
+          "qualitative_separation": true,
+          "required_information_level": "Auxiliary_Optimizer_Memory_State"
+        }
+      ]
+    },
+    "z2b_hierarchy_evaluation": {
+      "n_mlp_runs": 180,
+      "non_degenerate_within_cells": 9,
+      "pooled_mlp_spearman": {
+        "I0_grad_norm": 0.6628142995598503,
+        "I0_chi_max": 0.795072535556488,
+        "I0_chi_active_exact": 0.8496077555145609,
+        "I1_D_Q": 0.7428068477779721,
+        "I1_W_Q": 0.846464417702103,
+        "I1_F_Q_step1_rel": 0.7459733789028318,
+        "I3_probe5_rel_gain": 0.7694732399295867,
+        "I3_probe20_rel_gain": 0.8334009326648892
+      },
+      "within_condition_mlp_spearman": {
+        "I0_grad_norm": 0.7812406623426349,
+        "I0_chi_max": 0.7116884367711012,
+        "I0_chi_active_exact": 0.7799887886759191,
+        "I1_D_Q": 0.786444347532461,
+        "I1_W_Q": 0.7667128140220985,
+        "I1_F_Q_step1_rel": 0.7919581319936139,
+        "I3_probe5_rel_gain": 0.7938523299847958,
+        "I3_probe20_rel_gain": 0.8291294081950498
+      },
+      "z1_protected_I2_joint_evaluation": {
+        "n_z1_frontier_runs": 240,
+        "spearman_I0_chi_active_vs_joint_J": 0.5348367023618245,
+        "spearman_I1_W_Q_vs_joint_J": 0.442181779995812,
+        "spearman_I1_plus_I2_protected_vs_joint_J": 0.4118806108327289,
+        "spearman_I3_probe5_vs_joint_J": -0.2510869206146254
+      },
+      "lofo_3family_zero_shot": {
+        "Deep_Natural_MLP": {
+          "zero_shot_chi_active_rho": 0.8496077555145609,
+          "zero_shot_W_Q_rho": 0.846464417702103,
+          "zero_shot_probe5_rho": 0.7694732399295867,
+          "zero_shot_combined_LOFO_rho": 0.7065585077361772
+        },
+        "Switching_SSM": {
+          "zero_shot_chi_active_rho": 0.650085862643377,
+          "zero_shot_W_Q_rho": 0.638639967571916,
+          "zero_shot_probe5_rho": -0.06968591516960192,
+          "zero_shot_combined_LOFO_rho": 0.6999845478016972
+        },
+        "Nonlinear_GRU": {
+          "zero_shot_chi_active_rho": 0.43995332747212984,
+          "zero_shot_W_Q_rho": 0.47481607378213914,
+          "zero_shot_probe5_rho": 0.1327306861995945,
+          "zero_shot_combined_LOFO_rho": 0.4812546580891524
+        }
+      }
+    },
+    "z2c_noise_order_decomposition": {
+      "summary": {
+        "1_Commutative_Diagonal_LTI__float64_linear": {
+          "mean_window_rmse_spread": 0.08522402020417404,
+          "mean_window_preserve_spread": 0.34400000000000003,
+          "mean_Early_preserve": 0.9179999999999999,
+          "mean_Late_preserve": 0.5740000000000001
+        },
+        "1_Commutative_Diagonal_LTI__quantized_Delta010": {
+          "mean_window_rmse_spread": 0.07540703913348155,
+          "mean_window_preserve_spread": 0.28700000000000003,
+          "mean_Early_preserve": 0.6759999999999999,
+          "mean_Late_preserve": 0.38899999999999996
+        },
+        "2_Normal_Orthogonal_Switching__float64_linear": {
+          "mean_window_rmse_spread": 0.13850868479957215,
+          "mean_window_preserve_spread": 0.336,
+          "mean_Early_preserve": 1.0,
+          "mean_Late_preserve": 0.6639999999999999
+        },
+        "2_Normal_Orthogonal_Switching__quantized_Delta010": {
+          "mean_window_rmse_spread": 0.10053560614946888,
+          "mean_window_preserve_spread": 0.36899999999999994,
+          "mean_Early_preserve": 0.984,
+          "mean_Late_preserve": 0.624
+        },
+        "3_Learned_NonNormal_Switching_SSM__float64_linear": {
+          "mean_window_rmse_spread": 0.07474120043942789,
+          "mean_window_preserve_spread": 0.307,
+          "mean_Early_preserve": 0.663,
+          "mean_Late_preserve": 0.378
+        },
+        "3_Learned_NonNormal_Switching_SSM__quantized_Delta010": {
+          "mean_window_rmse_spread": 0.05778770984367456,
+          "mean_window_preserve_spread": 0.19399999999999998,
+          "mean_Early_preserve": 0.481,
+          "mean_Late_preserve": 0.288
+        }
+      },
+      "E_linear_commutative_preserve_spread": 0.28700000000000003,
+      "E_total_learned_ssm_preserve_spread": 0.19399999999999998,
+      "E_excess_noncommutative_nonnormal_spread": -0.09300000000000005,
+      "linear_fraction_of_learned_spread": 1.4793814432989694
+    },
+    "anomalies_logged": [
+      "ANOM-S06-Z2-01",
+      "ANOM-S06-Z2-02"
+    ]
+  },
+  "negative_controls": [
+    {
+      "name": "exact_zero_I0_discrepancy_across_all_4_counterexamples",
+      "description": "CE1..CE4 match I0 metrics (||g||_1, ||g||_2, ||g||_inf, chi_active_exact, chi_max) within < 1e-14.",
+      "passed": true,
+      "max_discrepancy": 0.0
+    }
+  ],
+  "metrics": {
+    "all_4_counterexamples_verified": true,
+    "pooled_mlp_I0_chi_active_rho": 0.8496,
+    "pooled_mlp_I1_F_Q_step1_rho": 0.746,
+    "pooled_mlp_I3_probe20_rho": 0.8334,
+    "within_cond_mlp_I0_chi_active_rho": 0.78,
+    "within_cond_mlp_I0_grad_norm_rho": 0.7812,
+    "within_cond_mlp_I1_D_Q_rho": 0.7864,
+    "within_cond_mlp_I1_F_Q_step1_rho": 0.792,
+    "within_cond_mlp_I3_probe5_rho": 0.7939,
+    "within_cond_mlp_I3_probe20_rho": 0.8291,
+    "z1_jointJ_I0_chi_active_rho": 0.5348,
+    "z1_jointJ_I1_W_Q_rho": 0.4422,
+    "z1_jointJ_I1_plus_I2_protected_rho": 0.4119,
+    "lofo_3family_mean_zero_shot_rho": 0.6293,
+    "noise_order_E_linear_comm_spread": 0.287,
+    "noise_order_E_total_learned_spread": 0.194,
+    "noise_order_E_excess_spread": -0.093,
+    "noise_order_linear_explained_fraction": 1.4794,
+    "runtime_sec": 65.482
+  },
+  "verdict": "PASS",
+  "go_nogo": "DISCOVERY_LOCKED",
+  "notes": [
+    "Run Z1 before Z2 so Z2-B ingests Z1's frontier sweep CSV for I2 protected-subspace evaluation and 3-Family LOFO.",
+    "Within-Condition correlations are computed strictly inside fixed (precision, depth) cells to eliminate cross-precision scale confounding.",
+    "Z2-C benchmarks identical 16-step noise multisets across Commutative Diagonal LTI, Normal Orthogonal Switching, and Learned Non-Normal SSM."
+  ]
+}

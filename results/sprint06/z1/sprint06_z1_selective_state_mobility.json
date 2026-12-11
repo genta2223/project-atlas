@@ -1,0 +1,281 @@
+{
+  "schema_version": "atlas.experiment.v1",
+  "project": "Project ATLAS",
+  "sprint": "Sprint 06 (Pure Discovery)",
+  "track": "discovery_z1",
+  "experiment_id": "sprint06_z1_selective_state_mobility",
+  "title": "Sprint 06 Z1: Selective State Mobility — Same-System Adaptation-Retention Conflict & 2x2 SR-QAT on SSM/GRU",
+  "timestamp_utc": "2026-12-11T19:41:48+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "CPU",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu"
+  },
+  "precision": "float64 + STE RN-QAT + STE SR-QAT + uniform grid RN/SR/Error-Feedback/Label-Free Switching",
+  "unifying_proposition": "Future Response Separation (FRS): Even when current observables match O(z_1) = O(z_2), future response distance under finite horizon T and finite budget E separates: D_{T,E}(z_1, z_2) > 0.",
+  "positive_case": {
+    "name": "Same_System_Adaptation_Retention_Conflict_And_Selective_Mobility_Breakthrough",
+    "description": "Verifies same-trial adaptation-retention conflict across 15 seeds (5 Discovery + 10 Confirmation) on both Switching SSM (d=8) and Nonlinear GRU (d=16), de-confounds 2x2 RN-QAT vs SR-QAT, and benchmarks Error Feedback and Label-Free State-Dependent Switching.",
+    "passed": true,
+    "confirmation_summary_Delta012": {
+      "Switching_SSM": {
+        "float64_reference_RNQAT": {
+          "mean_retention_R": 0.5654166666666667,
+          "mean_adaptation_A": 0.8041666666666668,
+          "mean_joint_J": 0.4979166666666666,
+          "joint_J_ci95_lo": 0.4777,
+          "joint_J_ci95_hi": 0.5181,
+          "mean_product_A_times_R": 0.46153645833333334,
+          "mean_sr_active_fraction": 0.0
+        },
+        "float64_reference_SRQAT": {
+          "mean_retention_R": 0.5133333333333333,
+          "mean_adaptation_A": 0.7966666666666666,
+          "mean_joint_J": 0.4541666666666667,
+          "joint_J_ci95_lo": 0.4341,
+          "joint_J_ci95_hi": 0.4743,
+          "mean_product_A_times_R": 0.4063819444444444,
+          "mean_sr_active_fraction": 0.0
+        },
+        "float64_trained_f64_eval": {
+          "mean_retention_R": 0.51,
+          "mean_adaptation_A": 0.8683333333333332,
+          "mean_joint_J": 0.4570833333333333,
+          "joint_J_ci95_lo": 0.437,
+          "joint_J_ci95_hi": 0.4773,
+          "mean_product_A_times_R": 0.435046875,
+          "mean_sr_active_fraction": 0.0
+        },
+        "1_RN_QAT__RN_eval": {
+          "mean_retention_R": 0.5266666666666666,
+          "mean_adaptation_A": 0.2916666666666667,
+          "mean_joint_J": 0.13208333333333333,
+          "joint_J_ci95_lo": 0.1188,
+          "joint_J_ci95_hi": 0.1463,
+          "mean_product_A_times_R": 0.14803124999999998,
+          "mean_sr_active_fraction": 0.0
+        },
+        "2_RN_QAT__SR_eval": {
+          "mean_retention_R": 0.4100520833333333,
+          "mean_adaptation_A": 0.5982291666666667,
+          "mean_joint_J": 0.2556770833333334,
+          "joint_J_ci95_lo": 0.2385,
+          "joint_J_ci95_hi": 0.2738,
+          "mean_product_A_times_R": 0.24794010416666667,
+          "mean_sr_active_fraction": 1.0
+        },
+        "3_SR_QAT__RN_eval": {
+          "mean_retention_R": 0.4208333333333333,
+          "mean_adaptation_A": 0.26208333333333333,
+          "mean_joint_J": 0.1125,
+          "joint_J_ci95_lo": 0.1001,
+          "joint_J_ci95_hi": 0.1258,
+          "mean_product_A_times_R": 0.1126111111111111,
+          "mean_sr_active_fraction": 0.0
+        },
+        "4_SR_QAT__SR_eval": {
+          "mean_retention_R": 0.4229166666666667,
+          "mean_adaptation_A": 0.6230729166666666,
+          "mean_joint_J": 0.27567708333333335,
+          "joint_J_ci95_lo": 0.258,
+          "joint_J_ci95_hi": 0.2942,
+          "mean_product_A_times_R": 0.26432476128472226,
+          "mean_sr_active_fraction": 1.0
+        },
+        "5_RN_QAT__Error_Feedback": {
+          "mean_retention_R": 0.5704166666666667,
+          "mean_adaptation_A": 0.7829166666666667,
+          "mean_joint_J": 0.4854166666666666,
+          "joint_J_ci95_lo": 0.4652,
+          "joint_J_ci95_hi": 0.5056,
+          "mean_product_A_times_R": 0.4512795138888889,
+          "mean_sr_active_fraction": 0.0
+        },
+        "6_SR_QAT__Error_Feedback": {
+          "mean_retention_R": 0.5079166666666666,
+          "mean_adaptation_A": 0.775,
+          "mean_joint_J": 0.4362500000000001,
+          "joint_J_ci95_lo": 0.4163,
+          "joint_J_ci95_hi": 0.4564,
+          "mean_product_A_times_R": 0.39153993055555547,
+          "mean_sr_active_fraction": 0.0
+        },
+        "7_RN_QAT__Oracle_Phase_Switch": {
+          "mean_retention_R": 0.6293229166666666,
+          "mean_adaptation_A": 0.61875,
+          "mean_joint_J": 0.4094791666666667,
+          "joint_J_ci95_lo": 0.3898,
+          "joint_J_ci95_hi": 0.4296,
+          "mean_product_A_times_R": 0.3890926920572917,
+          "mean_sr_active_fraction": 0.3125
+        },
+        "8_RN_QAT__LabelFree_State_Switch": {
+          "mean_retention_R": 0.3547395833333334,
+          "mean_adaptation_A": 0.5426041666666667,
+          "mean_joint_J": 0.23260416666666667,
+          "joint_J_ci95_lo": 0.2157,
+          "joint_J_ci95_hi": 0.2499,
+          "mean_product_A_times_R": 0.20520469835069446,
+          "mean_sr_active_fraction": 0.6094726562499999
+        }
+      },
+      "Nonlinear_GRU": {
+        "float64_reference_RNQAT": {
+          "mean_retention_R": 0.20958333333333332,
+          "mean_adaptation_A": 0.22416666666666668,
+          "mean_joint_J": 0.056666666666666664,
+          "joint_J_ci95_lo": 0.0478,
+          "joint_J_ci95_hi": 0.0667,
+          "mean_product_A_times_R": 0.04925,
+          "mean_sr_active_fraction": 0.0
+        },
+        "float64_reference_SRQAT": {
+          "mean_retention_R": 0.9291666666666668,
+          "mean_adaptation_A": 0.865,
+          "mean_joint_J": 0.8125,
+          "joint_J_ci95_lo": 0.7963,
+          "joint_J_ci95_hi": 0.8279,
+          "mean_product_A_times_R": 0.8056197916666668,
+          "mean_sr_active_fraction": 0.0
+        },
+        "float64_trained_f64_eval": {
+          "mean_retention_R": 0.9379166666666666,
+          "mean_adaptation_A": 0.9133333333333334,
+          "mean_joint_J": 0.8916666666666666,
+          "joint_J_ci95_lo": 0.8785,
+          "joint_J_ci95_hi": 0.9038,
+          "mean_product_A_times_R": 0.8765625,
+          "mean_sr_active_fraction": 0.0
+        },
+        "1_RN_QAT__RN_eval": {
+          "mean_retention_R": 0.575,
+          "mean_adaptation_A": 0.19916666666666666,
+          "mean_joint_J": 0.10874999999999999,
+          "joint_J_ci95_lo": 0.0966,
+          "joint_J_ci95_hi": 0.1219,
+          "mean_product_A_times_R": 0.11393576388888889,
+          "mean_sr_active_fraction": 0.0
+        },
+        "2_RN_QAT__SR_eval": {
+          "mean_retention_R": 0.19171875,
+          "mean_adaptation_A": 0.24432291666666667,
+          "mean_joint_J": 0.049843750000000006,
+          "joint_J_ci95_lo": 0.0416,
+          "joint_J_ci95_hi": 0.0595,
+          "mean_product_A_times_R": 0.04853556315104167,
+          "mean_sr_active_fraction": 1.0
+        },
+        "3_SR_QAT__RN_eval": {
+          "mean_retention_R": 0.32416666666666666,
+          "mean_adaptation_A": 0.19624999999999998,
+          "mean_joint_J": 0.065,
+          "joint_J_ci95_lo": 0.0555,
+          "joint_J_ci95_hi": 0.0756,
+          "mean_product_A_times_R": 0.06233333333333333,
+          "mean_sr_active_fraction": 0.0
+        },
+        "4_SR_QAT__SR_eval": {
+          "mean_retention_R": 0.5942708333333334,
+          "mean_adaptation_A": 0.5483854166666667,
+          "mean_joint_J": 0.32609374999999996,
+          "joint_J_ci95_lo": 0.3075,
+          "joint_J_ci95_hi": 0.3454,
+          "mean_product_A_times_R": 0.3265923665364583,
+          "mean_sr_active_fraction": 1.0
+        },
+        "5_RN_QAT__Error_Feedback": {
+          "mean_retention_R": 0.21708333333333335,
+          "mean_adaptation_A": 0.22750000000000004,
+          "mean_joint_J": 0.05833333333333333,
+          "joint_J_ci95_lo": 0.0493,
+          "joint_J_ci95_hi": 0.0685,
+          "mean_product_A_times_R": 0.05146180555555555,
+          "mean_sr_active_fraction": 0.0
+        },
+        "6_SR_QAT__Error_Feedback": {
+          "mean_retention_R": 0.8412500000000002,
+          "mean_adaptation_A": 0.7470833333333333,
+          "mean_joint_J": 0.6366666666666667,
+          "joint_J_ci95_lo": 0.6171,
+          "joint_J_ci95_hi": 0.6559,
+          "mean_product_A_times_R": 0.6295,
+          "mean_sr_active_fraction": 0.0
+        },
+        "7_RN_QAT__Oracle_Phase_Switch": {
+          "mean_retention_R": 0.4078645833333333,
+          "mean_adaptation_A": 0.5270833333333333,
+          "mean_joint_J": 0.22479166666666664,
+          "joint_J_ci95_lo": 0.208,
+          "joint_J_ci95_hi": 0.2418,
+          "mean_product_A_times_R": 0.22154508463541664,
+          "mean_sr_active_fraction": 0.3125
+        },
+        "8_RN_QAT__LabelFree_State_Switch": {
+          "mean_retention_R": 0.22770833333333332,
+          "mean_adaptation_A": 0.24291666666666667,
+          "mean_joint_J": 0.05973958333333333,
+          "joint_J_ci95_lo": 0.0504,
+          "joint_J_ci95_hi": 0.0698,
+          "mean_product_A_times_R": 0.05662738715277778,
+          "mean_sr_active_fraction": 0.5534919738769531
+        }
+      }
+    },
+    "anomalies_logged": [
+      "ANOM-S06-Z1-01"
+    ]
+  },
+  "negative_controls": [
+    {
+      "name": "float64_trained_models_Outperform_trapped_RNQAT_on_both_architectures",
+      "description": "Float64-trained reference models achieve higher joint success J than sub-grid-frozen RN_QAT__RN_eval on both Switching SSM and Nonlinear GRU.",
+      "passed": true,
+      "ssm_f64_trained_J": 0.4570833333333333,
+      "gru_f64_trained_J": 0.8916666666666666,
+      "gru_RNQAT_on_f64_eval_J": 0.056666666666666664,
+      "gru_SRQAT_on_f64_eval_J": 0.8125
+    }
+  ],
+  "metrics": {
+    "ssm_f64trained_f64eval_J": 0.4571,
+    "ssm_RNQAT_f64eval_J": 0.4979,
+    "ssm_RNQAT_RN_R": 0.5267,
+    "ssm_RNQAT_RN_A": 0.2917,
+    "ssm_RNQAT_RN_J": 0.1321,
+    "ssm_RNQAT_SR_R": 0.4101,
+    "ssm_RNQAT_SR_A": 0.5982,
+    "ssm_RNQAT_SR_J": 0.2557,
+    "ssm_SRQAT_SR_R": 0.4229,
+    "ssm_SRQAT_SR_A": 0.6231,
+    "ssm_SRQAT_SR_J": 0.2757,
+    "ssm_ErrorFeedback_J": 0.4854,
+    "ssm_OracleSwitch_J": 0.4095,
+    "ssm_LabelFreeSwitch_J": 0.2326,
+    "gru_f64trained_f64eval_J": 0.8917,
+    "gru_RNQAT_f64eval_J": 0.0567,
+    "gru_SRQAT_f64eval_J": 0.8125,
+    "gru_RNQAT_RN_R": 0.575,
+    "gru_RNQAT_RN_A": 0.1992,
+    "gru_RNQAT_RN_J": 0.1087,
+    "gru_RNQAT_SR_R": 0.1917,
+    "gru_RNQAT_SR_A": 0.2443,
+    "gru_RNQAT_SR_J": 0.0498,
+    "gru_SRQAT_SR_R": 0.5943,
+    "gru_SRQAT_SR_A": 0.5484,
+    "gru_SRQAT_SR_J": 0.3261,
+    "gru_RNQAT_ErrorFeedback_J": 0.0583,
+    "gru_SRQAT_ErrorFeedback_J": 0.6367,
+    "gru_OracleSwitch_J": 0.2248,
+    "gru_LabelFreeSwitch_J": 0.0597,
+    "runtime_sec": 483.266
+  },
+  "verdict": "PASS",
+  "go_nogo": "DISCOVERY_LOCKED",
+  "notes": [
+    "Evaluates per-trial joint success J = P(A cap R) directly on held-out Confirmation seeds (5..14) across Switching SSM (d=8) and Nonlinear GRU (d=16).",
+    "De-confounds train/eval mismatch via full 2x2 {RN-QAT, SR-QAT} x {RN-eval, SR-eval} matrix.",
+    "Label-Free State-Dependent Switching uses only causal EMA update coherence without phase labels."
+  ]
+}
