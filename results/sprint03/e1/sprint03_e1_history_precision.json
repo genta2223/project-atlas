@@ -1,0 +1,214 @@
+{
+  "schema_version": "atlas.experiment.v1",
+  "project": "Project ATLAS",
+  "sprint": "Sprint 03 (Pure Discovery)",
+  "track": "discovery_e1",
+  "experiment_id": "sprint03_e1_history_precision",
+  "title": "Sprint 03 E1: History x Precision Fate Bifurcation & l2-vs-l_inf Ranking Reversal",
+  "timestamp_utc": "2026-12-11T16:27:29+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "CPU",
+    "numpy": "2.5.5",
+    "sympy": "1.14.0"
+  },
+  "precision": "float64 + SymPy exact + float16 + phase-shifted fixed-point Q_{Delta,phi}",
+  "unifying_proposition": "Future Response Separation (FRS): Even when current observables match O(z_1) = O(z_2), future response distance under finite horizon T and finite budget E separates: D_{T,E}(z_1, z_2) > 0.",
+  "positive_case": {
+    "name": "history_precision_fate_bifurcation_and_l2_linf_ranking_reversal",
+    "description": "Demonstrates exact affine-history quantization fate bifurcation (Part 1) and strict l2-vs-l_inf precision-induced history ranking reversal (Part 2) across float64, float16, and phase-shifted fixed-point grids.",
+    "passed": true,
+    "part1_symbolic": {
+      "b_AB_exact": "7/1000",
+      "b_AB_float": 0.007,
+      "b_BA_exact": "-1/500",
+      "b_BA_float": -0.002,
+      "diff_b_AB_minus_b_BA_exact": "9/1000",
+      "formula_eta_h2_beta_minus_alpha_match": true,
+      "initial_f_J_K_r_rdot_identical": true,
+      "Gamma_AB_0": 9.8e-05,
+      "Gamma_BA_0": 8e-06,
+      "passed": true
+    },
+    "part1_fate_diagram_summary": {
+      "float64_reference": {
+        "AB_escape_step": 94,
+        "BA_escape_step": 108,
+        "AB_faster_in_float64": true
+      },
+      "float16_comparison": {
+        "AB_escaped": true,
+        "AB_escape_step": 94,
+        "AB_final_loss": 9.622670130926829e-05,
+        "BA_escaped": true,
+        "BA_escape_step": 108,
+        "BA_final_loss": 9.622670130926829e-05,
+        "fate_category": "BOTH_SUCCESS",
+        "is_ranking_reversal": false
+      },
+      "canonical_Delta1e3_phi0": {
+        "mode": "fixed",
+        "Delta": 0.001,
+        "phi_over_Delta": 0.0,
+        "phi": 0.0,
+        "b_AB_proj0": 0.007,
+        "b_BA_proj0": -0.002,
+        "AB_escaped": true,
+        "AB_escape_step": 107,
+        "AB_final_loss": 0.00019198280510677253,
+        "BA_escaped": false,
+        "BA_escape_step": null,
+        "BA_final_loss": 0.500036571683716,
+        "fate_category": "AB_ONLY_SUCCESS",
+        "is_ranking_reversal": false
+      },
+      "Delta1e2_phase_sensitivity": {
+        "0.0": "BOTH_TRAPPED",
+        "0.25": "BOTH_TRAPPED",
+        "0.5": "BOTH_TRAPPED",
+        "0.75": "BOTH_TRAPPED"
+      },
+      "category_counts": {
+        "BOTH_SUCCESS": 8,
+        "AB_ONLY_SUCCESS": 4,
+        "BOTH_TRAPPED": 4
+      }
+    },
+    "part2_symbolic": {
+      "initial_f_J_K_r_rdot_identical": true,
+      "S_AB_l2_sq": 3.2e-05,
+      "S_BA_l2_sq": 3.025e-05,
+      "l_inf_AB": 0.004,
+      "l_inf_BA": 0.0055,
+      "Gamma_AB_0": 6.4e-05,
+      "Gamma_BA_0": 6.05e-05,
+      "Gamma_AB_gt_Gamma_BA": true,
+      "passed": true
+    },
+    "part2_ranking_reversal_summary": {
+      "canonical_comparison": {
+        "ODE_T_escape_AB": 4.7265647268316435,
+        "ODE_T_escape_BA": 4.742353832312079,
+        "float64_GD_step_AB": 96,
+        "float64_GD_step_BA": 97,
+        "quantized_Delta1e3_phi0_AB_escaped": false,
+        "quantized_Delta1e3_phi0_AB_final_loss": 0.5000090739018154,
+        "quantized_Delta1e3_phi0_BA_escaped": true,
+        "quantized_Delta1e3_phi0_BA_step": 118,
+        "quantized_Delta1e3_phi0_BA_final_loss": 0.00019198280510677253,
+        "canonical_ranking_reversal_verified": true
+      },
+      "canonical_Delta1e3_lattice_phase_sweep": [
+        {
+          "phi_over_Delta": 0.0,
+          "AB_b_proj": [
+            0.004,
+            0.004
+          ],
+          "BA_b_proj": [
+            0.006,
+            0.0
+          ],
+          "AB_escaped": false,
+          "AB_escape_step": null,
+          "BA_escaped": true,
+          "BA_escape_step": 118,
+          "fate_category": "RANKING_REVERSAL",
+          "is_ranking_reversal": true
+        },
+        {
+          "phi_over_Delta": 0.25,
+          "AB_b_proj": [
+            0.00425,
+            0.00425
+          ],
+          "BA_b_proj": [
+            0.00525,
+            0.00025
+          ],
+          "AB_escaped": false,
+          "AB_escape_step": null,
+          "BA_escaped": true,
+          "BA_escape_step": 143,
+          "fate_category": "RANKING_REVERSAL",
+          "is_ranking_reversal": true
+        },
+        {
+          "phi_over_Delta": 0.5,
+          "AB_b_proj": [
+            0.0045000000000000005,
+            0.0045000000000000005
+          ],
+          "BA_b_proj": [
+            0.0055,
+            0.0005
+          ],
+          "AB_escaped": false,
+          "AB_escape_step": null,
+          "BA_escaped": true,
+          "BA_escape_step": 129,
+          "fate_category": "RANKING_REVERSAL",
+          "is_ranking_reversal": true
+        },
+        {
+          "phi_over_Delta": 0.75,
+          "AB_b_proj": [
+            0.00375,
+            0.00375
+          ],
+          "BA_b_proj": [
+            0.00575,
+            -0.00025
+          ],
+          "AB_escaped": false,
+          "AB_escape_step": null,
+          "BA_escaped": true,
+          "BA_escape_step": 122,
+          "fate_category": "RANKING_REVERSAL",
+          "is_ranking_reversal": true
+        }
+      ],
+      "reversal_survives_all_4_phases_at_Delta1e3": true
+    },
+    "anomalies_logged": [
+      "ANOM-S03-E1-01",
+      "ANOM-S03-E1-03"
+    ]
+  },
+  "negative_controls": [
+    {
+      "name": "concentrated_aligned_zero_ranking_reversal",
+      "description": "At dispersion angle 0 deg, AB=(0.005657, 0) has both higher l2 norm AND higher l_inf norm than BA=(0.0055, 0), producing zero ranking reversals across all 7 Delta values and all 4 lattice phases.",
+      "passed": true,
+      "max_reversal_fraction_at_angle0": 0.0
+    }
+  ],
+  "metrics": {
+    "part1_b_AB": 0.007,
+    "part1_b_BA": -0.002,
+    "part1_float64_step_AB": 94,
+    "part1_float64_step_BA": 108,
+    "part1_Delta1e3_phi0_fate": "AB_ONLY_SUCCESS",
+    "part2_Gamma_AB_0": 6.4e-05,
+    "part2_Gamma_BA_0": 6.05e-05,
+    "part2_ODE_T_AB": 4.7265647268316435,
+    "part2_ODE_T_BA": 4.742353832312079,
+    "part2_float64_step_AB": 96,
+    "part2_float64_step_BA": 97,
+    "part2_quantized_AB_escaped": false,
+    "part2_quantized_BA_escaped": true,
+    "part2_quantized_BA_step": 118,
+    "part2_Delta1e3_reversal_phases_of_4": 4,
+    "part2_2d_cells_with_reversal": 20,
+    "part2_2d_cells_100pct_phase_invariant_reversal": 10,
+    "anomalies_registered_count": 2,
+    "runtime_sec": 52.0956
+  },
+  "verdict": "PASS",
+  "go_nogo": "DISCOVERY_LOCKED",
+  "notes": [
+    "Part 2 breaks O(2)-isotropic Gamma_0 ranking: distributed history AB has larger l2 energy (Gamma_AB=6.4e-5 > Gamma_BA=6.05e-5) and wins in float64, but loses completely under coordinate quantization because l_inf(AB)=0.004 < b_crit=0.005 < l_inf(BA)=0.0055.",
+    "Grid phase offset phi != 0 shifts asymmetric rounding thresholds by up to Delta/2, flipping boundary cells while leaving a core structural ranking-reversal wedge invariant across all 4 phases."
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "schema_version": "atlas.experiment.v1",
+  "project": "Project ATLAS",
+  "sprint": "Sprint 03 (Pure Discovery)",
+  "track": "discovery_e3",
+  "experiment_id": "sprint03_e3_response_depth",
+  "title": "Sprint 03 E3: Compositional Response Depth d_resp=m, Gamma Blindness, and Depth-Stiffness Rebound",
+  "timestamp_utc": "2026-12-11T16:30:38+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "CPU",
+    "numpy": "2.5.5",
+    "sympy": "1.14.0"
+  },
+  "precision": "SymPy exact Lie derivatives + float64 DOP853 + phase-shifted fixed-point Q_{Delta,phi}",
+  "unifying_proposition": "Future Response Separation (FRS): Even when current observables match O(z_1) = O(z_2), future response distance under finite horizon T and finite budget E separates: D_{T,E}(z_1, z_2) > 0.",
+  "positive_case": {
+    "name": "response_depth_m_gamma_blindness_and_upstream_shelf_freeze",
+    "description": "Proves exact Gamma_0 = 0 blindness for all response depths d_resp = m >= 3 while continuous flow converges globally for all m in {2..16}, and uncovers both logarithmic visibility growth T_vis ~ -ln(1-Delta^(1/m)) and macroscopic b_0=1.0 upstream quantization-shelf freezing at high m.",
+    "passed": true,
+    "part1_symbolic": {
+      "m_values": [
+        2,
+        3,
+        4,
+        5,
+        8,
+        16
+      ],
+      "per_m": [
+        {
+          "m": 2,
+          "obs_0th_1st_order_match": true,
+          "Gamma_R_0": 2.0,
+          "Gamma_E_0": 0.0,
+          "Kdot_R_0_is_zero": false,
+          "Gamma_is_blind_false_negative": false,
+          "response_depth_d_resp": 2,
+          "mth_derivative_Delta_f2_at_0": 2,
+          "matches_m_factorial": true
+        },
+        {
+          "m": 3,
+          "obs_0th_1st_order_match": true,
+          "Gamma_R_0": 0.0,
+          "Gamma_E_0": 0.0,
+          "Kdot_R_0_is_zero": true,
+          "Gamma_is_blind_false_negative": true,
+          "response_depth_d_resp": 3,
+          "mth_derivative_Delta_f2_at_0": 6,
+          "matches_m_factorial": true
+        },
+        {
+          "m": 4,
+          "obs_0th_1st_order_match": true,
+          "Gamma_R_0": 0.0,
+          "Gamma_E_0": 0.0,
+          "Kdot_R_0_is_zero": true,
+          "Gamma_is_blind_false_negative": true,
+          "response_depth_d_resp": 4,
+          "mth_derivative_Delta_f2_at_0": 24,
+          "matches_m_factorial": true
+        },
+        {
+          "m": 5,
+          "obs_0th_1st_order_match": true,
+          "Gamma_R_0": 0.0,
+          "Gamma_E_0": 0.0,
+          "Kdot_R_0_is_zero": true,
+          "Gamma_is_blind_false_negative": true,
+          "response_depth_d_resp": 5,
+          "mth_derivative_Delta_f2_at_0": 120,
+          "matches_m_factorial": true
+        },
+        {
+          "m": 8,
+          "obs_0th_1st_order_match": true,
+          "Gamma_R_0": 0.0,
+          "Gamma_E_0": 0.0,
+          "Kdot_R_0_is_zero": true,
+          "Gamma_is_blind_false_negative": true,
+          "response_depth_d_resp": 8,
+          "mth_derivative_Delta_f2_at_0": 40320,
+          "matches_m_factorial": true
+        },
+        {
+          "m": 16,
+          "obs_0th_1st_order_match": true,
+          "Gamma_R_0": 0.0,
+          "Gamma_E_0": 0.0,
+          "Kdot_R_0_is_zero": true,
+          "Gamma_is_blind_false_negative": true,
+          "response_depth_d_resp": 16,
+          "mth_derivative_Delta_f2_at_0": 20922789888000,
+          "matches_m_factorial": true
+        }
+      ],
+      "passed": true
+    },
+    "part2_continuous_ode": [
+      {
+        "m": 2,
+        "DOP853_converged": true,
+        "DOP853_T_escape_loss1e2": 1.066344637445143,
+        "DOP853_final_loss_T60": 2.0732675910671437e-26,
+        "DOP853_final_a": 0.9999999999998029,
+        "DOP853_final_b": 1.0000000000002227,
+        "DOP853_manifold_product_am_b2": 1.0000000000000513,
+        "T_vis_emp_Delta_1e-06": 0.0009995003329167009,
+        "T_vis_emp_Delta_1e-04": 0.00995032917088232,
+        "T_vis_emp_Delta_1e-02": 0.09529282589909492,
+        "T_vis_taylor_Delta_1e-06": 0.001,
+        "T_vis_kinematic_Delta_1e-06": 0.0010005003335835344,
+        "T_vis_taylor_Delta_1e-04": 0.01,
+        "T_vis_kinematic_Delta_1e-04": 0.01005033585350145,
+        "T_vis_taylor_Delta_1e-02": 0.1,
+        "T_vis_kinematic_Delta_1e-02": 0.10536051565782628
+      },
+      {
+        "m": 3,
+        "DOP853_converged": true,
+        "DOP853_T_escape_loss1e2": 0.8654087864371877,
+        "DOP853_final_loss_T60": 9.158413507310344e-18,
+        "DOP853_final_a": 0.999999995834673,
+        "DOP853_final_b": 1.0000000067396404,
+        "DOP853_manifold_product_am_b2": 1.0000000009832997,
+        "T_vis_emp_Delta_1e-06": 0.01004932082259768,
+        "T_vis_emp_Delta_1e-04": 0.04742063535233796,
+        "T_vis_emp_Delta_1e-02": 0.22953131682814248,
+        "T_vis_taylor_Delta_1e-06": 0.010000000000000002,
+        "T_vis_kinematic_Delta_1e-06": 0.01005033585350145,
+        "T_vis_taylor_Delta_1e-04": 0.046415888336127795,
+        "T_vis_kinematic_Delta_1e-04": 0.04752764423616331,
+        "T_vis_taylor_Delta_1e-02": 0.2154434690031884,
+        "T_vis_kinematic_Delta_1e-02": 0.24263664949853309
+      },
+      {
+        "m": 4,
+        "DOP853_converged": true,
+        "DOP853_T_escape_loss1e2": 0.9246314533883162,
+        "DOP853_final_loss_T60": 4.3764656958301343e-13,
+        "DOP853_final_a": 0.9999990829410484,
+        "DOP853_final_b": 1.000001926716513,
+        "DOP853_manifold_product_am_b2": 1.0000001851918425,
+        "T_vis_emp_Delta_1e-06": 0.03213252121882683,
+        "T_vis_emp_Delta_1e-04": 0.10524232406025816,
+        "T_vis_emp_Delta_1e-02": 0.3634415973553471,
+        "T_vis_taylor_Delta_1e-06": 0.03162277660168379,
+        "T_vis_kinematic_Delta_1e-06": 0.032133574023085816,
+        "T_vis_taylor_Delta_1e-04": 0.1,
+        "T_vis_kinematic_Delta_1e-04": 0.10536051565782628,
+        "T_vis_taylor_Delta_1e-02": 0.31622776601683794,
+        "T_vis_kinematic_Delta_1e-02": 0.3801304080661717
+      },
+      {
+        "m": 5,
+        "DOP853_converged": true,
+        "DOP853_T_escape_loss1e2": 0.987785607121788,
+        "DOP853_final_loss_T60": 1.7700349283483796e-10,
+        "DOP853_final_a": 0.9999814609821721,
+        "DOP853_final_b": 1.0000479547212673,
+        "DOP853_manifold_product_am_b2": 1.0000032111997208,
+        "T_vis_emp_Delta_1e-06": 0.06517305828789885,
+        "T_vis_emp_Delta_1e-04": 0.17242339469531345,
+        "T_vis_emp_Delta_1e-02": 0.48687296182789674,
+        "T_vis_taylor_Delta_1e-06": 0.06309573444801932,
+        "T_vis_kinematic_Delta_1e-06": 0.06517417319943086,
+        "T_vis_taylor_Delta_1e-04": 0.15848931924611134,
+        "T_vis_kinematic_Delta_1e-04": 0.17255657291383555,
+        "T_vis_taylor_Delta_1e-02": 0.39810717055349726,
+        "T_vis_kinematic_Delta_1e-02": 0.5076758736967452
+      },
+      {
+        "m": 8,
+        "DOP853_converged": true,
+        "DOP853_T_escape_loss1e2": 1.1569553999401196,
+        "DOP853_final_loss_T60": 1.7024755168697058e-07,
+        "DOP853_final_a": 0.9994204814798778,
+        "DOP853_final_b": 1.0023556228641357,
+        "DOP853_manifold_product_am_b2": 1.0000682157475174,
+        "T_vis_emp_Delta_1e-06": 0.1958041732756693,
+        "T_vis_emp_Delta_1e-04": 0.379935152877915,
+        "T_vis_emp_Delta_1e-02": 0.7906450726026668,
+        "T_vis_taylor_Delta_1e-06": 0.1778279410038923,
+        "T_vis_kinematic_Delta_1e-06": 0.19580558831629835,
+        "T_vis_taylor_Delta_1e-04": 0.31622776601683794,
+        "T_vis_kinematic_Delta_1e-04": 0.3801304080661717,
+        "T_vis_taylor_Delta_1e-02": 0.5623413251903491,
+        "T_vis_kinematic_Delta_1e-02": 0.8263159536596734
+      },
+      {
+        "m": 16,
+        "DOP853_converged": true,
+        "DOP853_T_escape_loss1e2": 1.4865569407130839,
+        "DOP853_final_loss_T60": 8.739220759196768e-07,
+        "DOP853_final_a": 0.9986804307697762,
+        "DOP853_final_b": 1.010660508251559,
+        "DOP853_manifold_product_am_b2": 1.0000811245861987,
+        "T_vis_emp_Delta_1e-06": 0.5476536993982564,
+        "T_vis_emp_Delta_1e-04": 0.8258587173027215,
+        "T_vis_emp_Delta_1e-02": 1.3001072762559023,
+        "T_vis_taylor_Delta_1e-06": 0.4216965034285822,
+        "T_vis_kinematic_Delta_1e-06": 0.5476564675429391,
+        "T_vis_taylor_Delta_1e-04": 0.5623413251903491,
+        "T_vis_kinematic_Delta_1e-04": 0.8263159536596734,
+        "T_vis_taylor_Delta_1e-02": 0.7498942093324559,
+        "T_vis_kinematic_Delta_1e-02": 1.3858712879577868
+      }
+    ],
+    "detector_recall_on_escaping_quantized_runs_phi0": {
+      "total_escaping_phi0_runs": 17,
+      "Gamma_0_recall": 0.11764705882352941,
+      "probe_k5_recall": 0.35294117647058826,
+      "probe_k20_recall": 0.7058823529411765,
+      "probe_k100_recall": 0.9411764705882353
+    },
+    "anomalies_logged": [
+      "ANOM-S03-E3-01",
+      "ANOM-S03-E3-02"
+    ]
+  },
+  "negative_controls": [
+    {
+      "name": "model_E_invariant_zero_output2_for_all_depths_m",
+      "description": "At theta_E=(0,0), b(t)=0 is invariant for every m in {2,3,4,5,8,16}, keeping Gamma_E(0)=0 and f_2(t)=0 identically.",
+      "passed": true,
+      "depths_verified": [
+        2,
+        3,
+        4,
+        5,
+        8,
+        16
+      ]
+    }
+  ],
+  "metrics": {
+    "depths_tested_count": 6,
+    "gamma_blind_depths_count": 5,
+    "continuous_DOP853_global_convergence_rate": 1.0,
+    "m2_DOP853_T_escape": 1.066344637445143,
+    "m16_DOP853_T_escape": 1.4865569407130839,
+    "m16_Delta1e2_T_vis_naive_taylor": 0.7498942093324559,
+    "m16_Delta1e2_T_vis_empirical": 1.3001072762559023,
+    "Gamma_0_recall_on_escaping_runs": 0.11764705882352941,
+    "probe_k5_recall_on_escaping_runs": 0.35294117647058826,
+    "probe_k20_recall_on_escaping_runs": 0.7058823529411765,
+    "probe_k100_recall_on_escaping_runs": 0.9411764705882353,
+    "macroscopic_b0_1_frozen_count_phi0": 1,
+    "m16_post_convergence_rebound_count_of_9": 7,
+    "runtime_sec": 13.3095
+  },
+  "verdict": "PASS",
+  "go_nogo": "DISCOVERY_LOCKED",
+  "notes": [
+    "Gamma_0 detects only m=2 (recall 11.8% across escaping quantized runs), missing 100% of m >= 3 models!",
+    "Finite-step rollout probes raise recall dramatically (k=20 -> 70.6%, k=100 -> 94.1% on escaping runs), while naive Taylor visibility Delta^(1/m) diverges from true kinematic -ln(1 - Delta^(1/m)) ~ ln(m).",
+    "Genuine unexpected anomaly at m=16: flat O(t^16) origin invisibility coexists with steep O(m^2)=261 target Hessian stiffness (> 2/eta = 100), causing discrete GD to reach L<=1e-2 at step 75 and then violently rebound to L~0.50!"
+  ]
+}

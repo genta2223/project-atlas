@@ -1,0 +1,13 @@
+trap_type,b0,noise_mode,trace_Sigma_xi,escape_prob,median_escape_step,post_escape_blowup_rate,mean_final_loss_nondiverged
+structural_b0_eq_0,0.0,none,0.0,0.0,,0.0,0.50005
+structural_b0_eq_0,0.0,stochastic_rounding,0.0,0.0,,0.0,0.5
+structural_b0_eq_0,0.0,additive_a_direction,1.225e-07,0.0,,0.0,0.5000007649999999
+structural_b0_eq_0,0.0,additive_b_direction,1.225e-07,1.0,116.0,0.0,1.567160733835456e-06
+structural_b0_eq_0,0.0,isotropic,1.225e-07,1.0,140.0,0.0,1.33551811531727e-06
+structural_b0_eq_0,0.0,gradient_noise,0.0,0.0,,0.0,0.5008848675
+quantized_b0_eq_0002,0.002,none,0.0,0.0,,0.0,0.5000365716837161
+quantized_b0_eq_0002,0.002,stochastic_rounding,0.0,1.0,109.5,0.0,0.0
+quantized_b0_eq_0002,0.002,additive_a_direction,1.225e-07,0.0,,0.0,0.4999970868993026
+quantized_b0_eq_0002,0.002,additive_b_direction,1.225e-07,1.0,108.0,0.0,1.5322306857350776e-06
+quantized_b0_eq_0002,0.002,isotropic,1.225e-07,1.0,118.5,0.0,1.3027769416032985e-06
+quantized_b0_eq_0002,0.002,gradient_noise,0.0,0.96,158.0,0.9,0.38228573286271555

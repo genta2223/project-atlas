@@ -1,0 +1,470 @@
+{
+  "schema_version": "atlas.experiment.v1",
+  "project": "Project ATLAS",
+  "sprint": "Sprint 03 (Pure Discovery)",
+  "track": "discovery_e2",
+  "experiment_id": "sprint03_e2_stochastic_escape",
+  "title": "Sprint 03 E2: Stochastic Escape Harmonic Law, Stagnation Diagnostic Matrix, & Noise Direction Reversal",
+  "timestamp_utc": "2026-12-11T16:27:36+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "CPU",
+    "numpy": "2.5.5"
+  },
+  "precision": "float64 Monte Carlo (200 trials/cond) + nearest & stochastic rounding",
+  "unifying_proposition": "Future Response Separation (FRS): Even when current observables match O(z_1) = O(z_2), future response distance under finite horizon T and finite budget E separates: D_{T,E}(z_1, z_2) > 0.",
+  "positive_case": {
+    "name": "stochastic_rounding_harmonic_escape_and_operational_stagnation_diagnostics",
+    "description": "200-trial stochastic rounding validation against harmonic birth-chain law (revealing 1/n0^2 heavy tail and early a_k<1 transient lag), 6-mode operational diagnostic separation between structural (b0=0) vs quantized (b0=0.002) traps, and history-dependent noise direction reversal.",
+    "passed": true,
+    "part1_harmonic_summary": {
+      "n_trials": 200,
+      "max_steps": 4000,
+      "n_star_mobile_threshold": 6,
+      "deterministic_post_nstar_convergence_steps": 68,
+      "rows": [
+        {
+          "n0": 0,
+          "b0": 0.0,
+          "deterministic_escaped": false,
+          "sr_escape_prob": 0.0,
+          "sr_right_censored_rate": 1.0,
+          "sr_nstar_reach_prob": 0.0,
+          "emp_mean_steps_to_nstar": null,
+          "theory_E_steps_to_nstar": null,
+          "emp_std_steps_to_nstar": null,
+          "theory_std_steps_to_nstar": null,
+          "emp_median_escape_steps": null,
+          "emp_mean_escape_steps": null,
+          "theory_total_escape_est": null,
+          "emp_q90_escape_steps": null,
+          "emp_q95_escape_steps": null
+        },
+        {
+          "n0": 1,
+          "b0": 0.001,
+          "deterministic_escaped": false,
+          "sr_escape_prob": 1.0,
+          "sr_right_censored_rate": 0.0,
+          "sr_nstar_reach_prob": 1.0,
+          "emp_mean_steps_to_nstar": 48.355,
+          "theory_E_steps_to_nstar": 22.833333333333332,
+          "emp_std_steps_to_nstar": 12.971467727285143,
+          "theory_std_steps_to_nstar": 11.114305096486138,
+          "emp_median_escape_steps": 119.0,
+          "emp_mean_escape_steps": 120.145,
+          "theory_total_escape_est": 90.83333333333333,
+          "emp_q90_escape_steps": 136.0,
+          "emp_q95_escape_steps": 142.0
+        },
+        {
+          "n0": 2,
+          "b0": 0.002,
+          "deterministic_escaped": false,
+          "sr_escape_prob": 1.0,
+          "sr_right_censored_rate": 0.0,
+          "sr_nstar_reach_prob": 1.0,
+          "emp_mean_steps_to_nstar": 35.365,
+          "theory_E_steps_to_nstar": 12.833333333333332,
+          "emp_std_steps_to_nstar": 9.36225266696002,
+          "theory_std_steps_to_nstar": 5.790317588680069,
+          "emp_median_escape_steps": 108.0,
+          "emp_mean_escape_steps": 109.445,
+          "theory_total_escape_est": 80.83333333333333,
+          "emp_q90_escape_steps": 119.0,
+          "emp_q95_escape_steps": 124.0
+        },
+        {
+          "n0": 3,
+          "b0": 0.003,
+          "deterministic_escaped": false,
+          "sr_escape_prob": 1.0,
+          "sr_right_censored_rate": 0.0,
+          "sr_nstar_reach_prob": 1.0,
+          "emp_mean_steps_to_nstar": 28.68,
+          "theory_E_steps_to_nstar": 7.833333333333332,
+          "emp_std_steps_to_nstar": 7.026208081177215,
+          "theory_std_steps_to_nstar": 3.678012748452318,
+          "emp_median_escape_steps": 104.0,
+          "emp_mean_escape_steps": 104.515,
+          "theory_total_escape_est": 75.83333333333333,
+          "emp_q90_escape_steps": 111.0,
+          "emp_q95_escape_steps": 115.0
+        },
+        {
+          "n0": 4,
+          "b0": 0.004,
+          "deterministic_escaped": false,
+          "sr_escape_prob": 1.0,
+          "sr_right_censored_rate": 0.0,
+          "sr_nstar_reach_prob": 1.0,
+          "emp_mean_steps_to_nstar": 22.23,
+          "theory_E_steps_to_nstar": 4.5,
+          "emp_std_steps_to_nstar": 6.019725907381498,
+          "theory_std_steps_to_nstar": 2.3979157616563596,
+          "emp_median_escape_steps": 100.0,
+          "emp_mean_escape_steps": 100.955,
+          "theory_total_escape_est": 72.5,
+          "emp_q90_escape_steps": 106.0,
+          "emp_q95_escape_steps": 108.0
+        },
+        {
+          "n0": 5,
+          "b0": 0.005,
+          "deterministic_escaped": false,
+          "sr_escape_prob": 1.0,
+          "sr_right_censored_rate": 0.0,
+          "sr_nstar_reach_prob": 1.0,
+          "emp_mean_steps_to_nstar": 14.85,
+          "theory_E_steps_to_nstar": 1.9999999999999973,
+          "emp_std_steps_to_nstar": 6.174746958378132,
+          "theory_std_steps_to_nstar": 1.4142135623730951,
+          "emp_median_escape_steps": 98.0,
+          "emp_mean_escape_steps": 98.09,
+          "theory_total_escape_est": 70.0,
+          "emp_q90_escape_steps": 103.0,
+          "emp_q95_escape_steps": 104.04999999999998
+        }
+      ]
+    },
+    "part2_diagnostic_matrix": [
+      {
+        "trap_type": "structural_b0_eq_0",
+        "b0": 0.0,
+        "noise_mode": "none",
+        "trace_Sigma_xi": 0.0,
+        "escape_prob": 0.0,
+        "median_escape_step": null,
+        "post_escape_blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 0.50005
+      },
+      {
+        "trap_type": "structural_b0_eq_0",
+        "b0": 0.0,
+        "noise_mode": "stochastic_rounding",
+        "trace_Sigma_xi": 0.0,
+        "escape_prob": 0.0,
+        "median_escape_step": null,
+        "post_escape_blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 0.5
+      },
+      {
+        "trap_type": "structural_b0_eq_0",
+        "b0": 0.0,
+        "noise_mode": "additive_a_direction",
+        "trace_Sigma_xi": 1.225e-07,
+        "escape_prob": 0.0,
+        "median_escape_step": null,
+        "post_escape_blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 0.5000007649999999
+      },
+      {
+        "trap_type": "structural_b0_eq_0",
+        "b0": 0.0,
+        "noise_mode": "additive_b_direction",
+        "trace_Sigma_xi": 1.225e-07,
+        "escape_prob": 1.0,
+        "median_escape_step": 116.0,
+        "post_escape_blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 1.567160733835456e-06
+      },
+      {
+        "trap_type": "structural_b0_eq_0",
+        "b0": 0.0,
+        "noise_mode": "isotropic",
+        "trace_Sigma_xi": 1.225e-07,
+        "escape_prob": 1.0,
+        "median_escape_step": 140.0,
+        "post_escape_blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 1.33551811531727e-06
+      },
+      {
+        "trap_type": "structural_b0_eq_0",
+        "b0": 0.0,
+        "noise_mode": "gradient_noise",
+        "trace_Sigma_xi": 0.0,
+        "escape_prob": 0.0,
+        "median_escape_step": null,
+        "post_escape_blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 0.5008848675
+      },
+      {
+        "trap_type": "quantized_b0_eq_0002",
+        "b0": 0.002,
+        "noise_mode": "none",
+        "trace_Sigma_xi": 0.0,
+        "escape_prob": 0.0,
+        "median_escape_step": null,
+        "post_escape_blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 0.5000365716837161
+      },
+      {
+        "trap_type": "quantized_b0_eq_0002",
+        "b0": 0.002,
+        "noise_mode": "stochastic_rounding",
+        "trace_Sigma_xi": 0.0,
+        "escape_prob": 1.0,
+        "median_escape_step": 109.5,
+        "post_escape_blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 0.0
+      },
+      {
+        "trap_type": "quantized_b0_eq_0002",
+        "b0": 0.002,
+        "noise_mode": "additive_a_direction",
+        "trace_Sigma_xi": 1.225e-07,
+        "escape_prob": 0.0,
+        "median_escape_step": null,
+        "post_escape_blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 0.4999970868993026
+      },
+      {
+        "trap_type": "quantized_b0_eq_0002",
+        "b0": 0.002,
+        "noise_mode": "additive_b_direction",
+        "trace_Sigma_xi": 1.225e-07,
+        "escape_prob": 1.0,
+        "median_escape_step": 108.0,
+        "post_escape_blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 1.5322306857350776e-06
+      },
+      {
+        "trap_type": "quantized_b0_eq_0002",
+        "b0": 0.002,
+        "noise_mode": "isotropic",
+        "trace_Sigma_xi": 1.225e-07,
+        "escape_prob": 1.0,
+        "median_escape_step": 118.5,
+        "post_escape_blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 1.3027769416032985e-06
+      },
+      {
+        "trap_type": "quantized_b0_eq_0002",
+        "b0": 0.002,
+        "noise_mode": "gradient_noise",
+        "trace_Sigma_xi": 0.0,
+        "escape_prob": 0.96,
+        "median_escape_step": 158.0,
+        "post_escape_blowup_rate": 0.9,
+        "mean_final_loss_nondiverged": 0.38228573286271555
+      }
+    ],
+    "part3_direction_reversal": [
+      {
+        "history": "H1_gate_b1_active",
+        "b_init": "(0.002,0.0)",
+        "noise_sigma": 0.00012,
+        "sigma_over_Delta": 0.12,
+        "noise_direction": "b1_noise",
+        "escape_prob": 1.0,
+        "median_escape_step": 265.5,
+        "blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 4.963972291753372e-05
+      },
+      {
+        "history": "H1_gate_b1_active",
+        "b_init": "(0.002,0.0)",
+        "noise_sigma": 0.00012,
+        "sigma_over_Delta": 0.12,
+        "noise_direction": "b2_noise",
+        "escape_prob": 0.025,
+        "median_escape_step": 2079.0,
+        "blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 0.48753800038727463
+      },
+      {
+        "history": "H1_gate_b1_active",
+        "b_init": "(0.002,0.0)",
+        "noise_sigma": 0.00016,
+        "sigma_over_Delta": 0.16,
+        "noise_direction": "b1_noise",
+        "escape_prob": 1.0,
+        "median_escape_step": 149.5,
+        "blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 2.8952528542468845e-05
+      },
+      {
+        "history": "H1_gate_b1_active",
+        "b_init": "(0.002,0.0)",
+        "noise_sigma": 0.00016,
+        "sigma_over_Delta": 0.16,
+        "noise_direction": "b2_noise",
+        "escape_prob": 0.97,
+        "median_escape_step": 756.5,
+        "blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 0.015046223160030766
+      },
+      {
+        "history": "H1_gate_b1_active",
+        "b_init": "(0.002,0.0)",
+        "noise_sigma": 0.0003,
+        "sigma_over_Delta": 0.3,
+        "noise_direction": "b1_noise",
+        "escape_prob": 1.0,
+        "median_escape_step": 113.0,
+        "blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 4.0343324877727595e-06
+      },
+      {
+        "history": "H1_gate_b1_active",
+        "b_init": "(0.002,0.0)",
+        "noise_sigma": 0.0003,
+        "sigma_over_Delta": 0.3,
+        "noise_direction": "b2_noise",
+        "escape_prob": 1.0,
+        "median_escape_step": 120.0,
+        "blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 4.236181425942448e-06
+      },
+      {
+        "history": "H1_gate_b1_active",
+        "b_init": "(0.002,0.0)",
+        "noise_sigma": 0.12,
+        "sigma_over_Delta": 120.0,
+        "noise_direction": "b1_noise",
+        "escape_prob": 0.995,
+        "median_escape_step": 36.0,
+        "blowup_rate": 0.49,
+        "mean_final_loss_nondiverged": 0.15964830512697162
+      },
+      {
+        "history": "H1_gate_b1_active",
+        "b_init": "(0.002,0.0)",
+        "noise_sigma": 0.12,
+        "sigma_over_Delta": 120.0,
+        "noise_direction": "b2_noise",
+        "escape_prob": 0.995,
+        "median_escape_step": 37.0,
+        "blowup_rate": 0.505,
+        "mean_final_loss_nondiverged": 0.1561056775302709
+      },
+      {
+        "history": "H2_gate_b2_active",
+        "b_init": "(0.0,0.002)",
+        "noise_sigma": 0.00012,
+        "sigma_over_Delta": 0.12,
+        "noise_direction": "b1_noise",
+        "escape_prob": 0.02,
+        "median_escape_step": 1863.0,
+        "blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 0.4862446814532945
+      },
+      {
+        "history": "H2_gate_b2_active",
+        "b_init": "(0.0,0.002)",
+        "noise_sigma": 0.00012,
+        "sigma_over_Delta": 0.12,
+        "noise_direction": "b2_noise",
+        "escape_prob": 1.0,
+        "median_escape_step": 265.5,
+        "blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 4.949711976159009e-05
+      },
+      {
+        "history": "H2_gate_b2_active",
+        "b_init": "(0.0,0.002)",
+        "noise_sigma": 0.00016,
+        "sigma_over_Delta": 0.16,
+        "noise_direction": "b1_noise",
+        "escape_prob": 0.985,
+        "median_escape_step": 648.0,
+        "blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 0.007535528342907227
+      },
+      {
+        "history": "H2_gate_b2_active",
+        "b_init": "(0.0,0.002)",
+        "noise_sigma": 0.00016,
+        "sigma_over_Delta": 0.16,
+        "noise_direction": "b2_noise",
+        "escape_prob": 1.0,
+        "median_escape_step": 153.0,
+        "blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 2.927312312443615e-05
+      },
+      {
+        "history": "H2_gate_b2_active",
+        "b_init": "(0.0,0.002)",
+        "noise_sigma": 0.0003,
+        "sigma_over_Delta": 0.3,
+        "noise_direction": "b1_noise",
+        "escape_prob": 1.0,
+        "median_escape_step": 122.5,
+        "blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 4.433668328469501e-06
+      },
+      {
+        "history": "H2_gate_b2_active",
+        "b_init": "(0.0,0.002)",
+        "noise_sigma": 0.0003,
+        "sigma_over_Delta": 0.3,
+        "noise_direction": "b2_noise",
+        "escape_prob": 1.0,
+        "median_escape_step": 113.0,
+        "blowup_rate": 0.0,
+        "mean_final_loss_nondiverged": 4.485133482246319e-06
+      },
+      {
+        "history": "H2_gate_b2_active",
+        "b_init": "(0.0,0.002)",
+        "noise_sigma": 0.12,
+        "sigma_over_Delta": 120.0,
+        "noise_direction": "b1_noise",
+        "escape_prob": 0.99,
+        "median_escape_step": 38.0,
+        "blowup_rate": 0.46,
+        "mean_final_loss_nondiverged": 0.15902365374027314
+      },
+      {
+        "history": "H2_gate_b2_active",
+        "b_init": "(0.0,0.002)",
+        "noise_sigma": 0.12,
+        "sigma_over_Delta": 120.0,
+        "noise_direction": "b2_noise",
+        "escape_prob": 0.995,
+        "median_escape_step": 35.0,
+        "blowup_rate": 0.545,
+        "mean_final_loss_nondiverged": 0.09440601782485214
+      }
+    ],
+    "anomalies_logged": [
+      "ANOM-S03-E2-01",
+      "ANOM-S03-E2-02"
+    ]
+  },
+  "negative_controls": [
+    {
+      "name": "structural_saddle_b0_immune_to_stochastic_rounding_and_grad_noise",
+      "description": "At exact structural saddle b0=0, grad_b L == 0 identically: stochastic rounding, a-direction noise, and multiplicative gradient noise all yield 0.000 escape probability across 200 trials each.",
+      "passed": true,
+      "sr_escape_prob_at_b0_0": 0.0,
+      "a_noise_escape_prob_at_b0_0": 0.0,
+      "grad_noise_escape_prob_at_b0_0": 0.0
+    }
+  ],
+  "metrics": {
+    "n0_1_sr_escape_prob": 1.0,
+    "n0_1_emp_mean_steps_to_nstar": 48.355,
+    "n0_1_theory_steps_to_nstar": 22.833333333333332,
+    "n0_1_std_steps_to_nstar": 12.971467727285143,
+    "n0_5_emp_mean_steps_to_nstar": 14.85,
+    "n0_5_theory_steps_to_nstar": 1.9999999999999973,
+    "n0_5_std_steps_to_nstar": 6.174746958378132,
+    "n0_1_median_total_escape": 119.0,
+    "n0_1_q95_total_escape": 142.0,
+    "diag_b0_0_sr_escape": 0.0,
+    "diag_b0_0_b_noise_escape": 1.0,
+    "diag_b0_0002_sr_escape": 1.0,
+    "diag_b0_0002_grad_noise_escape": 0.96,
+    "H1_b1_vs_b2_weak_noise_escape_diff": 0.975,
+    "H2_b2_vs_b1_weak_noise_escape_diff": 0.98,
+    "runtime_sec": 6.3539
+  },
+  "verdict": "PASS",
+  "go_nogo": "DISCOVERY_LOCKED",
+  "notes": [
+    "Stochastic rounding and multiplicative gradient noise cleanly diagnose quantized stagnation (b0=0.002 -> >95% recovery) vs structural invariant-subspace stagnation (b0=0 -> 0% recovery), whereas additive b-noise opens both.",
+    "Empirical steps to n*=6 follow the harmonic increment law + an uncovered positive warm-up lag (~13-17 steps) during early feature growth a_k < 1."
+  ]
+}

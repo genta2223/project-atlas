@@ -17,9 +17,12 @@ VALID_TRACKS = (
     "prism_holonomy",
     "vortex_holonomy",
     "ensemble",
+    "discovery_e1",
+    "discovery_e2",
+    "discovery_e3",
 )
-VALID_VERDICTS = ("PASS", "FAIL", "PARTIAL")
-VALID_GO_NOGO = ("GO", "STRONG GO", "NO-GO", "CONDITIONAL-GO", "PIVOT")
+VALID_VERDICTS = ("PASS", "FAIL", "PARTIAL", "DISCOVERY_LOGGED")
+VALID_GO_NOGO = ("GO", "STRONG GO", "NO-GO", "CONDITIONAL-GO", "PIVOT", "DISCOVERY_LOCKED")
 VALID_FAILURE_TYPES = (
     "STRUCTURAL",
     "FINITE_TIME",

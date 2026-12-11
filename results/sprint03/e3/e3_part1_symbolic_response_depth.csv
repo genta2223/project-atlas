@@ -1,0 +1,7 @@
+m,obs_0th_1st_order_match,Gamma_R_0,Gamma_E_0,Kdot_R_0_is_zero,Gamma_is_blind_false_negative,response_depth_d_resp,mth_derivative_Delta_f2_at_0,matches_m_factorial
+2,True,2.0,0.0,False,False,2,2,True
+3,True,0.0,0.0,True,True,3,6,True
+4,True,0.0,0.0,True,True,4,24,True
+5,True,0.0,0.0,True,True,5,120,True
+8,True,0.0,0.0,True,True,8,40320,True
+16,True,0.0,0.0,True,True,16,20922789888000,True

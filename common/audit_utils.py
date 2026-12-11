@@ -8,7 +8,11 @@ from typing import Any
 
 
 EXCLUDED_DIRS = {".git", "__pycache__", ".pytest_cache", ".venv", "venv"}
-MANIFEST_REL_PATHS = {"audit/sha256_manifest.txt", "audit/sprint02_sha256_manifest.txt"}
+MANIFEST_REL_PATHS = {
+    "audit/sha256_manifest.txt",
+    "audit/sprint02_sha256_manifest.txt",
+    "audit/sprint03_sha256_manifest.txt",
+}
 
 
 def sha256_file(path: Path) -> str:
