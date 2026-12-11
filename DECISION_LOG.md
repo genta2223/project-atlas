@@ -77,3 +77,18 @@
      - SymPy proved $\dot{K}_R(0)=0$ and $\Gamma_R(0)=0=\Gamma_E(0)$ for **`5/6` depths ($m \in \{3,4,5,8,16\}$)** ($\frac{d^m}{dt^m}\Delta f_2|_{t=0} = m!$), reducing $\Gamma_0$ recall on escaping runs to **`11.8%`**, whereas finite-step rollout probes achieved `35.3%` ($k=5$), `70.6%` ($k=20$), and `94.1%` ($k=100$).
      - Uncovered two unexpected phenomena at $m=16$: (i) naive Taylor visibility $\Delta^{1/16} = 0.750\text{ s}$ fails against true kinematic visibility $-\ln(1-\Delta^{1/16}) \approx 1.300\text{ s} \sim \ln m$; (ii) discrete GD ($\eta=0.02$, even at fine $\Delta=10^{-6}$) reaches $L \le 10^{-2}$ at step `75` and **violently rebounds to $L \approx 0.31..0.52$ across `7/9` runs** because target Hessian stiffness $\lambda_{\max}(H(1,1)) \approx m^2+5 = 261 > 2/\eta = 100$ violates discrete stability right after escaping flat origin invisibility!
 - **Gate Status**: Remains **`LOCKED` (`Pure Discovery Phase`)**; no paper files generated.
+
+---
+
+## [DL-005] 2026-12-12 — 6-Persona ToT Round 2 (Anti-Consensus) Gemini Blind Pre-Commitment
+- **Context**: Ahead of receiving ChatGPT's independent Round 2 evaluation on Sprint 03 (`d552cb0`), locked Gemini's 4-turn 6-Persona ToT (Einstein, Dirac, von Neumann + Assistant A [Math], Assistant B [Precision/Confounders], Assistant C [Anti-Consensus Explorer]) into GitHub SSOT with SHA-256 manifest verification to guarantee zero post-hoc editing.
+- **Key Pre-Committed Artifacts**:
+  - Narrative 4-turn blind log: `meta/independent_predictions/tot_round2_gemini_blind.md`
+  - Machine-readable ablation record: `meta/exploration_ablation.jsonl` (`round_id: "TOT-R2-S03"`, `blind_status: "COMMITTED_BEFORE_CHATGPT_RESPONSE"`)
+  - Blind comparison table initialized (`ChatGPT: PENDING (Blind)`): `meta/tot_ablation_log.md`
+- **Key Substantive Highlights Locked**:
+  1. **Analytical Fixed-$\eta$ Emptiness Condition (Assistant A)**: $\frac{\Delta(m^2+5)}{8|b|} \ge 1 \implies$ empty globally convergent fixed-$\eta$ window (mandating Adam / LR-scheduler controls in Sprint 04).
+  2. **Scale-Confounder Guardrail (Assistant B)**: Natural MLP $\ell_2$-vs-$\ell_\infty$ experiments must control total $\ell_2$ weight norm and run both uniform INT8/fixed-point $\Delta$ and logarithmic FP16/BF16 ULP.
+  3. **Anti-Consensus Catch (Assistant C)**: Extracted the **Rescue-then-Destruction Paradox** from `ANOM-S03-E2-02` (`gradient_noise` rescues `96%` of quantized freezes then suffers `90%` quartic blow-up at target curvature) and enforced strict Generality bottleneck scoring (`Axis 2: 6/20`, provisional Gemini total **`56/100 LOCKED`**).
+  4. **Proposed Sprint 04 Tracks**: `E4-1` (norm-matched natural MLP $\ell_2$ vs $\ell_\infty$), `E4-2` (deep MLP Impossible $\eta$ Window + SGD Rescue-Destruction + Active Probe), `E4-3` (learned small RNN/SSM $2\times 2$ Train $\times$ Eval precision).
+- **Governance Invariant**: Official `discovery/discovery_to_review_gate.yaml` remains at `49/100 LOCKED` until ChatGPT's blind response is received and reconciled.

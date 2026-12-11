@@ -64,3 +64,22 @@ To benchmark the **3 Geniuses + 3 Assistants** cognitive architecture rigorously
 - **Valid Negative-Control Yield ($\mathrm{VNCY}$)**: Count of non-trivial negative controls that compile and separate gauge artifacts from true mechanisms.
 - **False-Alarm Penalty ($\mathrm{FAP}$)**: Fraction of assistant objections that are mathematically incorrect or obstructive without merit.
 - **Token-Normalized Defect Efficiency ($\mathrm{TNDE}$)**: $\mathrm{DCR}$ per $10^3$ completion tokens (Arm C vs. Arm D critical comparison).
+
+---
+
+## 4. Round 2 — Anti-Consensus Enhanced 6-Persona ToT Blind Comparison (Post-Sprint 03 `d552cb0`)
+
+- **Protocol Upgrade**: Assistant C elevated to **Anti-Consensus Explorer** (mandated to challenge Genius convergence and extract overlooked empirical anomalies from raw JSON/CSV outputs).
+- **Pre-Commitment Integrity**: Gemini's full 4-turn record (`meta/independent_predictions/tot_round2_gemini_blind.md`) and structured entry (`meta/exploration_ablation.jsonl`) are committed and SHA-256 locked on GitHub `main` **prior** to receiving ChatGPT's blind output. Official `discovery/discovery_to_review_gate.yaml` remains untouched (`49/100 LOCKED`) until blind reconciliation.
+
+### 4.1 Blind Comparison Matrix (`TOT-R2-S03`)
+
+| Dimension | Gemini 6-Persona ToT (Pre-Committed Blind) | ChatGPT 6-Persona ToT (Blind) | Post-Unblinding Reconciliation |
+| :--- | :--- | :--- | :--- |
+| **Record & Hash Anchor** | `meta/independent_predictions/tot_round2_gemini_blind.md` | `PENDING (Blind)` | `PENDING` |
+| **Provisional Gate Score** | **`56 / 100` (`LOCKED`, `+7` vs `49`)** | `PENDING (Blind)` | `PENDING` |
+| **Axis Breakdown (N / G / U / M / C)** | `9 / 6 / 13 / 15 / 13` (Generality `6/20` held flat as main bottleneck) | `PENDING (Blind)` | `PENDING` |
+| **Turn 1–2 Genius Consensus** | Quantization anisotropy ($\ell_2 \to \ell_\infty$ symmetry breaking); Dual flatness–stiffness ($O(t^m)$ entrance vs $O(m^2)$ exit) $\implies$ **Impossible $\eta$ Window**; Active Probe showdown; VORTEX RNN/SSM restoration | `PENDING (Blind)` | `PENDING` |
+| **Turn 3 Assistant Math & Confounder Catches** | **Asst A**: Exact fixed-$\eta$ emptiness inequality $\frac{\Delta(m^2+5)}{8\|b\|} \ge 1$ + mandatory Adam/LR-schedule control.<br>**Asst B**: Weight-decay total norm shrinkage confounder $\implies$ norm-matched pairs + INT8 ($\Delta$) vs FP16/BF16 (ULP) dual run. | `PENDING (Blind)` | `PENDING` |
+| **Turn 3 Assistant C (Anti-Consensus) Catch** | **Rescue-then-Destruction Paradox** (`ANOM-S03-E2-02` hidden flip-side): Multiplicative `gradient_noise` (real mini-batch SGD structure) rescues `96%` of quantized traps at $b_0=0.002$ then triggers **`90%` quartic blow-up** at $O(1)$ stiffness! | `PENDING (Blind)` | `PENDING` |
+| **Proposed Sprint 04 Suite** | `E4-1`: Norm-matched natural MLP $\ell_2$ vs $\ell_\infty$ reversal<br>`E4-2`: Deep MLP Impossible $\eta$ Window + SGD Rescue-Destruction + Active Probe<br>`E4-3`: Learned small RNN/SSM $2\times 2$ Train-Prec $\times$ Eval-Prec | `PENDING (Blind)` | `PENDING` |
