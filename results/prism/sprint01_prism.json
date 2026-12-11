@@ -1,0 +1,157 @@
+{
+  "schema_version": "atlas.experiment.v1",
+  "project": "Project ATLAS",
+  "sprint": "Sprint 01",
+  "track": "prism",
+  "experiment_id": "sprint01_prism_exact_response",
+  "title": "PRISM Sprint 01: Exact (f0, K0)-Matched Higher-Order NTK Reorganization & Finite-Time Separation",
+  "timestamp_utc": "2026-12-11T15:13:24+00:00",
+  "environment": {
+    "python": "3.15.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "CPU",
+    "numpy": "2.5.5",
+    "sympy": "1.14.0"
+  },
+  "precision": "float64 + SymPy exact algebraic",
+  "unifying_proposition": "Future Response Separation (FRS): Even when current observables match O(z_1) = O(z_2), future response distance under finite horizon T and finite budget E separates: D_{T,E}(z_1, z_2) > 0.",
+  "positive_case": {
+    "name": "triple_product_exact_f0_K0_match_higher_order_separation",
+    "description": "f(a,b,c)=abc at A=(1,1,2) vs B=(sqrt(x_*),sqrt(x_*),2/x_*) with x_*=(sqrt(33)-1)/2, y=0. Exact f0=2, K0=9, rdot0=-18 match; strict Kdot0 (-96 vs -87.2853) and finite-time ODE separation.",
+    "passed": true,
+    "symbolic": {
+      "x_star_exact": "-1/2 + sqrt(33)/2",
+      "x_star_float": 2.3722813232690143,
+      "formulas": {
+        "K": "a**2*b**2 + a**2*c**2 + b**2*c**2",
+        "K_dot": "-4*a**2*b**2*c**2*(a**2 + b**2 + c**2)",
+        "r_dot": "-a*b*c*(a**2*b**2 + a**2*c**2 + b**2*c**2)",
+        "r_ddot": "a*b*c*(a**4*b**4 + 6*a**4*b**2*c**2 + a**4*c**4 + 6*a**2*b**4*c**2 + 6*a**2*b**2*c**4 + b**4*c**4)"
+      },
+      "model_A": {
+        "theta0": [
+          1.0,
+          1.0,
+          2.0
+        ],
+        "f0_exact": "2",
+        "K0_exact": "9",
+        "rdot0_exact": "-18",
+        "Kdot0_exact": "-96",
+        "Kdot0_float": -96.0,
+        "rddot0_exact": "354",
+        "rddot0_float": 354.0,
+        "Gamma0_float": -96.0
+      },
+      "model_B": {
+        "theta0": [
+          1.5402211929684042,
+          1.5402211929684042,
+          0.8430703308172536
+        ],
+        "f0_exact": "2",
+        "K0_exact": "9",
+        "rdot0_exact": "-18",
+        "Kdot0_exact": "15/2 - 33*sqrt(33)/2",
+        "Kdot0_float": -87.28528366787748,
+        "rddot0_exact": "147 + 33*sqrt(33)",
+        "rddot0_float": 336.57056733575496,
+        "Gamma0_float": -87.28528366787748
+      },
+      "differences": {
+        "Kdot_A_minus_Kdot_B_exact": "-207/2 + 33*sqrt(33)/2",
+        "Kdot_A_minus_Kdot_B_float": -8.714716332122528,
+        "rddot_A_minus_rddot_B_exact": "207 - 33*sqrt(33)",
+        "rddot_A_minus_rddot_B_float": 17.429432664245056
+      },
+      "checks": {
+        "f_A_eq_2": true,
+        "f_B_eq_2": true,
+        "f_match": true,
+        "K_A_eq_9": true,
+        "K_B_eq_9": true,
+        "K_match": true,
+        "rdot_match": true,
+        "Kdot_A_eq_minus_96": true,
+        "Kdot_separated": true,
+        "rddot_separated": true
+      },
+      "passed": true
+    },
+    "ode_summary": {
+      "t_span": [
+        0.0,
+        1.0
+      ],
+      "num_points": 2001,
+      "solver": "DOP853 (rtol=1e-12, atol=1e-14)",
+      "max_abs_r_separation": 0.1701070048401747,
+      "time_of_max_r_separation": 0.8975,
+      "l2_trajectory_distance_r": 0.13311166083223766,
+      "max_abs_K_separation": 1.9283690718925506,
+      "max_deviation_from_fixed_NTK_A": 0.4511408587185479,
+      "max_deviation_from_fixed_NTK_B": 0.36114999133492015,
+      "r_at_t1_A": 0.23302654915109142,
+      "r_at_t1_B": 0.06394748415304478,
+      "r_at_t1_fixed_NTK": 0.0002468196081733591,
+      "K_at_t1_A": 0.8420926095217948,
+      "K_at_t1_B": 2.7704616814143455,
+      "Gamma_t0_A": -96.0,
+      "Gamma_t0_B": -87.28528366787748,
+      "crossing_times_A": {
+        "r=1.0": 0.11842310629052284,
+        "r=0.5": 0.37629618636977513,
+        "r=0.2": null
+      },
+      "crossing_times_B": {
+        "r=1.0": 0.1098955007626739,
+        "r=0.5": 0.28918374682955605,
+        "r=0.2": 0.592491515163454
+      },
+      "crossing_time_diff_B_minus_A": {
+        "r=1.0": -0.008527605527848939,
+        "r=0.5": -0.08711243954021908
+      }
+    }
+  },
+  "negative_controls": [
+    {
+      "name": "bilinear_permutation_symmetry",
+      "description": "Bilinear model f(a,b)=ab at (1,2) vs (2,1): identical f0=2, K0=5, Kdot0=-16, and identical finite-time trajectories.",
+      "passed": true,
+      "f0": 2.0,
+      "K0": 5.0,
+      "Kdot0": -16.0,
+      "max_abs_r_diff": 0.0,
+      "max_abs_K_diff": 0.0,
+      "max_abs_Kdot_diff": 0.0
+    }
+  ],
+  "metrics": {
+    "f0_A": 2.0,
+    "f0_B": 2.0,
+    "K0_A": 9.0,
+    "K0_B": 9.0,
+    "rdot0_A": -18.0,
+    "rdot0_B": -18.0,
+    "Kdot0_A": -96.0,
+    "Kdot0_B": -87.28528366787748,
+    "Delta_Kdot0_A_minus_B": -8.714716332122528,
+    "Gamma0_A": -96.0,
+    "Gamma0_B": -87.28528366787748,
+    "rddot0_A": 354.0,
+    "rddot0_B": 336.57056733575496,
+    "max_finite_time_r_separation": 0.1701070048401747,
+    "t_at_max_r_separation": 0.8975,
+    "l2_r_separation_0_1": 0.13311166083223766,
+    "crossing_time_diff_r05_B_minus_A": -0.08711243954021908,
+    "negative_control_max_r_diff": 0.0,
+    "runtime_sec": 0.4275
+  },
+  "verdict": "PASS",
+  "go_nogo": "GO",
+  "notes": [
+    "Model B experiences milder kernel collapse (Kdot0_B = -87.2853 vs Kdot0_A = -96.0), preserving larger NTK K(t) along gradient flow and converging faster than Model A despite exact (f0, K0, rdot0) equivalence at t=0.",
+    "Bilinear negative control confirms zero spurious drift under exact permutation symmetry."
+  ]
+}

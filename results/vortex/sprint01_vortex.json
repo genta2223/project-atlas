@@ -1,0 +1,415 @@
+{
+  "schema_version": "atlas.experiment.v1",
+  "project": "Project ATLAS",
+  "sprint": "Sprint 01",
+  "track": "vortex",
+  "experiment_id": "sprint01_vortex_memory_noise",
+  "title": "VORTEX Sprint 01: Non-Normal Memory-Noise Pareto Frontier, Gauge Invariance, and Switching Amplification",
+  "timestamp_utc": "2026-12-11T15:13:26+00:00",
+  "environment": {
+    "python": "3.15.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "CPU",
+    "numpy": "2.5.5"
+  },
+  "precision": "float64 discrete Lyapunov exact linear solver",
+  "unifying_proposition": "Future Response Separation (FRS): Even when current observables match O(z_1) = O(z_2), future response distance under finite horizon T and finite budget E separates: D_{T,E}(z_1, z_2) > 0.",
+  "positive_case": {
+    "name": "nonnormal_jordan_shear_memory_noise_pareto",
+    "description": "216-configuration grid sweep over r in {0.5,0.8,0.95}, s in {0..4}, q in {0..1e-1}, R in {1e-8..1e-1}, L=100. Non-normal shear s unlocks rank-2 Jordan-chain lag memory (M_L from ~1.0 to ~1.98) at quantifiable noise amplification N, forming a strict Pareto frontier and switching instability bridge.",
+    "passed": true,
+    "grid_size": 216,
+    "control_1_readout_C01_vs_CId": {
+      "passed": true,
+      "max_C01_variation_across_s": 0.0,
+      "max_CId_memory_gain_over_normal_s0": 0.9999999978613282
+    },
+    "control_2_output_variance_normalized": {
+      "r": 0.8,
+      "q": 0.001,
+      "R": 0.001,
+      "max_normalization_error": 2.220446049250313e-16,
+      "M_L_range": [
+        0.9980039920159682,
+        1.9885832260848233
+      ],
+      "M_tail_10_range": [
+        0.017978441626229545,
+        0.3299260291920906
+      ],
+      "sweep": [
+        {
+          "s": 0.0,
+          "normalized_clean_output_var": 0.9999999999999998,
+          "M_L": 0.9980039920159682,
+          "M_tail_10": 0.017978441626229545,
+          "M_tail_20": 0.00020727731970198956,
+          "N_output_gain": 1.9999999999999996
+        },
+        {
+          "s": 0.1,
+          "normalized_clean_output_var": 1.0,
+          "M_L": 1.969431518137842,
+          "M_tail_10": 0.32268116586877177,
+          "M_tail_20": 0.015163024703378455,
+          "N_output_gain": 1.8876712328767122
+        },
+        {
+          "s": 0.5,
+          "normalized_clean_output_var": 1.0,
+          "M_L": 1.9885832260848233,
+          "M_tail_10": 0.3299260291920906,
+          "M_tail_20": 0.015511993321079321,
+          "N_output_gain": 1.240177909562639
+        },
+        {
+          "s": 1.0,
+          "normalized_clean_output_var": 1.0000000000000002,
+          "M_L": 1.9742827471672653,
+          "M_tail_10": 0.32923440796452674,
+          "M_tail_20": 0.015457717682261595,
+          "N_output_gain": 1.0732368896925861
+        },
+        {
+          "s": 2.0,
+          "normalized_clean_output_var": 0.9999999999999999,
+          "M_L": 1.9185069308779081,
+          "M_tail_10": 0.32582816051231456,
+          "M_tail_20": 0.01521503842308569,
+          "N_output_gain": 1.0193733556565412
+        },
+        {
+          "s": 4.0,
+          "normalized_clean_output_var": 1.0,
+          "M_L": 1.746870360700361,
+          "M_tail_10": 0.3152088852388492,
+          "M_tail_20": 0.014462245125217542,
+          "N_output_gain": 1.0049147503185487
+        }
+      ],
+      "passed": true
+    },
+    "control_4_switching_nonnormal_preview": {
+      "r": 0.75,
+      "s": 2.0,
+      "spectral_radius_A0": 0.75,
+      "spectral_radius_A1": 0.75,
+      "effective_per_step_radius_alternating": 2.25,
+      "sigma_max_step20_fixed_A0": 0.16919074274436824,
+      "sigma_max_step20_alternating": 11057332.320940012,
+      "passed": true
+    },
+    "reference_slice_r095_q1e3_R1e3": {
+      "s0_normal": {
+        "r": 0.95,
+        "s": 0.0,
+        "q": 0.001,
+        "R": 0.001,
+        "M_L": 0.9988686889476305,
+        "M_tail_10": 0.39674383942819663,
+        "M_tail_20": 0.14220461911065174,
+        "peak_lag": 1,
+        "N_state_gain": 20.512820512820507,
+        "N_output_gain": 20.512820512820507,
+        "M_L_C01": 0.9988686889476305
+      },
+      "s1_sheared": {
+        "r": 0.95,
+        "s": 1.0,
+        "q": 0.001,
+        "R": 0.001,
+        "M_L": 1.994048273002552,
+        "M_tail_10": 1.1283953802786948,
+        "M_tail_20": 0.8216379473916408,
+        "peak_lag": 1,
+        "N_state_gain": 2073.1435121967647,
+        "N_output_gain": 2073.1435121967647,
+        "M_L_C01": 0.9988686889476305
+      },
+      "s4_high_shear": {
+        "r": 0.95,
+        "s": 4.0,
+        "q": 0.001,
+        "R": 0.001,
+        "M_L": 1.9940579963087561,
+        "M_tail_10": 1.1284025288095538,
+        "M_tail_20": 0.8216445857294868,
+        "peak_lag": 1,
+        "N_state_gain": 32862.60388745593,
+        "N_output_gain": 32862.60388745593,
+        "M_L_C01": 0.9988686889476305
+      }
+    },
+    "pareto_frontier_q1e3_R1e3": [
+      {
+        "r": 0.5,
+        "s": 0.0,
+        "q": 0.001,
+        "R": 0.001,
+        "M_L": 0.9982530571499876,
+        "M_tail_10": 3.8080332075118545e-06,
+        "M_tail_20": 3.6316234660261674e-12,
+        "peak_lag": 1,
+        "N_state_gain": 2.6666666666666665,
+        "N_output_gain": 2.6666666666666665,
+        "M_L_C01": 0.9982530571499876
+      },
+      {
+        "r": 0.5,
+        "s": 0.1,
+        "q": 0.001,
+        "R": 0.001,
+        "M_L": 1.9076542328191795,
+        "M_tail_10": 0.0006395537829332299,
+        "M_tail_20": 2.694243667603856e-09,
+        "peak_lag": 1,
+        "N_state_gain": 2.696296296296296,
+        "N_output_gain": 2.696296296296296,
+        "M_L_C01": 0.9982530571499876
+      },
+      {
+        "r": 0.5,
+        "s": 0.5,
+        "q": 0.001,
+        "R": 0.001,
+        "M_L": 1.993154467221074,
+        "M_tail_10": 0.0006993254349563963,
+        "M_tail_20": 2.947210088379661e-09,
+        "peak_lag": 1,
+        "N_state_gain": 3.4074074074074074,
+        "N_output_gain": 3.4074074074074074,
+        "M_L_C01": 0.9982530571499876
+      },
+      {
+        "r": 0.5,
+        "s": 1.0,
+        "q": 0.001,
+        "R": 0.001,
+        "M_L": 1.9960861685703724,
+        "M_tail_10": 0.000701374933815808,
+        "M_tail_20": 2.955884006086479e-09,
+        "peak_lag": 1,
+        "N_state_gain": 5.62962962962963,
+        "N_output_gain": 5.62962962962963,
+        "M_L_C01": 0.9982530571499876
+      },
+      {
+        "r": 0.8,
+        "s": 0.5,
+        "q": 0.001,
+        "R": 0.001,
+        "M_L": 1.9967103267889141,
+        "M_tail_10": 0.33092184066149183,
+        "M_tail_20": 0.015569188102370825,
+        "peak_lag": 1,
+        "N_state_gain": 14.343278463648845,
+        "N_output_gain": 14.343278463648845,
+        "M_L_C01": 0.9986418470879603
+      },
+      {
+        "r": 0.5,
+        "s": 2.0,
+        "q": 0.001,
+        "R": 0.001,
+        "M_L": 1.9968217955601753,
+        "M_tail_10": 0.0007018891972065569,
+        "M_tail_20": 2.9580604787936974e-09,
+        "peak_lag": 1,
+        "N_state_gain": 14.518518518518519,
+        "N_output_gain": 14.518518518518519,
+        "M_L_C01": 0.9982530571499876
+      },
+      {
+        "r": 0.8,
+        "s": 1.0,
+        "q": 0.001,
+        "R": 0.001,
+        "M_L": 1.9972373321911296,
+        "M_tail_10": 0.33108707662439235,
+        "M_tail_20": 0.01557729950987364,
+        "peak_lag": 1,
+        "N_state_gain": 40.70644718792871,
+        "N_output_gain": 40.70644718792871,
+        "M_L_C01": 0.9986418470879603
+      },
+      {
+        "r": 0.8,
+        "s": 2.0,
+        "q": 0.001,
+        "R": 0.001,
+        "M_L": 1.9973691705132215,
+        "M_tail_10": 0.33112841288395706,
+        "M_tail_20": 0.015579328700372395,
+        "peak_lag": 1,
+        "N_state_gain": 146.15912208504812,
+        "N_output_gain": 146.15912208504812,
+        "M_L_C01": 0.9986418470879603
+      },
+      {
+        "r": 0.8,
+        "s": 4.0,
+        "q": 0.001,
+        "R": 0.001,
+        "M_L": 1.9974021355332334,
+        "M_tail_10": 0.331138748654332,
+        "M_tail_20": 0.01557983608171902,
+        "peak_lag": 1,
+        "N_state_gain": 567.969821673526,
+        "N_output_gain": 567.969821673526,
+        "M_L_C01": 0.9986418470879603
+      }
+    ],
+    "pareto_frontier_q1e6_R1e3": [
+      {
+        "r": 0.5,
+        "s": 0.0,
+        "q": 1e-06,
+        "R": 0.001,
+        "M_L": 0.9992495635777534,
+        "M_tail_10": 3.8118345778570305e-06,
+        "M_tail_20": 3.63524873529151e-12,
+        "peak_lag": 1,
+        "N_state_gain": 2.6666666666666665,
+        "N_output_gain": 2.6666666666666665,
+        "M_L_C01": 0.9992495635777534
+      },
+      {
+        "r": 0.5,
+        "s": 0.1,
+        "q": 1e-06,
+        "R": 0.001,
+        "M_L": 1.9585447841675563,
+        "M_tail_10": 0.0006744376364201357,
+        "M_tail_20": 2.8418670548279225e-09,
+        "peak_lag": 1,
+        "N_state_gain": 2.696296296296296,
+        "N_output_gain": 2.696296296296296,
+        "M_L_C01": 0.9992495635777534
+      },
+      {
+        "r": 0.5,
+        "s": 0.5,
+        "q": 1e-06,
+        "R": 0.001,
+        "M_L": 1.9973751149310164,
+        "M_tail_10": 0.0007015832128236501,
+        "M_tail_20": 2.9567529392235405e-09,
+        "peak_lag": 1,
+        "N_state_gain": 3.4074074074074074,
+        "N_output_gain": 3.4074074074074074,
+        "M_L_C01": 0.9992495635777534
+      },
+      {
+        "r": 0.5,
+        "s": 1.0,
+        "q": 1e-06,
+        "R": 0.001,
+        "M_L": 1.9986392797707484,
+        "M_tail_10": 0.000702466967418805,
+        "M_tail_20": 2.960493177660323e-09,
+        "peak_lag": 1,
+        "N_state_gain": 5.62962962962963,
+        "N_output_gain": 5.62962962962963,
+        "M_L_C01": 0.9992495635777534
+      },
+      {
+        "r": 0.8,
+        "s": 0.5,
+        "q": 1e-06,
+        "R": 0.001,
+        "M_L": 1.9992209286726126,
+        "M_tail_10": 0.33141433014182853,
+        "M_tail_20": 0.015592688502915744,
+        "peak_lag": 1,
+        "N_state_gain": 14.343278463648845,
+        "N_output_gain": 14.343278463648845,
+        "M_L_C01": 0.9996391302739711
+      },
+      {
+        "r": 0.8,
+        "s": 1.0,
+        "q": 1e-06,
+        "R": 0.001,
+        "M_L": 1.999361187768743,
+        "M_tail_10": 0.3314583066358102,
+        "M_tail_20": 0.015594847301962431,
+        "peak_lag": 1,
+        "N_state_gain": 40.70644718792871,
+        "N_output_gain": 40.70644718792871,
+        "M_L_C01": 0.9996391302739711
+      },
+      {
+        "r": 0.8,
+        "s": 2.0,
+        "q": 1e-06,
+        "R": 0.001,
+        "M_L": 1.999396258693255,
+        "M_tail_10": 0.33146930268771185,
+        "M_tail_20": 0.015595387096389251,
+        "peak_lag": 1,
+        "N_state_gain": 146.15912208504812,
+        "N_output_gain": 146.15912208504812,
+        "M_L_C01": 0.9996391302739711
+      },
+      {
+        "r": 0.8,
+        "s": 4.0,
+        "q": 1e-06,
+        "R": 0.001,
+        "M_L": 1.9994050268088592,
+        "M_tail_10": 0.3314720518212349,
+        "M_tail_20": 0.015595522050913625,
+        "peak_lag": 1,
+        "N_state_gain": 567.969821673526,
+        "N_output_gain": 567.969821673526,
+        "M_L_C01": 0.9996391302739711
+      }
+    ]
+  },
+  "negative_controls": [
+    {
+      "name": "similarity_transform_gauge_invariance",
+      "description": "Co-transforming (A,B,C,Q) -> (SAS^{-1}, SB, CS^{-1}, SQS^T) inflates departure-from-normality ||AA^T - A^TA||_F by >50x while keeping every lag memory m_ell invariant to machine precision.",
+      "passed": true,
+      "non_normality_fro_base": 1.4142135623730951,
+      "non_normality_fro_transformed": 14142.13562373095,
+      "non_normality_inflation_ratio": 9999.999999999998,
+      "M_L_base": 1.9972373321911296,
+      "M_L_transformed": 1.99723733219113,
+      "max_abs_m_ell_diff": 1.1102230246251565e-16,
+      "abs_M_L_diff": 4.440892098500626e-16
+    },
+    {
+      "name": "unobservable_shear_readout_C01",
+      "description": "With B=(0,1)^T and upper-triangular A_s, readout C=(0,1) observes only x_2 and is completely blind to non-normal shear s across all 36 (r, q, R) regimes (Delta M_L == 0).",
+      "passed": true,
+      "max_spread_across_s": 0.0
+    }
+  ],
+  "metrics": {
+    "grid_configurations_evaluated": 216,
+    "horizon_L": 100,
+    "ref_r095_s0_M_L": 0.9988686889476305,
+    "ref_r095_s1_M_L": 1.994048273002552,
+    "ref_r095_s0_M_tail_20": 0.14220461911065174,
+    "ref_r095_s1_M_tail_20": 0.8216379473916408,
+    "ref_r095_s0_N_state": 20.512820512820507,
+    "ref_r095_s1_N_state": 2073.1435121967647,
+    "ref_r095_s4_N_state": 32862.60388745593,
+    "pareto_points_q1e3_R1e3": 9,
+    "max_CId_gain_over_normal": 0.9999999978613282,
+    "max_C01_shear_sensitivity": 0.0,
+    "similarity_control_nonnormality_ratio": 9999.999999999998,
+    "similarity_control_max_m_ell_diff": 1.1102230246251565e-16,
+    "switching_step20_sigma_max_alternating": 11057332.320940012,
+    "switching_effective_step_radius": 2.25,
+    "runtime_sec": 0.5892
+  },
+  "verdict": "PASS",
+  "go_nogo": "GO",
+  "notes": [
+    "At s=0 (normal matrix) with B=(0,1)^T, x_1 stays identically zero, capping total memory capacity M_L <= 1; non-normal shear s>0 activates the delay-line Jordan coupling into x_1, lifting M_L toward 2 while amplifying state noise trace N quadratically in s/(1-r^2).",
+    "Similarity transform inflates ||AA^T - A^TA||_F by >99x with zero change in m_ell (<1e-15), confirming raw non-normality norms without noise/IO anchoring are gauge illusions.",
+    "Alternating stable non-normal matrices A(0), A(1) (rho=0.75 < 1) achieve effective per-step spectral radius > 1.78, directly motivating Sprint 02 input-switching SSMs and finite-precision collapse."
+  ]
+}

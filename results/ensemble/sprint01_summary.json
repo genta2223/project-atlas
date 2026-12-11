@@ -1,0 +1,58 @@
+{
+  "schema_version": "atlas.experiment.v1",
+  "project": "Project ATLAS",
+  "sprint": "Sprint 01",
+  "track": "ensemble",
+  "experiment_id": "sprint01_ensemble_summary",
+  "title": "Project ATLAS Sprint 01 Ensemble Baseline Summary (PRISM + VORTEX + HOLONOMY)",
+  "timestamp_utc": "2026-12-11T15:14:16+00:00",
+  "unifying_proposition": "Future Response Separation (FRS): O(z_1) = O(z_2) at t=0, yet D_{T,E}(z_1, z_2) > 0 under finite horizon T and finite budget E.",
+  "ast_zero_assert_audit": {
+    "passed": true,
+    "total_asserts": 0,
+    "files_checked": 7
+  },
+  "tracks": {
+    "prism": {
+      "verdict": "PASS",
+      "go_nogo": "GO",
+      "f0_matched": 2.0,
+      "K0_matched": 9.0,
+      "Kdot0_A": -96.0,
+      "Kdot0_B": -87.28528366787748,
+      "max_finite_time_r_separation": 0.1701070048401747,
+      "t_at_max_r_separation": 0.8975,
+      "l2_r_separation_0_1": 0.13311166083223766,
+      "crossing_time_diff_r05_B_minus_A": -0.08711243954021908,
+      "negative_control_max_r_diff": 0.0
+    },
+    "vortex": {
+      "verdict": "PASS",
+      "go_nogo": "GO",
+      "grid_configurations": 216,
+      "ref_r095_s0_M_L": 0.9988686889476305,
+      "ref_r095_s1_M_L": 1.994048273002552,
+      "ref_r095_s0_M_tail_20": 0.14220461911065174,
+      "ref_r095_s1_M_tail_20": 0.8216379473916408,
+      "ref_r095_s0_N_state": 20.512820512820507,
+      "ref_r095_s1_N_state": 2073.1435121967647,
+      "pareto_points_q1e3_R1e3": 9,
+      "similarity_control_nonnormality_ratio": 9999.999999999998,
+      "similarity_control_max_m_ell_diff": 1.1102230246251565e-16,
+      "switching_effective_step_radius": 2.25,
+      "switching_step20_sigma_max_alternating": 11057332.320940012
+    },
+    "holonomy": {
+      "verdict": "PASS",
+      "go_nogo": "GO",
+      "linear_current_obs_C_comm_z": 0.0,
+      "linear_future_obs_CB_comm_z_exact": "1/8",
+      "linear_future_obs_CB_comm_z": 0.125,
+      "affine_subcaseA_future_obs": 0.5,
+      "affine_subcaseB_future_obs": 0.03125,
+      "negative_controls_passed": "3/3"
+    }
+  },
+  "verdict": "PASS",
+  "ensemble_go_nogo": "GO"
+}

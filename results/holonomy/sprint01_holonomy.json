@@ -1,0 +1,182 @@
+{
+  "schema_version": "atlas.experiment.v1",
+  "project": "Project ATLAS",
+  "sprint": "Sprint 01",
+  "track": "holonomy",
+  "experiment_id": "sprint01_holonomy_hidden_order",
+  "title": "HOLONOMY Sprint 01: Exact Hidden Order Effect, Reversibility Distinction, and Homogeneous Affine Commutators",
+  "timestamp_utc": "2026-12-11T15:13:27+00:00",
+  "environment": {
+    "python": "3.15.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "CPU",
+    "numpy": "2.5.5",
+    "sympy": "1.14.0"
+  },
+  "precision": "SymPy exact Q-rational + float64 diagnostics",
+  "unifying_proposition": "Future Response Separation (FRS): Even when current observables match O(z_1) = O(z_2), future response distance under finite horizon T and finite budget E separates: D_{T,E}(z_1, z_2) > 0.",
+  "positive_case": {
+    "name": "hidden_order_effect_linear_and_affine_homogeneous",
+    "description": "Exact rational proof of Hidden Order Effect C(AB-BA)z = 0 with CB(AB-BA)z = 1/8 on invertible operators, extended to 3x3 homogeneous affine SGD operators [U_tilde_1, U_tilde_2] separating translation vs Hessian holonomy.",
+    "passed": true,
+    "linear_exact": {
+      "A": [
+        [
+          "1/2",
+          "1/2"
+        ],
+        [
+          "0",
+          "1/2"
+        ]
+      ],
+      "B": [
+        [
+          "1/2",
+          "0"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ]
+      ],
+      "det_A": "1/4",
+      "det_B": "1/4",
+      "commutator_AB_minus_BA": [
+        [
+          "1/4",
+          "0"
+        ],
+        [
+          "0",
+          "-1/4"
+        ]
+      ],
+      "group_commutator_Ainv_Binv_A_B": [
+        [
+          "3",
+          "1"
+        ],
+        [
+          "-1",
+          "0"
+        ]
+      ],
+      "delta_z": [
+        "1/4",
+        "0"
+      ],
+      "current_obs_diff_exact": "0",
+      "future_obs_diff_CB_exact": "1/8",
+      "future_obs_diff_CB_float": 0.125,
+      "future_obs_diff_CB2_exact": "1/8",
+      "checks": {
+        "non_commuting": true,
+        "invertible_reversible_operators": true,
+        "delta_z_nonzero": true,
+        "current_obs_zero": true,
+        "future_obs_CB_eq_1_over_8": true
+      },
+      "passed": true
+    },
+    "affine_homogeneous": {
+      "subcase_A_pure_translation_holonomy": {
+        "linear_commutator_norm": 0.0,
+        "affine_translation_gap": [
+          "0",
+          "-1"
+        ],
+        "current_obs_w1_exact": "0",
+        "future_obs_w1_after_U3_exact": "1/2",
+        "future_obs_w1_after_U3_float": 0.5
+      },
+      "subcase_B_coupled_hessian_and_center_holonomy": {
+        "mu1": [
+          "3",
+          "-1"
+        ],
+        "mu2": [
+          "1",
+          "0"
+        ],
+        "delta_w_full_affine": [
+          "-1/8",
+          "0"
+        ],
+        "delta_w_linear_part_only": [
+          "-1/8",
+          "1/8"
+        ],
+        "affine_minus_linear_shift": [
+          "0",
+          "-1/8"
+        ],
+        "current_obs_w2_exact": "0",
+        "future_obs_w2_after_U2_exact": "1/32",
+        "future_obs_w2_after_U2_float": 0.03125
+      },
+      "checks": {
+        "subcaseA_linear_comm_zero": true,
+        "subcaseA_affine_comm_nonzero": true,
+        "subcaseA_now_zero": true,
+        "subcaseA_future_nonzero": true,
+        "subcaseB_linear_comm_nonzero": true,
+        "subcaseB_affine_differs_from_linear": true,
+        "subcaseB_now_zero": true,
+        "subcaseB_future_nonzero": true
+      },
+      "passed": true
+    }
+  },
+  "negative_controls": [
+    {
+      "name": "commuting_diagonal_pair",
+      "description": "Commuting diagonal matrices [A, B] = 0 produce zero current and zero future separation.",
+      "passed": true,
+      "commutator_is_zero": true,
+      "max_future_abs_obs": 0.0
+    },
+    {
+      "name": "noncommuting_state_annihilated",
+      "description": "Operators satisfy [A, B] != 0 globally, but initial state z lies in ker([A, B]), giving [A, B]z = 0 and zero future separation.",
+      "passed": true,
+      "global_commutator_nonzero": true,
+      "delta_z_norm": 0.0,
+      "max_future_abs_obs": 0.0
+    },
+    {
+      "name": "unobservable_subspace_holonomy",
+      "description": "Non-commuting [A,B] != 0 with nonzero state holonomy Delta z = [1/2, 0]^T != 0, but Delta z lies in the A-invariant unobservable subspace ker([C; CA]), so C A^k Delta z = 0 for all k >= 0.",
+      "passed": true,
+      "delta_z": [
+        "1/2",
+        "0"
+      ],
+      "in_ker_observability_gramian": true,
+      "verified_horizon_steps": 25,
+      "max_future_abs_obs_CAk": 0.0
+    }
+  ],
+  "metrics": {
+    "linear_current_obs_C_comm_z": 0.0,
+    "linear_future_obs_CB_comm_z": 0.125,
+    "linear_future_obs_CB_comm_z_exact": "1/8",
+    "linear_det_A": 0.25,
+    "linear_det_B": 0.25,
+    "affine_subcaseA_linear_comm_norm": 0.0,
+    "affine_subcaseA_current_obs": 0.0,
+    "affine_subcaseA_future_obs": 0.5,
+    "affine_subcaseB_current_obs": 0.0,
+    "affine_subcaseB_future_obs": 0.03125,
+    "negative_controls_passed": 3,
+    "negative_controls_total": 3,
+    "runtime_sec": 0.171
+  },
+  "verdict": "PASS",
+  "go_nogo": "GO",
+  "notes": [
+    "Both A and B have det = 1/4 != 0 (bijective/reversible linear maps), proving Hidden Order Effect stems from non-Abelian group holonomy mixed with partial observation C, NOT from thermodynamic/rank irreversibility.",
+    "Homogeneous affine commutator [U_tilde_1, U_tilde_2] proves that even commuting diagonal Hessians ([U_1, U_2] = 0) generate nonzero order holonomy whenever task minimizers differ (mu_1 != mu_2), and remains hidden until mixed across coordinates.",
+    "Negative Control 3 proves [A, B] z != 0 is necessary but NOT sufficient for FRS: Delta z must also project outside the unobservable kernel ker(O(C, P))."
+  ]
+}
