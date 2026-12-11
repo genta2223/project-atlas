@@ -1,0 +1,10 @@
+b0,mode,escape_rate,capture_rate,durable_capture_rate,durable_ci95_lo,durable_ci95_hi,ecr_counts
+0.004,none_stable_eta,0.0,0.0,0.0,0.0,0.0362,{'QUANTIZATION_TRAP': 100}
+0.004,none_high_eta,1.0,0.0,0.0,0.0,0.0362,{'DIVERGED': 100}
+0.004,stochastic_rounding,1.0,1.0,1.0,0.9638,1.0,{'DURABLE_CAPTURE': 100}
+0.004,stationary_noise,1.0,1.0,0.58,0.4771,0.678,"{'DURABLE_CAPTURE': 58, 'LIMIT_CYCLE': 42}"
+0.004,timed_noise_stop_on_escape,1.0,0.91,0.91,0.836,0.958,"{'ESCAPE_WITHOUT_CAPTURE': 9, 'DURABLE_CAPTURE': 91}"
+0.004,post_escape_lr_decay_early,1.0,0.0,0.0,0.0,0.0362,{'ESCAPE_WITHOUT_CAPTURE': 100}
+0.004,post_near_capture_lr_decay,1.0,0.0,0.0,0.0,0.0362,{'DIVERGED': 100}
+0.004,adam_quantized,1.0,1.0,1.0,0.9638,1.0,{'DURABLE_CAPTURE': 100}
+0.004,adam_master_ste,1.0,1.0,1.0,0.9638,1.0,{'DURABLE_CAPTURE': 100}

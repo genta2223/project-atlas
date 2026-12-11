@@ -5,8 +5,9 @@ gate_id: "ATLAS-DISCOVERY-TO-REVIEW-GATE-V1"
 phase: "PURE_DISCOVERY_PHASE"
 paper_packaging_frozen: true
 status: "LOCKED"
-evaluated_at_utc: "2026-12-11T16:15:00+00:00"
-evaluated_commit_baseline: "709cd28"
+evaluated_at_utc: "2026-12-11T17:05:00+00:00"
+evaluated_commit_baseline: "b098f72"
+reconciled_round: "TOT-R2-S03 (Gemini Blind 56/100 vs ChatGPT Blind 57/100 -> Conservative Official 56/100)"
 
 unlock_criteria:
   min_total_score: 85
@@ -17,53 +18,75 @@ unlock_criteria:
   consecutive_independent_evidence_passes_required: 2
   consecutive_passes_achieved: 0
 
-current_provisional_score:
-  total_score: 49
+score_history:
+  - round: "Pre-Sprint-03"
+    commit: "709cd28"
+    official_score: 49
+    status: "LOCKED"
+  - round: "Post-Sprint-03 (ToT Round 2 Blind Consensus)"
+    commit: "d552cb0"
+    gemini_blind_score: 56
+    chatgpt_blind_score: 57
+    official_score: 56
+    status: "LOCKED"
+
+current_official_score:
+  total_score: 56
+  blind_score_range: [56, 57]
   axes:
-    axis_1_non_obvious_phenomena_and_anomalies:
+    axis_1_novelty:
       score: 9
+      gemini_blind: 9
+      chatgpt_blind: 9
       max_score: 20
       rationale: >
-        Sprint 01-02 confirmed designed theoretical separations cleanly, which risks circular
-        confirmation; genuine surprise/ranking-reversal and self-metric breakdown (E1-E3) are only
-        now being probed.
-    axis_2_self_falsification_of_own_metrics:
-      score: 10
+        l2-vs-l_inf quantization ranking reversal and Precision-Stability Feasibility Gap (PSFG /
+        Impossible eta Window) establish non-trivial finite-budget phenomena, but remain demonstrated
+        primarily on minimal synthetic gates prior to Sprint 04.
+    axis_2_generality_and_universality:
+      score: 6
+      gemini_blind: 6
+      chatgpt_blind: 6
       max_score: 20
       rationale: >
-        Control-side FRG state-blindness was demonstrated on LTI, but Gamma(theta, r) and L3
-        indicators have not yet been stress-tested to failure under higher-order response depth m >= 3
-        or grid-phase perturbations.
-    axis_3_cross_mechanism_operational_diagnostics:
-      score: 11
+        Primary bottleneck (unanimous 6/20 hold): spontaneous emergence in natural multi-layer
+        ReLU/tanh MLPs and actually learned switching RNN/SSMs had zero verification through Sprint 03.
+    axis_3_unexpectedness_and_anomalies:
+      score: 13
+      gemini_blind: 13
+      chatgpt_blind: 14
       max_score: 20
       rationale: >
-        Quantized stagnation was observed deterministically, but operational intervention laws
-        (stochastic rounding harmonic escape vs directional noise recovery vs structural traps)
-        remain unmapped.
-    axis_4_scale_and_realistic_architecture_transfer:
-      score: 8
+        Conservative min of [13, 14]: m=16 post-convergence stiffness rebound (7/9 discrete runs),
+        multiplicative gradient-noise 96% escape -> 90% quartic blow-up, and upstream warm-up lag
+        over static harmonic theory.
+    axis_4_mathematical_and_audit_strength:
+      score: 15
+      gemini_blind: 15
+      chatgpt_blind: 15
       max_score: 20
       rationale: >
-        Experiments so far live in exact low-dimensional ODEs, 2x2 switching blocks, and 16-point
-        width-16 MLPs; non-trivial scale transfer has not yet been earned.
-    axis_5_reproducible_audit_and_pre_registered_predictions:
-      score: 11
+        Meets >=15 threshold: exact SymPy proofs across m in {2..16}, pre-registered predictions,
+        blind hash pre-commitment (b098f72), AST assert == 0, and 100% SHA-256 integrity.
+    axis_5_cross_track_necessity:
+      score: 13
+      gemini_blind: 13
+      chatgpt_blind: 13
       max_score: 20
       rationale: >
-        SHA-256 manifests and AST assert == 0 are strong, but pre-execution prediction vs post-execution
-        anomaly registries were missing prior to Sprint 03.
+        Strong PRISM x HOLONOMY x VORTEX precision/noise coupling in E1-E3, though Track 2 VORTEX
+        learned sequence memory needed full restoration in Sprint 04 (X3).
 
 active_fatal_disqualifiers:
   - id: "FD-01"
-    description: "Own flagship metric Gamma_0 has uncharacterized false-negative blind zones for higher-order gates (m >= 3)."
+    description: "Axis 2 Generality (6/20) is far below the 15/20 minimum threshold pending natural MLP and learned SSM transfer."
     resolved: false
   - id: "FD-02"
-    description: "No pre-registered prediction/anomaly registry existed in Sprints 01-02 to separate genuine surprise from post-hoc rationalization."
+    description: "Escape-only metrics conflate transient visits with durable retention under high target stiffness / multiplicative noise (requires ECR framework)."
     resolved: false
 
-sprint03_mandate:
-  principle: "Break with history (E1) -> Recover & diagnose with noise (E2) -> Break our own metrics Gamma/FRG (E3)"
+sprint04_mandate:
+  principle: "Lattice & Natural MLP Equivalence Breaking (X1) -> PSFG Window, ECR & Timed Intervention (X2) -> Learned Switching SSM & Orthogonal Rotation Transfer (X3)"
   prohibited_artifacts:
     - "LaTeX manuscripts (.tex)"
     - "PDF preprints (.pdf)"

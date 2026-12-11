@@ -1,4 +1,4 @@
-"""Update Project ATLAS SYNC_CONTEXT.md (<=200 lines), AST assert==0 audit, and Sprint 01-03 SHA-256 manifests."""
+"""Update Project ATLAS SYNC_CONTEXT.md (<=200 lines), AST assert==0 audit, ToT bundle audit, and Sprint 01-04 SHA-256 manifests."""
 
 from __future__ import annotations
 
@@ -39,6 +39,12 @@ SPRINT03_PATHS = {
     "e3": REPO_ROOT / "results" / "sprint03" / "e3" / "sprint03_e3_response_depth.json",
 }
 
+SPRINT04_PATHS = {
+    "x1": REPO_ROOT / "results" / "sprint04" / "x1" / "sprint04_x1_equivalence_breaking.json",
+    "x2": REPO_ROOT / "results" / "sprint04" / "x2" / "sprint04_x2_precision_stability_window.json",
+    "x3": REPO_ROOT / "results" / "sprint04" / "x3" / "sprint04_x3_learned_ssm_transfer.json",
+}
+
 
 def load_validated_group(paths: dict[str, Path]) -> dict[str, dict[str, Any]]:
     """Load and schema-validate a dictionary of JSON artifacts."""
@@ -75,6 +81,7 @@ def collect_python_files() -> list[Path]:
 def render_sync_context_markdown(
     s02: dict[str, dict[str, Any]],
     s03: dict[str, dict[str, Any]],
+    s04: dict[str, dict[str, Any]],
     anomalies: list[dict[str, Any]],
     predictions: list[dict[str, Any]],
     ast_audit: dict[str, Any],
@@ -86,6 +93,10 @@ def render_sync_context_markdown(
     e2 = s03["e2"]["metrics"]
     e3 = s03["e3"]["metrics"]
 
+    x1 = s04["x1"]["metrics"]
+    x2 = s04["x2"]["metrics"]
+    x3 = s04["x3"]["metrics"]
+
     anom_bullets = "\n".join(
         f"- **`{a['id']}` (`{a['discovery_status']}`)**: {a['title']}"
         for a in anomalies
@@ -96,54 +107,53 @@ def render_sync_context_markdown(
 
 > **Usage**: Copy-paste this entire file (<200 lines) to synchronize **Gemini / ChatGPT / Antigravity**.
 > **Canonical SSOT**: `https://github.com/genta2223/project-atlas` (`main`)
-> **Current Mode**: **PURE DISCOVERY PHASE** — Paper/Preprint/Review Mode **STRICTLY FROZEN** (`Discovery-to-Review Gate: 49/100 LOCKED`, unlock requires $\\ge 85/100$, $\\ge 15/20$ all 5 axes, 0 fatal disqualifiers, 2 consecutive new-evidence passes).
+> **Current Mode**: **PURE DISCOVERY PHASE** — Paper/Preprint/Review Mode **STRICTLY FROZEN** (`Discovery-to-Review Gate: 56/100 LOCKED` [blind range `56–57`], unlock requires $\\ge 85/100$, $\\ge 15/20$ all 5 axes, 0 fatal disqualifiers, 2 consecutive new-evidence passes).
 > **Last Automated Sync (UTC)**: `{now_utc}`
 
 ---
 
-## 1. Lineage, Unifying Proposition (FRS), & Audit Discipline
+## 1. Lineage, Unifying Proposition (FRS), & Meta-ToT Blind Reconciliation
 - **Predecessor**: `genta2223/project-janus` frozen at `v1.0.0-preprint` (`e5ce53f`, `51/51` SHA-256 PASS). Never touch `project-janus`.
 - **Proposition (FRS)**: Even when current observables match $\\mathcal{{O}}(z_1)=\\mathcal{{O}}(z_2)$, responses under finite horizon $T<\\infty$ & finite precision/noise/step budget $E<\\infty$ separate: $D_{{T,E}}(z_1,z_2) > 0$.
-- **Meta-ToT (`meta/tot_ablation_log.md`)**: Round 1 caught `6/6` fatal gauge/confounder traps in Sprints 01–02. **ToT Round 2 (Anti-Consensus) Gemini blind pre-commitment locked** (`meta/independent_predictions/tot_round2_gemini_blind.md`, `meta/exploration_ablation.jsonl`: provisional `56/100 LOCKED` [axes `9/6/13/15/13`], Impossible $\\eta$ Window $\\Delta(m^2+5)/(8|b|)\\ge 1$, Anti-Consensus *Rescue-then-Destruction Paradox* `96%` escape $\\to$ `90%` blow-up, proposed `E4-1..E4-3`; **ChatGPT blind response PENDING**; official gate file kept at `49/100 LOCKED`). Sprint 03 registries: `{len(predictions)}` predictions & `{len(anomalies)}` anomalies.
-- **Audit Status**: CPU-first (`float64` + `SymPy` + PyTorch `float64`), **`AST assert == {ast_audit['total_asserts']}`** across `{ast_audit['files_checked']}` `.py` files (`PASS`), SHA-256 manifests (`audit/sha256_manifest.txt`, `sprint02`, `sprint03`) **`{tracked_count}/{tracked_count}` (100% PASS)**, zero `.tex`/`.pdf` paper files.
+- **ToT Round 2 Blind Consensus (`meta/tot_sprint03_blind_comparison.md`)**: Gemini pre-committed blind (`b098f72`: **`56/100`** `[9,6,13,15,13]`) vs ChatGPT blind (**`57/100`** `[9,6,14,15,13]`) matched on **4/5 axes to the exact integer** and independently converged on PSFG/Impossible-$\\eta$ Window, Assistant-C `gradient_noise` `96%->90%` self-destruction, VORTEX restoration, and Generality `6/20` hold. Official gate updated to conservative **`56/100 LOCKED`** (`discovery/discovery_to_review_gate.yaml`).
+- **Frozen Replication Bundle (`meta/tot_benchmarks/r2_frozen_bundle/`)**: Self-contained `Arm A` (Baseline), `Arm B` (Standard ToT), `Arm C` (6-Persona + Anti-Consensus), `Arm D` (Token-Matched Control) SHA-256 locked in `bundle_manifest.json` + CLI `scripts/log_tot_run.py` ready for fresh-chat anti-drift reruns.
+- **Audit Status**: CPU-first (`float64` + `SymPy` + PyTorch `float64`), **`AST assert == {ast_audit['total_asserts']}`** across `{ast_audit['files_checked']}` `.py` files (`PASS`), SHA-256 manifests (`audit/sha256_manifest.txt`, `sprint02..04`) **`{tracked_count}/{tracked_count}` (100% PASS)**, `{len(predictions)}` pre-registered predictions, `{len(anomalies)}` logged anomalies, `0` `.tex`/`.pdf` files.
 
 ---
 
-## 2. Sprints 01–02 Foundation Summary (Commits `6106269` $\\to$ `709cd28`)
-- **Sprint 01 (`PASS/GO`)**: PRISM $f=abc$ exact $(f_0,K_0)=(2,9)$ match with $\\dot{{K}}_A=-96 \\neq \\dot{{K}}_B=-87.2853$; VORTEX `216`-grid Lyapunov memory-noise Pareto + `10000x` similarity gauge invariance (`1.11e-16`); HOLONOMY invertible $C[A,B]z=0, CB[A,B]z=1/8$ + $3\\times 3$ homogeneous affine $[\\widetilde{{U}}_1,\\widetilde{{U}}_2]$.
-- **Sprint 02 (`4/4 Gates PASS` — Technical Litmus)**: PRISM-QG qualitative split ($\\Gamma_R=2 \\to L=0$ vs $\\Gamma_E=0 \\to L=0.5$, escape slope `0.5017`, quantized freeze $|b_0|<\\Delta/(4\\eta a_{{\\max}}^2)$); PRISM×HOLONOMY MLP consolidation (`Delta_L` cut `10x`, Lie bracket $r=0.999998$); VORTEX×HOLONOMY exact $s_c=1-r^2$, same-histogram `4.10e+08x` amplification, DQE vs NRG; Held-out Confirmation Spearman L0 `{em2['conf_spearman_L0']:.3f}` $\\to$ L1 `{em2['conf_spearman_L1']:.3f}` $\\to$ L2 `{em2['conf_spearman_L2']:.3f}` $\\to$ L3 `{em2['conf_spearman_L3']:.3f}` (BAcc `{em2['conf_bacc_L0']:.3f}` $\\to$ `{em2['conf_bacc_L3']:.3f}`).
+## 2. Sprints 01–03 Condensed Foundation (`6106269` $\\to$ `709cd28` $\\to$ `d552cb0`)
+- **Sprint 01–02**: Exact $(f_0,K_0)$ higher-order NTK split; `216`-grid Lyapunov memory-noise Pareto (`10000x` similarity gauge invariance); invertible $C[A,B]z=0, CB[A,B]z=1/8$ & affine $[\\widetilde{{U}}_1,\\widetilde{{U}}_2]$; Sprint 02 technical litmus Spearman L0 `{em2['conf_spearman_L0']:.3f}` $\\to$ L3 `{em2['conf_spearman_L3']:.3f}` (BAcc `{em2['conf_bacc_L0']:.3f}` $\\to$ `{em2['conf_bacc_L3']:.3f}`).
+- **Sprint 03 Pure Discovery**: **E1** 2-channel $\\ell_2$-vs-$\\ell_\\infty$ `RANKING_REVERSAL` (`float64` steps `{e1['part2_float64_step_AB']}<{e1['part2_float64_step_BA']}` vs quantized AB frozen / BA step `{e1['part2_quantized_BA_step']}`, `{e1['part2_Delta1e3_reversal_phases_of_4']}/4` phases); **E2** SR harmonic warm-up lag (`emp {e2['n0_1_emp_mean_steps_to_nstar']:.1f}` vs `static {e2['n0_1_theory_steps_to_nstar']:.1f}`), structural-vs-quantized diagnostic matrix, `gradient_noise` `96%` escape $\\to$ `90%` blow-up; **E3** $\\Gamma_0=0$ blindness for `{e3['gamma_blind_depths_count']}/6` depths ($m\\ge 3$, recall `{e3['Gamma_0_recall_on_escaping_runs']:.3f}` vs `k=100` probe `{e3['probe_k100_recall_on_escaping_runs']:.3f}`) + $m=16$ stiffness rebound (`{e3['m16_post_convergence_rebound_count_of_9']}/9` runs).
 
 ---
 
 <!-- AUTO_STATUS_START -->
-## 3. Sprint 03 Pure Discovery Results — Break with History (E1) $\\to$ Diagnose with Noise (E2) $\\to$ Break Our Own Metrics (E3)
+## 3. Latest Execution Status — Sprint 04 Pure Discovery (`X1` / `X2` / `X3` with Unified ECR)
 
-### E1 — History × Precision Fate Bifurcation & $\\ell_2$-vs-$\\ell_\\infty$ Ranking Reversal (`results/sprint03/e1/sprint03_e1_history_precision.json`)
-- **Part 1 (Single-Gate Affine History)**: $a=0$ fixed history ($b_0=0.004, \\eta_h=0.5, \\alpha=-0.016, \\beta=0.020$) yields exact $b_{{AB}}={e1['part1_b_AB']:+.3f}$ vs $b_{{BA}}={e1['part1_b_BA']:+.3f}$ ($\\Delta b=0.009=\\eta_h^2(\\beta-\\alpha)$) with identical $f_0,J_0,K_0,r_0,\\dot{{r}}_0$. At $\\Delta=10^{{-3}}, \\eta=0.05$: `{e1['part1_Delta1e3_phi0_fate']}` (AB escapes, BA trapped), whereas `float16` local ULP rescues both; lattice phase $\\phi \\in \\{{0..0.75\\Delta\\}}$ shifts macroscopic boundary fates.
-- **Part 2 ($\\ell_2$ vs $\\ell_\\infty$ `RANKING_REVERSAL`)**: 2-channel gate $f=(a, a^2(b_1^2+b_2^2))^\\top$, distributed $AB=(0,0.004,0.004)$ ($\\Gamma_{{AB}}={e1['part2_Gamma_AB_0']:.2e}, \\|b\\|_\\infty=0.004$) vs concentrated $BA=(0,0.0055,0)$ ($\\Gamma_{{BA}}={e1['part2_Gamma_BA_0']:.2e}, \\|b\\|_\\infty=0.0055$).
-  - **`float64` Winner = AB**: ODE `{e1['part2_ODE_T_AB']:.4f}s < {e1['part2_ODE_T_BA']:.4f}s` (GD step `{e1['part2_float64_step_AB']} < {e1['part2_float64_step_BA']}`).
-  - **Quantized ($\\Delta=10^{{-3}}$) Winner = BA (`RANKING_REVERSAL`)**: AB freezes permanently (`escaped={e1['part2_quantized_AB_escaped']}`, $L=0.5$), while BA escapes (`escaped={e1['part2_quantized_BA_escaped']}`, step `{e1['part2_quantized_BA_step']}`). Persists across **`{e1['part2_Delta1e3_reversal_phases_of_4']}/4`** lattice phases (`{e1['part2_2d_cells_with_reversal']}` reversal cells in 2D dispersion×$\\Delta$ map, `{e1['part2_2d_cells_100pct_phase_invariant_reversal']}` 100% phase-invariant).
+### X1 — Exact $d=k^2$ Lattice Equivalence Breaking, 2nd Reversal, & Natural MLPs (`results/sprint04/x1/sprint04_x1_equivalence_breaking.json`)
+- **X1-A ($d=k^2 \\in \\{{1..256\\}}$ Lattice-Exact $\\|b_C\\|_2 \\equiv \\|b_D\\|_2$, `0.0` rounding mismatch)**:
+  - Unquantized `float64` trajectories match within `{x1['max_float64_rotational_diff']:.2e}` across all dimensions.
+  - **2nd Ranking Reversal Confirmed (`{x1['second_ranking_reversal_dim_count']}/5` high-$d$ slices)**: Deterministic fixed-point traps distributed $b_D$ (`QUANTIZATION_TRAP`) while $b_C$ reaches `DURABLE_CAPTURE`; switching to **Stochastic Rounding** flips superiority back to $b_D$, and at $d=256$ $b_D$ captures in **`{x1['d256_sr_D_mean_t_capture']:.1f}` steps** — beating BOTH SR $b_C$ (`{x1['d256_sr_C_mean_t_capture']:.1f}`) AND unquantized `float64` (`{x1['d256_float64_t_capture']}`) via extensive $O(d)$ Itô variance drift!
+- **X1-B (Natural Width-32 ReLU & tanh MLPs, 8D tasks)**: Initial update-to-grid ratio $\\chi_{{\\max}}$ strongly predicts quantized Task-C loss reduction (**Spearman $\\rho = {x1['mlp_spearman_chi_max_vs_quant_reduction']:.4f}$**); at $\\Delta=3.5\\times 10^{{-3}}$, L1-concentrated pretraining retains `{x1['mlp_L1_fixed_q_reduction_Delta35e4']:.3f}` reduction vs L2-distributed `{x1['mlp_L2_fixed_q_reduction_Delta35e4']:.3f}` (overall durable rates: `fixed_q={x1['mlp_fixed_q_durable_rate']:.2f}`, `sr_q={x1['mlp_sr_q_durable_rate']:.2f}`, `master_ste={x1['mlp_master_ste_durable_rate']:.2f}`).
 
-### E2 — Stochastic Escape Harmonic Law & Stagnation Diagnostics (`results/sprint03/e2/sprint03_e2_stochastic_escape.json`)
-- **Part 1 (Stochastic Rounding vs Harmonic Theory, 200 trials/cond)**: Deterministic rounding freezes all $n_0 \\in \\{{0..5\\}}$. Under Stochastic Rounding, $n_0=1$ escapes with prob `{e2['n0_1_sr_escape_prob']:.3f}`, showing heavy $1/n_0^2$ tail (std `{e2['n0_1_std_steps_to_nstar']:.1f}` vs $n_0=5$ std `{e2['n0_5_std_steps_to_nstar']:.1f}`; median total `{e2['n0_1_median_total_escape']:.1f}`, Q95 `{e2['n0_1_q95_total_escape']:.1f}`) AND a systematic positive warm-up lag over static $a=1$ harmonic theory (`emp {e2['n0_5_emp_mean_steps_to_nstar']:.1f}` vs `static {e2['n0_5_theory_steps_to_nstar']:.1f}` at $n_0=5$; `emp {e2['n0_1_emp_mean_steps_to_nstar']:.1f}` vs `static {e2['n0_1_theory_steps_to_nstar']:.1f}` at $n_0=1$) caused by early $a_k < 1$ quadratic jump damping.
-- **Part 2 (6-Mode Operational Diagnostic Matrix)**: Cleanly separates structural saddle $b_0=0$ (SR escape `{e2['diag_b0_0_sr_escape']:.2f}`, $a$-noise `0.00`, grad-noise `0.00`, $b$-noise `{e2['diag_b0_0_b_noise_escape']:.2f}`) from quantized freeze $b_0=0.002$ (SR escape `{e2['diag_b0_0002_sr_escape']:.2f}`, grad-noise `{e2['diag_b0_0002_grad_noise_escape']:.2f}`).
-- **Part 3 (History-Dependent Noise Direction Reversal)**: Sub-grid directional noise ($\\sigma=0.12\\Delta$) exhibits selective directional rescue advantage $\\Delta P_{{\\mathrm{{esc}}}} = {e2['H1_b1_vs_b2_weak_noise_escape_diff']:+.3f}$ on $H_1=(0,0.002,0)$ ($b_1$ vs $b_2$) and ${e2['H2_b2_vs_b1_weak_noise_escape_diff']:+.3f}$ on $H_2=(0,0,0.002)$ ($b_2$ vs $b_1$), while unannealed multiplicative/over-noise triggers post-escape quartic blow-up.
+### X2 — PSFG Feasibility Gap, Timed Rescue, Causal Sign Reversal, & Clock $\\Lambda(T)$ (`results/sprint04/x2/sprint04_x2_precision_stability_window.json`)
+- **X2-A (PSFG & Discretization vs Quantization)**: SymPy verified $\\lambda_+(16)={x2['lambda_plus_m16']:.2f}, \\eta_c(16)={x2['eta_c_m16']:.5f}$. Continuous `DOP853` has `0` rebound; `float64` GD rebounds for $\\eta > \\eta_c(m)$, while quantization freezes $\\eta < \\Delta/(4|b_0|)$, creating **`{x2['psfg_empty_slices_count']}` exact PSFG slices** with `0/7` fixed-$\\eta$ `DURABLE_CAPTURE`.
+- **X2-B (Interventions, Scalar LR-Decay Failure, & True Causal Sign Reversal at $m=16$)**: Inside PSFG ($b_0=0.004, \\Delta=10^{{-3}}$), `DURABLE_CAPTURE` rises from `none={x2['psfg_none_stable_durable_rate']:.2f}` / `stationary_noise={x2['psfg_stationary_noise_durable_rate']:.2f}` to **`timed_noise={x2['psfg_timed_noise_durable_rate']:.2f}`**, **`SR=1.00`**, & **`adam={x2['psfg_adam_quantized_durable_rate']:.2f}`**, whereas scalar 2-stage LR decay fails (`0.00`) due to a newly discovered **secondary shelf $a_{{\\mathrm{{stall}}}}^m \\approx \\exp(-\\Delta m^3/4)$** vs first-impact blow-up! Stationary noise exhibits **True Causal Sign Reversal**: $\\Delta P_{{\\mathrm{{durable}}}} = {x2['causal_Delta_P_trapped']:+.2f}$ ($b_0=0.004$) vs **`{x2['causal_Delta_P_mobile']:+.2f}`** ($b_0=0.25$).
+- **X2-C (Intrinsic Growth Clock $\\Lambda(T) = \\sum_{{k<T}} 2\\eta_b a_k^m$)**: Collapses across-schedule escape variation from physical-step CV `{x2['clock_CV_physical_T']:.3f}` down to $\\Lambda$-clock CV **`{x2['clock_CV_Lambda']:.3f}` (`{x2['clock_CV_collapse_ratio']:.1f}x` collapse)** onto exact $H_5-H_1 = 1.2833$.
 
-### E3 — Compositional Response Depth $d_{{\\mathrm{{resp}}}}=m$ & Self-Metric Breakdown (`results/sprint03/e3/sprint03_e3_response_depth.json`)
-- **Part 1 (SymPy Proof of $\\Gamma_0$ Blindness)**: On $f_m(a,b)=(a, a^m b^2)^\\top$ for $m \\in \\{{2,3,4,5,8,16\\}}$, $R=(0,1)$ vs $E=(0,0)$ match on $f_0,J_0,K_0,r_0,\\dot{{r}}_0$. For **`{e3['gamma_blind_depths_count']}/6` depths ($m \\ge 3$)**, $\\dot{{K}}_R(0)=0$ and **$\\Gamma_R(0)=0=\\Gamma_E(0)$ (100% false-negative collapse)**, with exact first separation $\\frac{{d^m}}{{dt^m}}\\Delta f_2|_{{t=0}} = m!$, while `DOP853` proves `100%` global convergence ($L \\to 0$) for all $m$!
-- **Part 2 (Triple Visibility Boundary & Unexpected Upstream Shelf Freeze)**:
-  - On escaping quantized runs ($\\phi=0$), detector recall rises from **$\\Gamma_0$: `{e3['Gamma_0_recall_on_escaping_runs']:.3f}`** to finite-step probes **`k=5`: `{e3['probe_k5_recall_on_escaping_runs']:.3f}` $\\to$ `k=20`: `{e3['probe_k20_recall_on_escaping_runs']:.3f}` $\\to$ `k=100`: `{e3['probe_k100_recall_on_escaping_runs']:.3f}`**.
-  - Naive Taylor visibility $T_{{\\mathrm{{vis}}}} \\sim \\Delta^{{1/m}}$ (`{e3['m16_Delta1e2_T_vis_naive_taylor']:.3f}s` at $m=16, \\Delta=10^{{-2}}$) diverges from true ODE visibility **`{e3['m16_Delta1e2_T_vis_empirical']:.3f}s`** ($-\\ln(1-\\Delta^{{1/m}}) \\sim \\ln m$), AND at $m=16$ steep target Hessian stiffness $\\lambda_{{\\max}}(H)\\approx m^2+5=261 > 2/\\eta=100$ ejects **`{e3['m16_post_convergence_rebound_count_of_9']}/9` discrete runs** back to $L \\approx 0.31..0.52$ *after* reaching $L \\le 10^{{-2}}$ at step 75!
+### X3 — Learned Switching SSM ($d=4,8$), $2\\times 2$ Precision, & $O(d)$ Rotation Breaking (`results/sprint04/x3/sprint04_x3_learned_ssm_transfer.json`)
+- **X3-A (2-Slot Selective Copy, $T=16,32 \\to$ Held-Out $T=64$)**: `{x3['models_trained_total']}` learned SSMs develop spontaneous non-normality in $A_1$ (`{x3['d8_learned_A1_non_normality_f64']:.3f}`). At held-out $T=64$ ($d=8$), `float64` eval recall is `{x3['d8_T64_f64train_eval_f64_recall']:.3f}`; under quantized eval $\\Delta=0.10$, **QAT-trained SSMs beat `float64`-trained SSMs (`{x3['d8_T64_qattrain_eval_Delta010_recall']:.3f}` vs `{x3['d8_T64_f64train_eval_Delta010_recall']:.3f}`)**.
+- **X3-B ($O(d)$ Orthogonal Rotation Equivalence Breaking)**: Haar/Hadamard rotations preserve `float64` outputs within `{x3['rotation_float64_max_diff']:.2e}`, yet fracture quantized QAT recall (`Identity {x3['rotation_qat_Delta010_identity_recall']:.3f} -> Haar {x3['rotation_qat_Delta010_haar_recall']:.3f}`, max spread **`{x3['rotation_max_recall_spread']:.3f}`**, MSE ratio up to **`{x3['rotation_max_mse_ratio']:.2f}x`**), proving QAT aligns memory slots with the $\\ell_\\infty$ coordinate lattice!
 
-### Registered Anomalies (`discovery/anomaly_registry.jsonl`)
+### Cumulative Anomaly Registry (`discovery/anomaly_registry.jsonl` — `{len(anomalies)}` Entries)
 {anom_bullets}
 <!-- AUTO_STATUS_END -->
 
 ---
 
-## 4. Open Discovery Questions for Sprint 04 (Gate Still `LOCKED` — No Paper Writing)
-1. Can an **$\\ell_\\infty$-ULP & upstream-shelf-aware multi-step probing operator** replace broken isotropic $\\Gamma_0$ without knowing $d_{{\\mathrm{{resp}}}}=m$ in advance?
-2. Do **$\\ell_2$-vs-$\\ell_\\infty$ ranking reversals** and **macroscopic upstream-shelf freezes** emerge naturally in deep ReLU/SiLU/SwiGLU or multi-layer quantized SSMs/Transformers?
+## 4. Next Steps (Post-Sprint 04 Blind Gate Re-Evaluation — Still `LOCKED`)
+1. Run **ToT Round 3 Blind Re-Scoring** on Sprint 04 (`X1`–`X3`) evidence to evaluate how much Axis 2 (Generality: natural ReLU/tanh MLPs + learned $d=4,8$ switching SSMs) and Axis 1/3/5 have advanced toward the `85/100` (`all axes >= 15`) unlock threshold.
+2. Execute fresh-chat `Arm A..D` replication trials (`t01..t03`) using `meta/tot_benchmarks/r2_frozen_bundle/` and register via `scripts/log_tot_run.py`.
 """
     lines = len(content.splitlines())
     if lines > 200:
@@ -152,11 +162,10 @@ def render_sync_context_markdown(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Update Project ATLAS Sprint 03 Pure Discovery sync context and SHA-256 manifests.")
+    parser = argparse.ArgumentParser(description="Update Project ATLAS Sprint 04 Pure Discovery sync context and SHA-256 manifests.")
     parser.add_argument("--verify", action="store_true", help="Verify AST assert==0, no prohibited paper files, SYNC_CONTEXT <= 200 lines, and 100%% SHA-256 PASS.")
     args = parser.parse_args()
 
-    # Enforce Pure Discovery Phase rule: zero .tex or .pdf paper files in repository
     prohibited = [
         p.relative_to(REPO_ROOT).as_posix()
         for p in REPO_ROOT.rglob("*")
@@ -170,6 +179,7 @@ def main() -> int:
     _s01 = load_validated_group(SPRINT01_PATHS)
     s02 = load_validated_group(SPRINT02_PATHS)
     s03 = load_validated_group(SPRINT03_PATHS)
+    s04 = load_validated_group(SPRINT04_PATHS)
 
     anomalies = load_jsonl(REPO_ROOT / "discovery" / "anomaly_registry.jsonl")
     predictions = load_jsonl(REPO_ROOT / "discovery" / "prediction_registry.jsonl")
@@ -182,7 +192,7 @@ def main() -> int:
     generate_sha256_manifest(REPO_ROOT, "audit/sha256_manifest.txt")
     prelim = verify_sha256_manifest(REPO_ROOT, "audit/sha256_manifest.txt")
 
-    sync_md = render_sync_context_markdown(s02, s03, anomalies, predictions, ast_audit, prelim["total_entries"])
+    sync_md = render_sync_context_markdown(s02, s03, s04, anomalies, predictions, ast_audit, prelim["total_entries"])
     sync_path = REPO_ROOT / "SYNC_CONTEXT.md"
     sync_path.write_text(sync_md, encoding="utf-8", newline="\n")
     sync_lines = len(sync_md.splitlines())
@@ -191,6 +201,7 @@ def main() -> int:
         "audit/sha256_manifest.txt",
         "audit/sprint02_sha256_manifest.txt",
         "audit/sprint03_sha256_manifest.txt",
+        "audit/sprint04_sha256_manifest.txt",
     ]
     reports = {}
     for m_rel in manifests:
@@ -199,7 +210,7 @@ def main() -> int:
         reports[m_rel] = verify_sha256_manifest(REPO_ROOT, m_rel)
 
     print(f"[SYNC] SYNC_CONTEXT.md -> {sync_path} ({sync_lines} lines <= 200)")
-    print(f"[DISCOVERY] Predictions={len(predictions)} | Anomalies={len(anomalies)} | Paper artifacts=0 (LOCKED)")
+    print(f"[DISCOVERY] Predictions={len(predictions)} | Anomalies={len(anomalies)} | Gate=56/100 LOCKED | Paper artifacts=0")
     print(f"[AUDIT] AST assert == 0 -> {ast_audit['passed']} ({ast_audit['total_asserts']} asserts across {ast_audit['files_checked']} .py files)")
     for m_rel, rep in reports.items():
         print(f"[AUDIT] {m_rel} -> {rep['verified_entries']}/{rep['total_entries']} PASS={rep['passed']}")

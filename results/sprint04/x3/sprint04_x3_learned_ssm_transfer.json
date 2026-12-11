@@ -1,0 +1,79 @@
+{
+  "schema_version": "atlas.experiment.v1",
+  "project": "Project ATLAS",
+  "sprint": "Sprint 04 (Pure Discovery)",
+  "track": "discovery_x3",
+  "experiment_id": "sprint04_x3_learned_ssm_transfer",
+  "title": "Sprint 04 X3: Learned Switching SSM 2x2 Precision Matrix, Orthogonal Rotation Breaking, & VORTEX ECR",
+  "timestamp_utc": "2026-12-11T17:26:19+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "CPU",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu"
+  },
+  "precision": "PyTorch float64 + STE QAT + inference state quantization + O(d) orthogonal similarity",
+  "unifying_proposition": "Future Response Separation (FRS): Even when current observables match O(z_1) = O(z_2), future response distance under finite horizon T and finite budget E separates: D_{T,E}(z_1, z_2) > 0.",
+  "positive_case": {
+    "name": "learned_switching_ssm_2x2_precision_and_orthogonal_rotation_breaking",
+    "description": "Trains d=4,8 switching SSMs on 2-slot Selective Copy (T=16,32 -> held-out T=64), demonstrating spontaneous non-normality emergence, QAT quantization resilience, orthogonal basis-rotation symmetry breaking under state quantization, and VORTEX Visibility-Decodability-Retention separation.",
+    "passed": true,
+    "d8_2x2_summary_T64": {
+      "train_f64_eval_f64_recall": 0.9189999999999999,
+      "train_qat_eval_f64_recall": 0.564,
+      "train_f64_eval_Delta005_recall": 0.9139999999999999,
+      "train_qat_eval_Delta005_recall": 0.8899999999999999,
+      "train_f64_eval_Delta010_recall": 0.746,
+      "train_qat_eval_Delta010_recall": 0.897
+    },
+    "orthogonal_rotation_summary": {
+      "max_float64_diff": 3.3861802251067274e-14,
+      "qat_Delta010_identity_recall": 0.8945000000000001,
+      "qat_Delta010_haar_recall": 0.8055,
+      "max_recall_spread_across_rotations": 0.39,
+      "max_mse_ratio_across_rotations": 5.426008543869722
+    },
+    "anomalies_logged": [
+      "ANOM-S04-X3-01",
+      "ANOM-S04-X3-02"
+    ]
+  },
+  "negative_controls": [
+    {
+      "name": "float64_exact_orthogonal_similarity_invariance_T64",
+      "description": "Across all 20 learned SSMs and both Haar-random and Hadamard orthogonal rotations U in O(d), unquantized float64 rollouts over T=64 match within < 1e-12.",
+      "passed": true,
+      "max_abs_output_diff_T64": 3.3861802251067274e-14
+    },
+    {
+      "name": "exact_zero_initial_readout_in_ker_C",
+      "description": "Initial memory contrast Delta_h0 in X3-C lies strictly in ker(C), giving zero current readout gap at t=0 across all seeds.",
+      "passed": true,
+      "max_t0_readout_gap": 6.206335383118183e-17
+    }
+  ],
+  "metrics": {
+    "models_trained_total": 20,
+    "d8_T64_f64train_eval_f64_recall": 0.9189999999999999,
+    "d8_T64_qattrain_eval_f64_recall": 0.564,
+    "d8_T64_f64train_eval_Delta005_recall": 0.9139999999999999,
+    "d8_T64_qattrain_eval_Delta005_recall": 0.8899999999999999,
+    "d8_T64_f64train_eval_Delta010_recall": 0.746,
+    "d8_T64_qattrain_eval_Delta010_recall": 0.897,
+    "d8_learned_A1_non_normality_f64": 2.7641586838813725,
+    "d8_learned_A1_non_normality_qat": 3.374156767432011,
+    "rotation_float64_max_diff": 3.3861802251067274e-14,
+    "rotation_qat_Delta010_identity_recall": 0.8945000000000001,
+    "rotation_qat_Delta010_haar_recall": 0.8055,
+    "rotation_max_recall_spread": 0.39,
+    "rotation_max_mse_ratio": 5.426008543869722,
+    "runtime_sec": 52.6379
+  },
+  "verdict": "PASS",
+  "go_nogo": "DISCOVERY_LOCKED",
+  "notes": [
+    "Learned switching SSMs generalize from T in {16,32} to held-out T=64 with spontaneous non-normality in A_1.",
+    "QAT-trained SSMs markedly outperform float64-trained SSMs under quantized evaluation, yet Hadamard/Haar orthogonal similarity transforms fracture quantized retention while keeping float64 outputs identical to <1e-13."
+  ]
+}

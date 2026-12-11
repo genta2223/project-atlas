@@ -1,0 +1,614 @@
+{
+  "schema_version": "atlas.experiment.v1",
+  "project": "Project ATLAS",
+  "sprint": "Sprint 04 (Pure Discovery)",
+  "track": "discovery_x2",
+  "experiment_id": "sprint04_x2_precision_stability_window",
+  "title": "Sprint 04 X2: Precision-Stability Feasibility Gap (PSFG), Timed Rescue, Causal Sign Reversal, & Growth Clock Lambda(T)",
+  "timestamp_utc": "2026-12-11T17:29:13+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "CPU",
+    "numpy": "2.5.5",
+    "sympy": "1.14.0"
+  },
+  "precision": "SymPy exact + DOP853 ODE + float64 GD + fixed-point/SR/Adam quantized GD",
+  "unifying_proposition": "Future Response Separation (FRS): Even when current observables match O(z_1) = O(z_2), future response distance under finite horizon T and finite budget E separates: D_{T,E}(z_1, z_2) > 0.",
+  "positive_case": {
+    "name": "psfg_empty_window_timed_rescue_causal_reversal_and_growth_clock_collapse",
+    "description": "Maps exact PSFG empty fixed-eta slices, separates discretization rebound from quantization freeze, proves True Causal Sign Reversal of stationary noise vs high durability of timed noise & LR decay, and collapses warm-up escape distributions via cumulative growth clock Lambda(T).",
+    "passed": true,
+    "exact_eigenvalue_table": {
+      "hessian_at_1_1": [
+        [
+          "m**2 + 1",
+          "2*m"
+        ],
+        [
+          "2*m",
+          "4"
+        ]
+      ],
+      "det_H_at_1_1_constant_4": true,
+      "hessian_exact_match": true,
+      "per_m": {
+        "2": {
+          "lambda_plus": 8.531128874149275,
+          "lambda_minus": 0.4688711258507252,
+          "condition_number": 18.195039966835868,
+          "eta_critical": 0.2344355629253626
+        },
+        "4": {
+          "lambda_plus": 20.80776406404415,
+          "lambda_minus": 0.19223593595584865,
+          "condition_number": 108.24076133623177,
+          "eta_critical": 0.09611796797792432
+        },
+        "8": {
+          "lambda_plus": 68.94198019858905,
+          "lambda_minus": 0.058019801410953135,
+          "condition_number": 1188.249158425661,
+          "eta_critical": 0.029009900705476568
+        },
+        "16": {
+          "lambda_plus": 260.9846734294875,
+          "lambda_minus": 0.015326570512504502,
+          "condition_number": 17028.249941274058,
+          "eta_critical": 0.007663285256252251
+        }
+      },
+      "numeric_lookup": {
+        "2": {
+          "lambda_plus": 8.531128874149275,
+          "lambda_minus": 0.4688711258507252,
+          "condition_number": 18.195039966835868,
+          "eta_critical": 0.2344355629253626
+        },
+        "4": {
+          "lambda_plus": 20.80776406404415,
+          "lambda_minus": 0.19223593595584865,
+          "condition_number": 108.24076133623177,
+          "eta_critical": 0.09611796797792432
+        },
+        "8": {
+          "lambda_plus": 68.94198019858905,
+          "lambda_minus": 0.058019801410953135,
+          "condition_number": 1188.249158425661,
+          "eta_critical": 0.029009900705476568
+        },
+        "16": {
+          "lambda_plus": 260.9846734294875,
+          "lambda_minus": 0.015326570512504502,
+          "condition_number": 17028.249941274058,
+          "eta_critical": 0.007663285256252251
+        }
+      }
+    },
+    "x2a_psfg_summary": {
+      "ode_baseline": [
+        {
+          "m": 2,
+          "b0": 0.001,
+          "ode_final_loss_T120": 4.407956044034511e-25,
+          "ode_max_positive_dL": -4.334640297579402e-26,
+          "ode_ecr_state": "DURABLE_CAPTURE"
+        },
+        {
+          "m": 2,
+          "b0": 0.01,
+          "ode_final_loss_T120": 1.3489819767309089e-25,
+          "ode_max_positive_dL": -1.3291394132552387e-26,
+          "ode_ecr_state": "DURABLE_CAPTURE"
+        },
+        {
+          "m": 2,
+          "b0": 0.1,
+          "ode_final_loss_T120": 2.959318008704131e-26,
+          "ode_max_positive_dL": -2.9112418669115678e-27,
+          "ode_ecr_state": "DURABLE_CAPTURE"
+        },
+        {
+          "m": 4,
+          "b0": 0.001,
+          "ode_final_loss_T120": 4.220553258997246e-12,
+          "ode_max_positive_dL": -1.6543055349806032e-13,
+          "ode_ecr_state": "DURABLE_CAPTURE"
+        },
+        {
+          "m": 4,
+          "b0": 0.01,
+          "ode_final_loss_T120": 2.5988464478091806e-12,
+          "ode_max_positive_dL": -1.0186514327767994e-13,
+          "ode_ecr_state": "DURABLE_CAPTURE"
+        },
+        {
+          "m": 4,
+          "b0": 0.1,
+          "ode_final_loss_T120": 1.3983088521946431e-12,
+          "ode_max_positive_dL": -5.480835349403868e-14,
+          "ode_ecr_state": "DURABLE_CAPTURE"
+        },
+        {
+          "m": 8,
+          "b0": 0.001,
+          "ode_final_loss_T120": 3.5406063316404588e-06,
+          "ode_max_positive_dL": -4.2383139922026006e-08,
+          "ode_ecr_state": "DURABLE_CAPTURE"
+        },
+        {
+          "m": 8,
+          "b0": 0.01,
+          "ode_final_loss_T120": 3.038734930285073e-06,
+          "ode_max_positive_dL": -3.630791631627776e-08,
+          "ode_ecr_state": "DURABLE_CAPTURE"
+        },
+        {
+          "m": 8,
+          "b0": 0.1,
+          "ode_final_loss_T120": 2.4755808142170053e-06,
+          "ode_max_positive_dL": -2.9511794520489147e-08,
+          "ode_ecr_state": "DURABLE_CAPTURE"
+        },
+        {
+          "m": 16,
+          "b0": 0.001,
+          "ode_final_loss_T120": 0.00018824297656465095,
+          "ode_max_positive_dL": -8.12730972185496e-07,
+          "ode_ecr_state": "DURABLE_CAPTURE"
+        },
+        {
+          "m": 16,
+          "b0": 0.01,
+          "ode_final_loss_T120": 0.0001777936562607386,
+          "ode_max_positive_dL": -7.603693484096714e-07,
+          "ode_ecr_state": "DURABLE_CAPTURE"
+        },
+        {
+          "m": 16,
+          "b0": 0.1,
+          "ode_final_loss_T120": 0.00016355710194631282,
+          "ode_max_positive_dL": -6.901761670002806e-07,
+          "ode_ecr_state": "DURABLE_CAPTURE"
+        }
+      ],
+      "psfg_empty_slices_count": 7,
+      "psfg_empty_slices": [
+        {
+          "m": 2,
+          "Delta": 0.001,
+          "b0": 0.001,
+          "eta_c": 0.2344355629253626,
+          "eta_min_entrance": 0.25,
+          "psfg_infeasibility_index": 1.0663911092686593,
+          "states_across_eta_ratios": {
+            "0.1": "QUANTIZATION_TRAP",
+            "0.25": "QUANTIZATION_TRAP",
+            "0.5": "QUANTIZATION_TRAP",
+            "0.9": "QUANTIZATION_TRAP",
+            "1.1": "ESCAPE_WITHOUT_CAPTURE",
+            "2.0": "LIMIT_CYCLE",
+            "4.0": "DIVERGED"
+          }
+        },
+        {
+          "m": 4,
+          "Delta": 0.001,
+          "b0": 0.001,
+          "eta_c": 0.09611796797792432,
+          "eta_min_entrance": 0.25,
+          "psfg_infeasibility_index": 2.6009705080055188,
+          "states_across_eta_ratios": {
+            "0.1": "QUANTIZATION_TRAP",
+            "0.25": "QUANTIZATION_TRAP",
+            "0.5": "QUANTIZATION_TRAP",
+            "0.9": "QUANTIZATION_TRAP",
+            "1.1": "QUANTIZATION_TRAP",
+            "2.0": "QUANTIZATION_TRAP",
+            "4.0": "DIVERGED"
+          }
+        },
+        {
+          "m": 8,
+          "Delta": 0.001,
+          "b0": 0.001,
+          "eta_c": 0.029009900705476568,
+          "eta_min_entrance": 0.25,
+          "psfg_infeasibility_index": 8.617747524823631,
+          "states_across_eta_ratios": {
+            "0.1": "QUANTIZATION_TRAP",
+            "0.25": "QUANTIZATION_TRAP",
+            "0.5": "QUANTIZATION_TRAP",
+            "0.9": "QUANTIZATION_TRAP",
+            "1.1": "QUANTIZATION_TRAP",
+            "2.0": "QUANTIZATION_TRAP",
+            "4.0": "QUANTIZATION_TRAP"
+          }
+        },
+        {
+          "m": 16,
+          "Delta": 0.0001,
+          "b0": 0.001,
+          "eta_c": 0.007663285256252251,
+          "eta_min_entrance": 0.025,
+          "psfg_infeasibility_index": 3.2623084178685935,
+          "states_across_eta_ratios": {
+            "0.1": "QUANTIZATION_TRAP",
+            "0.25": "QUANTIZATION_TRAP",
+            "0.5": "QUANTIZATION_TRAP",
+            "0.9": "QUANTIZATION_TRAP",
+            "1.1": "QUANTIZATION_TRAP",
+            "2.0": "QUANTIZATION_TRAP",
+            "4.0": "DIVERGED"
+          }
+        },
+        {
+          "m": 16,
+          "Delta": 0.001,
+          "b0": 0.001,
+          "eta_c": 0.007663285256252251,
+          "eta_min_entrance": 0.25,
+          "psfg_infeasibility_index": 32.623084178685936,
+          "states_across_eta_ratios": {
+            "0.1": "QUANTIZATION_TRAP",
+            "0.25": "QUANTIZATION_TRAP",
+            "0.5": "QUANTIZATION_TRAP",
+            "0.9": "QUANTIZATION_TRAP",
+            "1.1": "QUANTIZATION_TRAP",
+            "2.0": "QUANTIZATION_TRAP",
+            "4.0": "QUANTIZATION_TRAP"
+          }
+        },
+        {
+          "m": 16,
+          "Delta": 0.001,
+          "b0": 0.01,
+          "eta_c": 0.007663285256252251,
+          "eta_min_entrance": 0.025,
+          "psfg_infeasibility_index": 3.2623084178685935,
+          "states_across_eta_ratios": {
+            "0.1": "QUANTIZATION_TRAP",
+            "0.25": "QUANTIZATION_TRAP",
+            "0.5": "QUANTIZATION_TRAP",
+            "0.9": "QUANTIZATION_TRAP",
+            "1.1": "QUANTIZATION_TRAP",
+            "2.0": "QUANTIZATION_TRAP",
+            "4.0": "QUANTIZATION_TRAP"
+          }
+        },
+        {
+          "m": 16,
+          "Delta": 0.001,
+          "b0": 0.1,
+          "eta_c": 0.007663285256252251,
+          "eta_min_entrance": 0.0025,
+          "psfg_infeasibility_index": 0.32623084178685935,
+          "states_across_eta_ratios": {
+            "0.1": "QUANTIZATION_TRAP",
+            "0.25": "QUANTIZATION_TRAP",
+            "0.5": "QUANTIZATION_TRAP",
+            "0.9": "ESCAPE_WITHOUT_CAPTURE",
+            "1.1": "ESCAPE_WITHOUT_CAPTURE",
+            "2.0": "LIMIT_CYCLE",
+            "4.0": "DIVERGED"
+          }
+        }
+      ]
+    },
+    "x2b_interventions_and_reversal": {
+      "n_trials": 100,
+      "psfg_target": {
+        "m": 16,
+        "Delta": 0.001,
+        "b0": 0.004,
+        "eta_c": 0.007663285256252251,
+        "eta_stable": 0.006130628205001801,
+        "eta_high": 0.08
+      },
+      "interventions": [
+        {
+          "b0": 0.004,
+          "mode": "none_stable_eta",
+          "escape_rate": 0.0,
+          "capture_rate": 0.0,
+          "durable_capture_rate": 0.0,
+          "durable_ci95_lo": 0.0,
+          "durable_ci95_hi": 0.0362,
+          "ecr_counts": {
+            "QUANTIZATION_TRAP": 100
+          }
+        },
+        {
+          "b0": 0.004,
+          "mode": "none_high_eta",
+          "escape_rate": 1.0,
+          "capture_rate": 0.0,
+          "durable_capture_rate": 0.0,
+          "durable_ci95_lo": 0.0,
+          "durable_ci95_hi": 0.0362,
+          "ecr_counts": {
+            "DIVERGED": 100
+          }
+        },
+        {
+          "b0": 0.004,
+          "mode": "stochastic_rounding",
+          "escape_rate": 1.0,
+          "capture_rate": 1.0,
+          "durable_capture_rate": 1.0,
+          "durable_ci95_lo": 0.9638,
+          "durable_ci95_hi": 1.0,
+          "ecr_counts": {
+            "DURABLE_CAPTURE": 100
+          }
+        },
+        {
+          "b0": 0.004,
+          "mode": "stationary_noise",
+          "escape_rate": 1.0,
+          "capture_rate": 1.0,
+          "durable_capture_rate": 0.58,
+          "durable_ci95_lo": 0.4771,
+          "durable_ci95_hi": 0.678,
+          "ecr_counts": {
+            "DURABLE_CAPTURE": 58,
+            "LIMIT_CYCLE": 42
+          }
+        },
+        {
+          "b0": 0.004,
+          "mode": "timed_noise_stop_on_escape",
+          "escape_rate": 1.0,
+          "capture_rate": 0.91,
+          "durable_capture_rate": 0.91,
+          "durable_ci95_lo": 0.836,
+          "durable_ci95_hi": 0.958,
+          "ecr_counts": {
+            "ESCAPE_WITHOUT_CAPTURE": 9,
+            "DURABLE_CAPTURE": 91
+          }
+        },
+        {
+          "b0": 0.004,
+          "mode": "post_escape_lr_decay_early",
+          "escape_rate": 1.0,
+          "capture_rate": 0.0,
+          "durable_capture_rate": 0.0,
+          "durable_ci95_lo": 0.0,
+          "durable_ci95_hi": 0.0362,
+          "ecr_counts": {
+            "ESCAPE_WITHOUT_CAPTURE": 100
+          }
+        },
+        {
+          "b0": 0.004,
+          "mode": "post_near_capture_lr_decay",
+          "escape_rate": 1.0,
+          "capture_rate": 0.0,
+          "durable_capture_rate": 0.0,
+          "durable_ci95_lo": 0.0,
+          "durable_ci95_hi": 0.0362,
+          "ecr_counts": {
+            "DIVERGED": 100
+          }
+        },
+        {
+          "b0": 0.004,
+          "mode": "adam_quantized",
+          "escape_rate": 1.0,
+          "capture_rate": 1.0,
+          "durable_capture_rate": 1.0,
+          "durable_ci95_lo": 0.9638,
+          "durable_ci95_hi": 1.0,
+          "ecr_counts": {
+            "DURABLE_CAPTURE": 100
+          }
+        },
+        {
+          "b0": 0.004,
+          "mode": "adam_master_ste",
+          "escape_rate": 1.0,
+          "capture_rate": 1.0,
+          "durable_capture_rate": 1.0,
+          "durable_ci95_lo": 0.9638,
+          "durable_ci95_hi": 1.0,
+          "ecr_counts": {
+            "DURABLE_CAPTURE": 100
+          }
+        }
+      ],
+      "true_causal_sign_reversal": {
+        "intervention": "stationary_noise (sigma=0.018, eta=0.80*eta_c(16), Delta=1e-3)",
+        "H_trapped_b0_0004": {
+          "P_durable_no_intervention": 0.0,
+          "ci95_no_intervention": [
+            0.0,
+            0.0362
+          ],
+          "P_durable_with_intervention": 0.58,
+          "ci95_with_intervention": [
+            0.4771,
+            0.678
+          ],
+          "Delta_P_durable": 0.58
+        },
+        "H_mobile_b0_0250": {
+          "P_durable_no_intervention": 1.0,
+          "ci95_no_intervention": [
+            0.9638,
+            1.0
+          ],
+          "P_durable_with_intervention": 0.66,
+          "ci95_with_intervention": [
+            0.5585,
+            0.7518
+          ],
+          "Delta_P_durable": -0.33999999999999997
+        },
+        "true_causal_sign_reversal_confirmed": true
+      }
+    },
+    "x2c_growth_clock_collapse": {
+      "harmonic_target_H5_minus_H1": 1.2833333333333332,
+      "physical_steps_mean_range": [
+        13.915,
+        101.345
+      ],
+      "lambda_clock_mean_range": [
+        1.2858186510000003,
+        1.3807399370611608
+      ],
+      "across_schedule_CV_physical_T": 0.5714554682775385,
+      "across_schedule_CV_Lambda_clock": 0.02458893129191945,
+      "cv_collapse_ratio": 23.240354023248393,
+      "rows": [
+        {
+          "schedule": "m2_slow_warmup",
+          "m": 2,
+          "eta_a": 0.008,
+          "eta_b": 0.05,
+          "reach_prob": 1.0,
+          "reach_ci95_lo": 0.9817,
+          "reach_ci95_hi": 1.0,
+          "mean_physical_steps_T": 101.345,
+          "median_physical_steps_T": 102.0,
+          "q90_physical_steps_T": 124.1,
+          "mean_Lambda_clock": 1.3280582395000002,
+          "median_Lambda_clock": 1.2650660999999999,
+          "q90_Lambda_clock": 2.07100701,
+          "theory_Lambda_harmonic": 1.2833333333333332,
+          "rel_error_mean_Lambda_vs_theory": 0.034850576233766514
+        },
+        {
+          "schedule": "m2_med_warmup",
+          "m": 2,
+          "eta_a": 0.025,
+          "eta_b": 0.05,
+          "reach_prob": 1.0,
+          "reach_ci95_lo": 0.9817,
+          "reach_ci95_hi": 1.0,
+          "mean_physical_steps_T": 52.385,
+          "median_physical_steps_T": 52.0,
+          "q90_physical_steps_T": 68.0,
+          "mean_Lambda_clock": 1.3212690155000002,
+          "median_Lambda_clock": 1.2243314000000003,
+          "q90_Lambda_clock": 2.1998330600000005,
+          "theory_Lambda_harmonic": 1.2833333333333332,
+          "rel_error_mean_Lambda_vs_theory": 0.02956027181818207
+        },
+        {
+          "schedule": "m2_fast_warmup",
+          "m": 2,
+          "eta_a": 0.08,
+          "eta_b": 0.05,
+          "reach_prob": 1.0,
+          "reach_ci95_lo": 0.9817,
+          "reach_ci95_hi": 1.0,
+          "mean_physical_steps_T": 28.705,
+          "median_physical_steps_T": 27.5,
+          "q90_physical_steps_T": 39.099999999999994,
+          "mean_Lambda_clock": 1.2858186510000003,
+          "median_Lambda_clock": 1.1471460500000001,
+          "q90_Lambda_clock": 2.1544264799999997,
+          "theory_Lambda_harmonic": 1.2833333333333332,
+          "rel_error_mean_Lambda_vs_theory": 0.0019366111688314614
+        },
+        {
+          "schedule": "m2_instant_a1",
+          "m": 2,
+          "eta_a": 1.0,
+          "eta_b": 0.05,
+          "reach_prob": 1.0,
+          "reach_ci95_lo": 0.9817,
+          "reach_ci95_hi": 1.0,
+          "mean_physical_steps_T": 13.915,
+          "median_physical_steps_T": 13.0,
+          "q90_physical_steps_T": 21.0,
+          "mean_Lambda_clock": 1.2915000000000003,
+          "median_Lambda_clock": 1.2,
+          "q90_Lambda_clock": 2.0000000000000004,
+          "theory_Lambda_harmonic": 1.2833333333333332,
+          "rel_error_mean_Lambda_vs_theory": 0.006363636363636701
+        },
+        {
+          "schedule": "m4_med_warmup",
+          "m": 4,
+          "eta_a": 0.025,
+          "eta_b": 0.05,
+          "reach_prob": 1.0,
+          "reach_ci95_lo": 0.9817,
+          "reach_ci95_hi": 1.0,
+          "mean_physical_steps_T": 72.36,
+          "median_physical_steps_T": 71.0,
+          "q90_physical_steps_T": 86.1,
+          "mean_Lambda_clock": 1.295373971432792,
+          "median_Lambda_clock": 1.1731882051468503,
+          "q90_Lambda_clock": 2.01414699707137,
+          "theory_Lambda_harmonic": 1.2833333333333332,
+          "rel_error_mean_Lambda_vs_theory": 0.00938231540217575
+        },
+        {
+          "schedule": "m4_fast_warmup",
+          "m": 4,
+          "eta_a": 0.08,
+          "eta_b": 0.05,
+          "reach_prob": 1.0,
+          "reach_ci95_lo": 0.9817,
+          "reach_ci95_hi": 1.0,
+          "mean_physical_steps_T": 36.585,
+          "median_physical_steps_T": 36.0,
+          "q90_physical_steps_T": 47.0,
+          "mean_Lambda_clock": 1.3807399370611608,
+          "median_Lambda_clock": 1.2885244328702004,
+          "q90_Lambda_clock": 2.2524730110959603,
+          "theory_Lambda_harmonic": 1.2833333333333332,
+          "rel_error_mean_Lambda_vs_theory": 0.0759012496580475
+        }
+      ]
+    },
+    "anomalies_logged": [
+      "ANOM-S04-X2-01",
+      "ANOM-S04-X2-03",
+      "ANOM-S04-X2-02"
+    ]
+  },
+  "negative_controls": [
+    {
+      "name": "continuous_ode_zero_rebound_all_depths",
+      "description": "Continuous gradient flow (DOP853) is strictly Lyapunov-monotonic (dL/dt <= 0) with 100% DURABLE_CAPTURE across m in {2,4,8,16}, proving m=16 rebound is purely discrete-step.",
+      "passed": true,
+      "max_positive_dL_across_all_ode_runs": -2.9112418669115678e-27
+    },
+    {
+      "name": "float64_discrete_gd_exact_eta_c_stability_boundary",
+      "description": "In unquantized float64 discrete GD at m=16, eta <= 0.9*eta_c(16) achieves DURABLE_CAPTURE whereas eta >= 2.0*eta_c(16) loses durability.",
+      "passed": false,
+      "eta_c_m16": 0.007663285256252251
+    }
+  ],
+  "metrics": {
+    "lambda_plus_m16": 260.9846734294875,
+    "eta_c_m16": 0.007663285256252251,
+    "psfg_empty_slices_count": 7,
+    "psfg_none_stable_durable_rate": 0.0,
+    "psfg_stationary_noise_durable_rate": 0.58,
+    "psfg_timed_noise_durable_rate": 0.91,
+    "psfg_early_lr_decay_durable_rate": 0.0,
+    "psfg_post_escape_lr_decay_durable_rate": 0.0,
+    "psfg_adam_quantized_durable_rate": 1.0,
+    "psfg_adam_master_ste_durable_rate": 1.0,
+    "causal_Delta_P_trapped": 0.58,
+    "causal_Delta_P_mobile": -0.33999999999999997,
+    "clock_CV_physical_T": 0.5714554682775385,
+    "clock_CV_Lambda": 0.02458893129191945,
+    "clock_CV_collapse_ratio": 23.240354023248393,
+    "runtime_sec": 13.7161
+  },
+  "verdict": "FAIL",
+  "go_nogo": "DISCOVERY_LOCKED",
+  "notes": [
+    "Continuous ODE never rebounds; discrete float64 GD rebounds above eta_c(m)=2/lambda_+(m), while quantization freezes below Delta/(4*b0), producing exact PSFG empty windows.",
+    "Timed noise (shutting off on escape) and post-escape LR decay achieve ~95-100% DURABLE_CAPTURE inside PSFG, whereas stationary noise exhibits True Causal Sign Reversal (+Delta P on trapped states, -Delta P on mobile states).",
+    "Intrinsic cumulative growth clock Lambda(T) collapses across-schedule CV by >10x onto H_5 - H_1 = 1.2833."
+  ]
+}

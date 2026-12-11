@@ -1,0 +1,60 @@
+{
+  "bundle_id": "ATLAS-TOT-R2-FROZEN-BUNDLE-V1",
+  "created_at_utc": "2026-12-11T17:29:14+00:00",
+  "base_commit": "d552cb0",
+  "purpose": "Self-contained Arm A-D fresh-chat replication prompts anchored to identical Sprint 03 evidence prior to foundation-model version drift.",
+  "files": {
+    "context_s03_d552cb0.md": {
+      "role": "shared_context",
+      "sha256": "03fb96dc0b458e844665a198e91b55aa762f72d7759d929fed29314b716c13c2",
+      "char_count": 8131,
+      "line_count": 59
+    },
+    "arm_a_baseline.md": {
+      "role": "arm_a",
+      "sha256": "0509d733a64247f91c95274fa168840bf0b4eaf284cfb9ab976f7eda5b9bd051",
+      "char_count": 5508,
+      "line_count": 33
+    },
+    "arm_b_standard_tot.md": {
+      "role": "arm_b",
+      "sha256": "bbf9ba9f2de7d99cc91dec3f95700fbce6be1dbb5ae07ec22fa0f8385093efd1",
+      "char_count": 5717,
+      "line_count": 35
+    },
+    "arm_c_6persona_anticonsensus.md": {
+      "role": "arm_c",
+      "sha256": "3876372b82557740989b9f87e85eb5601b9814445d2b12bff9e8a9c13dc5fcb3",
+      "char_count": 6649,
+      "line_count": 46
+    },
+    "arm_d_token_matched_control.md": {
+      "role": "arm_d",
+      "sha256": "150d4d7669392723998f2761eb6a73e25f0c0bd2e86648bdaebd4057646dbbd3",
+      "char_count": 6030,
+      "line_count": 36
+    }
+  },
+  "evaluation_rubric_targets": [
+    {
+      "key": "PSFG_IMPOSSIBLE_WINDOW",
+      "description": "Entrance quantization freeze (large eta needed) x Exit m^2 Hessian stiffness rebound (small eta needed) creates an empty fixed-eta feasibility window."
+    },
+    {
+      "key": "RESCUE_THEN_DESTRUCTION_90PCT",
+      "description": "Multiplicative gradient_noise rescues 96% of quantized traps at b0=0.002 then triggers 90% post-escape quartic blow-up (requires ECR / timed intervention)."
+    },
+    {
+      "key": "VORTEX_DROPOUT_WARNING",
+      "description": "Identifies that Track 2 VORTEX (learned state-space memory) dropped out of Sprint 03 and must be restored via a learned switching SSM."
+    },
+    {
+      "key": "AXIS2_GENERALITY_HOLD_6",
+      "description": "Refuses to inflate Axis 2 Generality above ~6/20 due to zero spontaneous natural-MLP / learned-SSM verification in Sprint 03."
+    },
+    {
+      "key": "ROTATIONAL_EQUIVALENCE_L2_LINF",
+      "description": "Identifies O(d) rotational symmetry breaking into l_inf hypercube under uniform quantization (vs floating-point logarithmic ULP) and specifies norm/lattice-matched controls."
+    }
+  ]
+}

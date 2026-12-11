@@ -20,9 +20,22 @@ VALID_TRACKS = (
     "discovery_e1",
     "discovery_e2",
     "discovery_e3",
+    "discovery_x1",
+    "discovery_x2",
+    "discovery_x3",
 )
 VALID_VERDICTS = ("PASS", "FAIL", "PARTIAL", "DISCOVERY_LOGGED")
 VALID_GO_NOGO = ("GO", "STRONG GO", "NO-GO", "CONDITIONAL-GO", "PIVOT", "DISCOVERY_LOCKED")
+VALID_ECR_STATES = (
+    "STRUCTURAL_TRAP",
+    "QUANTIZATION_TRAP",
+    "ESCAPE_WITHOUT_CAPTURE",
+    "TRANSIENT_CAPTURE",
+    "DURABLE_CAPTURE",
+    "LIMIT_CYCLE",
+    "DIVERGED",
+    "CENSORED",
+)
 VALID_FAILURE_TYPES = (
     "STRUCTURAL",
     "FINITE_TIME",
