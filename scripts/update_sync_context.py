@@ -115,7 +115,7 @@ def render_sync_context_markdown(
 ## 1. Lineage, Unifying Proposition (FRS), & Meta-ToT Blind Reconciliation
 - **Predecessor**: `genta2223/project-janus` frozen at `v1.0.0-preprint` (`e5ce53f`, `51/51` SHA-256 PASS). Never touch `project-janus`.
 - **Proposition (FRS)**: Even when current observables match $\\mathcal{{O}}(z_1)=\\mathcal{{O}}(z_2)$, responses under finite horizon $T<\\infty$ & finite precision/noise/step budget $E<\\infty$ separate: $D_{{T,E}}(z_1,z_2) > 0$.
-- **ToT Round 2 Blind Consensus (`meta/tot_sprint03_blind_comparison.md`)**: Gemini pre-committed blind (`b098f72`: **`56/100`** `[9,6,13,15,13]`) vs ChatGPT blind (**`57/100`** `[9,6,14,15,13]`) matched on **4/5 axes to the exact integer** and independently converged on PSFG/Impossible-$\\eta$ Window, Assistant-C `gradient_noise` `96%->90%` self-destruction, VORTEX restoration, and Generality `6/20` hold. Official gate updated to conservative **`56/100 LOCKED`** (`discovery/discovery_to_review_gate.yaml`).
+- **ToT Round 2 & Round 3 Blind Governance**: Round 2 reconciled at official **`56/100 LOCKED`** (Gemini blind `56` vs ChatGPT blind `57`, 4/5 axes exact integer match; `discovery/discovery_to_review_gate.yaml`). **ToT Round 3 (Post-Sprint 04 `061caec`) Gemini blind pre-commitment locked** (`meta/independent_predictions/tot_round3_gemini_blind.md`, `meta/exploration_ablation.jsonl`: provisional **`67/100 LOCKED`** `[11,10,16,16,14]`, **ATLAS-Core** 3-stage reversal backbone, *QuaRot/SpinQuant* Hadamard upper-clipping vs lower-freeze paradox, pure-BF16 ULP shelf prediction, proposed `S05-1..S05-3`; **ChatGPT Round 3 blind response PENDING**; official gate file kept at `56/100 LOCKED`).
 - **Frozen Replication Bundle (`meta/tot_benchmarks/r2_frozen_bundle/`)**: Self-contained `Arm A` (Baseline), `Arm B` (Standard ToT), `Arm C` (6-Persona + Anti-Consensus), `Arm D` (Token-Matched Control) SHA-256 locked in `bundle_manifest.json` + CLI `scripts/log_tot_run.py` ready for fresh-chat anti-drift reruns.
 - **Audit Status**: CPU-first (`float64` + `SymPy` + PyTorch `float64`), **`AST assert == {ast_audit['total_asserts']}`** across `{ast_audit['files_checked']}` `.py` files (`PASS`), SHA-256 manifests (`audit/sha256_manifest.txt`, `sprint02..04`) **`{tracked_count}/{tracked_count}` (100% PASS)**, `{len(predictions)}` pre-registered predictions, `{len(anomalies)}` logged anomalies, `0` `.tex`/`.pdf` files.
 
@@ -152,7 +152,7 @@ def render_sync_context_markdown(
 ---
 
 ## 4. Next Steps (Post-Sprint 04 Blind Gate Re-Evaluation — Still `LOCKED`)
-1. Run **ToT Round 3 Blind Re-Scoring** on Sprint 04 (`X1`–`X3`) evidence to evaluate how much Axis 2 (Generality: natural ReLU/tanh MLPs + learned $d=4,8$ switching SSMs) and Axis 1/3/5 have advanced toward the `85/100` (`all axes >= 15`) unlock threshold.
+1. Receive & reconcile **ChatGPT ToT Round 3 Blind Response** against Gemini's pre-committed `67/100 LOCKED` record (`meta/independent_predictions/tot_round3_gemini_blind.md`), then update official `discovery_to_review_gate.yaml` and launch Sprint 05 (`S05-1..S05-3`).
 2. Execute fresh-chat `Arm A..D` replication trials (`t01..t03`) using `meta/tot_benchmarks/r2_frozen_bundle/` and register via `scripts/log_tot_run.py`.
 """
     lines = len(content.splitlines())

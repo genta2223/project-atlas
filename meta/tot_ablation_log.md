@@ -83,3 +83,21 @@ To benchmark the **3 Geniuses + 3 Assistants** cognitive architecture rigorously
 | **Turn 3 Assistant Math & Confounder Catches** | **Asst A**: $\frac{\Delta(m^2+5)}{8\|b\|} \ge 1$ + Adam/LR-schedule control.<br>**Asst B**: Norm-shrinkage confounder $\implies$ norm-matched MLP + INT8 vs FP16/BF16. | **Asst A**: Exact $d=k^2$ lattice rotational equivalence, exact $\lambda_+(m)$, growth clock $\Lambda(T)$, exponential vs heavy-tail fix.<br>**Asst B**: ODE vs `float64` GD vs quantized GD split + true causal $\Delta P_{\mathrm{durable}}$. | Combined all exact formulas & controls in `X1`, `X2`, `X3` |
 | **Turn 3 Assistant C (Anti-Consensus) Catch** | **Rescue-then-Destruction Paradox** (`gradient_noise` `96%` escape $\to$ `90%` quartic blow-up) + Generality `6/20` cap | **Independent capture of `gradient_noise` `96%` escape $\to$ `90%` blow-up** + **VORTEX dropout warning** + Generality `6/20` cap | **Double-blind confirmation** of Anti-Consensus Assistant role |
 | **Proposed Sprint 04 Suite** | `E4-1` (Natural MLP $\ell_2$/$\ell_\infty$), `E4-2` (Impossible $\eta$ & Active Probe), `E4-3` (Learned RNN/SSM 2×2) | `X1` ($d=k^2$ + Natural MLP), `X2` (PSFG + Timed Noise + $\Lambda(T)$), `X3` (Learned SSM + $O(d)$ rotation) | Merged into **`X1` / `X2` / `X3`** |
+
+---
+
+## 5. Round 3 — Anti-Consensus Enhanced 6-Persona ToT Blind Comparison (Post-Sprint 04 `061caec`)
+
+- **Pre-Commitment Integrity**: Gemini's full 4-turn Round 3 evaluation (`meta/independent_predictions/tot_round3_gemini_blind.md`) and structured entry (`meta/exploration_ablation.jsonl`, `round_id: "TOT-R3-S04"`) are committed and SHA-256 locked on GitHub `main` **prior** to receiving ChatGPT's blind Round 3 output. Official `discovery/discovery_to_review_gate.yaml` remains untouched at `56/100 LOCKED` until blind reconciliation.
+
+### 5.1 Blind Comparison Matrix (`TOT-R3-S04`)
+
+| Dimension | Gemini 6-Persona ToT (Pre-Committed Blind) | ChatGPT 6-Persona ToT (Blind) | Post-Unblinding Reconciliation |
+| :--- | :--- | :--- | :--- |
+| **Record & Hash Anchor** | `meta/independent_predictions/tot_round3_gemini_blind.md` | `PENDING (Blind)` | `PENDING` |
+| **Provisional Gate Score** | **`67 / 100` (`LOCKED`, `+11` vs `56`)** | `PENDING (Blind)` | `PENDING` |
+| **Axis Breakdown (N / G / U / M / C)** | `11 / 10 / 16 / 16 / 14` (Axes 3 & 4 $\ge 15$; Axis 2 Generality `10/20` still primary bottleneck) | `PENDING (Blind)` | `PENDING` |
+| **Turn 1–2 Expert Critique & Pruning** | `X1-A` $\leftrightarrow$ `X3-B` $O(d)$ symmetry breaking unified; flagged `X1-B` shallow 2-layer MLP non-firing (`fixed_q=0.99`) $\implies$ depth $L\in\{2..8\}$ + BF16 test; challenged SR Itô acceleration as quadratic convexity artifact; demanded SSM rotation $\times$ SR 3-stage test | `PENDING (Blind)` | `PENDING` |
+| **Turn 3 Assistant Math & Benchmark Catches** | **Asst A**: Non-convex / sign-indefinite falsification of $O(d\Delta^2)$ Itô drift; `ULP_BF16(0.87)=3.91e-3` predicts real pure-BF16 secondary shelf freeze.<br>**Asst B**: Leave-One-Family-Out (LOFO) showdown ($\chi_{\max},\eta\lambda_{\max},\Lambda(T)$ vs 20-step probe). | `PENDING (Blind)` | `PENDING` |
+| **Turn 3 Assistant C (Anti-Consensus) Catches** | 1) **13-anomaly "department-store" fragmentation warning** $\implies$ unify into single **ATLAS-Core** law;<br>2) **QuaRot / SpinQuant Hadamard Paradox** (upper clipping $H$ favors dispersion vs lower rounding freeze $\Delta/2$ favors concentration, re-inverted by SR);<br>3) Shallow MLP (`0.99`) vs recurrent SSM (`5.43x`) sequential $Q_\Delta$ amplification gap | `PENDING (Blind)` | `PENDING` |
+| **Proposed Sprint 05 Suite** | `S05-1`: Deep natural MLP ($L\in\{2..8\}$) $\times$ BF16/INT8 criticality<br>`S05-2`: Learned SSM 3-stage rotation $\times$ SR & Hadamard upper/lower crossover<br>`S05-3`: Non-convex Itô falsification & LOFO predictor showdown | `PENDING (Blind)` | `PENDING` |
