@@ -1,0 +1,99 @@
+{
+  "sprint": "Sprint 05",
+  "timestamp_utc": "2026-12-11T18:34:34+00:00",
+  "official_gate_before_sprint05": "65/100 LOCKED (ToT Round 3 reconciled: ChatGPT 65 vs Gemini 67)",
+  "total_predictions_scored": 14,
+  "outcome_counts": {
+    "CONFIRMED": 8,
+    "PARTIALLY_FALSIFIED_MAJOR_DISCOVERY": 1,
+    "PARTIALLY_CONFIRMED": 3,
+    "CONFIRMED_WITH_UNEXPECTED_TWIST": 1,
+    "FALSIFIED_INFORMATIVE": 1
+  },
+  "predictions": [
+    {
+      "id": "P01",
+      "source": "ChatGPT_R3",
+      "outcome": "CONFIRMED",
+      "summary": "At fixed norm R=0.032 & fixed Delta=1e-3 (Regime B), relative Ito drift D_rel grew 8.39x as sqrt(d) (2.01e-04 at d=4 -> 1.69e-03 at d=256), accelerating distributed SR +1.97 steps ahead of unquantized float64 (73.03 vs 75.0, and beating concentrated SR 74.83)."
+    },
+    {
+      "id": "P02",
+      "source": "ChatGPT_R3",
+      "outcome": "CONFIRMED",
+      "summary": "Under scaled grid Delta_d = 2e-3/sqrt(d) at fixed R=0.032 (Regime C), total SR variance stayed constant (2.09e-7) and SR speedup saturated completely (+0.14 steps at d=4 -> +0.03 steps at d=256)."
+    },
+    {
+      "id": "P03",
+      "source": "ChatGPT_R3",
+      "outcome": "CONFIRMED",
+      "summary": "Deterministic Radial-Drift Control (zero randomness, conditional 2nd-moment match) achieved +4.00 steps speedup at d=256 (vs +1.97 for SR on quantized `a`; 203.2% causal attribution, >=80% threshold passed)."
+    },
+    {
+      "id": "P04",
+      "source": "ChatGPT_R3",
+      "outcome": "CONFIRMED",
+      "summary": "Zero-mean, identical-covariance (sigma^2 = (0.2*Delta)^2 = 4e-8) bounded Noise A vs sparse-impulse Noise B yielded 0.000 vs 0.858 durable capture (+85.8% separation), falsifying 2nd-moment/NRG sufficiency."
+    },
+    {
+      "id": "P05",
+      "source": "ChatGPT_R3",
+      "outcome": "CONFIRMED",
+      "summary": "Across m in {8,16,24,32} and Pi_depth in {0.01..10.0}, reduced upstream shelf attenuation a_stall^m collapsed onto universal exp(-Pi_depth/(4*alpha)) with R^2 = 0.9441."
+    },
+    {
+      "id": "P06",
+      "source": "ChatGPT_R3",
+      "outcome": "PARTIALLY_FALSIFIED_MAJOR_DISCOVERY",
+      "summary": "Open-loop 1-DOF time schedules all failed (C0=0.00, C1_poly=0.00, C1_cosine=0.00) and RMSProp/Error-Feedback/Master/Adam/SR all succeeded (1.00), FALSIFYING two static-DOF assumptions: (1) static 2-DOF block-diagonal C3 = diag(eta_a, eta_b) FAILED (0.00) due to algebraic ceiling max[a_stall^16*(2-257*eta_a)/4]=0.0320 < 0.0625, while (2) closed-loop 1-DOF C2 grad-norm (1.00) and C5a Momentum velocity integration (1.00) SUCCEEDED!"
+    },
+    {
+      "id": "P07",
+      "source": "ChatGPT_R3",
+      "outcome": "CONFIRMED",
+      "summary": "Hybrid analytic + exact piecewise-affine breakpoint partition over eta in [1e-4, 0.25] (7337 exact intervals, certified fraction 1.000000) certified 0 DURABLE_CAPTURE sub-intervals (PSFG_INTERVAL_VERIFIED=True)."
+    },
+    {
+      "id": "P08",
+      "source": "ChatGPT_R3",
+      "outcome": "PARTIALLY_CONFIRMED",
+      "summary": "Deep natural ReLU/SiLU MLPs broke Sprint 04 L=2 saturation: pure-BF16 scalar durability dropped from 0.80 (L=2) to 0.30 (L=8) while pure-BF16 Adam retained 1.00 (INT8 Delta=6e-3 froze all depths at 0.00). However, Pi_shelf alone achieved Spearman 0.223 < grad_norm_0 (0.507) << chi_active (0.903)."
+    },
+    {
+      "id": "P09",
+      "source": "ChatGPT_and_Gemini_R3",
+      "outcome": "PARTIALLY_CONFIRMED",
+      "summary": "2x2 SpinQuant crossover confirmed for Calibration-Optimized SpinQuant vs Identity: SpinQuant beat Identity in Upper-Clipping (0.8290 > 0.8150) and LOST to QAT Identity in Lower-Freeze (0.8995 > 0.8755; Post-Rotation Re-QAT recovered 0.9560). Unoptimized fixed Hadamard trailed Identity in both regimes (0.7790 and 0.8715)."
+    },
+    {
+      "id": "P10",
+      "source": "ChatGPT_and_Gemini_R3",
+      "outcome": "CONFIRMED_WITH_UNEXPECTED_TWIST",
+      "summary": "Found 9 orthogonal basis pairs in Lower-Freeze where RN ranking V_RN(U_1) > V_RN(U_2) re-inverted under SR (mean Hadamard SR 0.3404 > Identity SR 0.3382), WITH AN UNEXPECTED TWIST: at coarse Delta=0.10 over T=64 recurrent steps, unbiased SR random-walk variance degraded absolute SSM memory recall from ~0.90 (RN) down to ~0.34 (SR)!"
+    },
+    {
+      "id": "P11",
+      "source": "ChatGPT_R3",
+      "outcome": "PARTIALLY_CONFIRMED",
+      "summary": "Zero-leakage 20-step VORTEX->PRISM propagated Gramian estimator (Spearman rho=0.6471; standalone NSR rho=0.5972) substantially outperformed static t=0 grad norm (rho=0.3857) and 20-step loss drop alone (rho=0.5816), though local grid ratio chi_max_t0 remained strongest overall (rho=0.8327)."
+    },
+    {
+      "id": "P12",
+      "source": "ChatGPT_R3",
+      "outcome": "CONFIRMED",
+      "summary": "In learned quantized SSMs, equal-covariance Noise A vs Noise B separated held-out T=64 recall by +0.1715 (0.7570 vs 0.5855), AND permuting the exact same 16-step noise multiset across Early-Write (0.5100), Mid-Hold (0.3195), and Late-Readout (0.2910) shifted recall by 0.2305 (Noise-Order Holonomy, energy discrepancy 2.84e-14)."
+    },
+    {
+      "id": "P13",
+      "source": "Gemini_R3",
+      "outcome": "CONFIRMED",
+      "summary": "Pure IEEE bfloat16 (7-bit mantissa, zero master weights) triggered spontaneous upstream shelf trapping on analytic gates for m>=16 (stalling at a=0.5781, rescued to DURABLE_CAPTURE by pure-BF16 Adam) and collapsed natural MLP scalar GD durability from 0.80 (L=2) to 0.30 (L=8) vs pure-BF16 Adam 1.00."
+    },
+    {
+      "id": "P14",
+      "source": "Gemini_R3",
+      "outcome": "FALSIFIED_INFORMATIVE",
+      "summary": "On lattice-exact balanced signed non-convex gates f_2 = a^2 sum c_i b_i^2 (c_i in {+1,-1}), even from symmetric S_0=0 where step-1 Ito drift cancels identically (sum c_i Var == 0), SR STILL accelerated capture (+0.89 steps at d=128, matching convex +0.92) because dynamic instability amplifies positive c_i=+1 channels while damping negative c_i=-1 channels, breaking variance symmetry after step 1!"
+    }
+  ]
+}

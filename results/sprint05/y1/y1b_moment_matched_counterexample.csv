@@ -1,0 +1,9 @@
+condition,m,b0,noise_kind,exact_mean,exact_variance,max_impulse_over_Delta,escape_rate,durable_capture_rate,durable_ci95_lo,durable_ci95_hi
+m2_trap_b0_0002_canonical,2,0.002,NoiseA_bounded,0.0,4e-08,0.2,0.0,0.0,0.0,0.0303
+m2_trap_b0_0002_canonical,2,0.002,NoiseB_sparse_impulse,0.0,4e-08,1.0,0.8666666666666667,0.8583333333333333,0.7829,0.9153
+m2_mobile_b0_0020_canonical,2,0.02,NoiseA_bounded,0.0,4e-08,0.2,1.0,1.0,0.9697,1.0
+m2_mobile_b0_0020_canonical,2,0.02,NoiseB_sparse_impulse,0.0,4e-08,1.0,1.0,1.0,0.9697,1.0
+m16_trap_b0_0004_high_kurtosis,16,0.004,NoiseA_bounded,0.0,1.6e-07,0.4,0.0,0.0,0.0,0.0303
+m16_trap_b0_0004_high_kurtosis,16,0.004,NoiseB_sparse_impulse,0.0,1.6e-07,50.0,0.008333333333333333,0.0,0.0,0.0303
+m16_mobile_b0_0250_high_kurtosis,16,0.25,NoiseA_bounded,0.0,1.6e-07,0.4,1.0,1.0,0.9697,1.0
+m16_mobile_b0_0250_high_kurtosis,16,0.25,NoiseB_sparse_impulse,0.0,1.6e-07,50.0,1.0,0.9916666666666667,0.9544,0.9998

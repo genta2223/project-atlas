@@ -1,0 +1,567 @@
+{
+  "schema_version": "atlas.experiment.v1",
+  "project": "Project ATLAS",
+  "sprint": "Sprint 05 (Pure Discovery)",
+  "track": "discovery_y2",
+  "experiment_id": "sprint05_y2_control_rank_precision_shelf",
+  "title": "Sprint 05 Y2: Universal Pi_depth Shelf, Control-Rank C0-C6 Theorem, & Deep Pure-BF16/INT8 Natural MLP Collapse",
+  "timestamp_utc": "2026-12-11T18:30:49+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "CPU",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu"
+  },
+  "precision": "float64 + uniform fixed-point + exact IEEE bfloat16 (7-bit mantissa) + exact interval arithmetic",
+  "unifying_proposition": "Future Response Separation (FRS): Even when current observables match O(z_1) = O(z_2), future response distance under finite horizon T and finite budget E separates: D_{T,E}(z_1, z_2) > 0.",
+  "positive_case": {
+    "name": "pi_depth_universal_shelf_control_rank_c0_c6_and_deep_bf16_mlp_collapse",
+    "description": "Verifies universal exp(-Pi_depth/(4*alpha)) shelf scaling, proves PSFG_INTERVAL_VERIFIED over continuous eta, separates 1-DOF failures from >=2-DOF/residual controllers, and demonstrates spontaneous depth-driven collapse in pure-BF16 and INT8 deep natural ReLU/SiLU MLPs.",
+    "passed": true,
+    "y2a_summary": {
+      "r2_reduced_shelf_vs_exp_Pi_law_m_ge_8": 0.944134809925827,
+      "mae_reduced_shelf_vs_exp_Pi_law_m_ge_8": 0.025455205536205172
+    },
+    "y2a_bf16_rows": [
+      {
+        "m": 2,
+        "mode": "pure_bf16_fixed_scalar",
+        "eta_stable": 0.14066133775521755,
+        "final_a": 1.03125,
+        "final_b": 0.96875,
+        "final_loss": 0.0004901867364424106,
+        "ecr_state": "DURABLE_CAPTURE",
+        "durable": 1
+      },
+      {
+        "m": 2,
+        "mode": "pure_bf16_step_lr_decay",
+        "eta_stable": 0.14066133775521755,
+        "final_a": 1.0390625,
+        "final_b": 0.9609375,
+        "final_loss": 0.0007675889632812252,
+        "ecr_state": "DURABLE_CAPTURE",
+        "durable": 1
+      },
+      {
+        "m": 2,
+        "mode": "pure_bf16_adam",
+        "eta_stable": 0.14066133775521755,
+        "final_a": 1.0,
+        "final_b": 1.0,
+        "final_loss": 0.0,
+        "ecr_state": "DURABLE_CAPTURE",
+        "durable": 1
+      },
+      {
+        "m": 2,
+        "mode": "master_f64_bf16_forward",
+        "eta_stable": 0.14066133775521755,
+        "final_a": 1.0,
+        "final_b": 1.0,
+        "final_loss": 0.0,
+        "ecr_state": "DURABLE_CAPTURE",
+        "durable": 1
+      },
+      {
+        "m": 4,
+        "mode": "pure_bf16_fixed_scalar",
+        "eta_stable": 0.05767078078675459,
+        "final_a": 1.09375,
+        "final_b": 0.83203125,
+        "final_loss": 0.0044375775365035645,
+        "ecr_state": "DURABLE_CAPTURE",
+        "durable": 1
+      },
+      {
+        "m": 4,
+        "mode": "pure_bf16_step_lr_decay",
+        "eta_stable": 0.05767078078675459,
+        "final_a": 1.1328125,
+        "final_b": 0.7734375,
+        "final_loss": 0.008930508669327694,
+        "ecr_state": "DURABLE_CAPTURE",
+        "durable": 1
+      },
+      {
+        "m": 4,
+        "mode": "pure_bf16_adam",
+        "eta_stable": 0.05767078078675459,
+        "final_a": 1.0,
+        "final_b": 1.0,
+        "final_loss": 0.0,
+        "ecr_state": "DURABLE_CAPTURE",
+        "durable": 1
+      },
+      {
+        "m": 4,
+        "mode": "master_f64_bf16_forward",
+        "eta_stable": 0.05767078078675459,
+        "final_a": 1.0,
+        "final_b": 1.0,
+        "final_loss": 0.0,
+        "ecr_state": "DURABLE_CAPTURE",
+        "durable": 1
+      },
+      {
+        "m": 8,
+        "mode": "pure_bf16_fixed_scalar",
+        "eta_stable": 0.01740594042328594,
+        "final_a": 1.1875,
+        "final_b": 0.5,
+        "final_loss": 0.017643407695732024,
+        "ecr_state": "ESCAPE_WITHOUT_CAPTURE",
+        "durable": 0
+      },
+      {
+        "m": 8,
+        "mode": "pure_bf16_step_lr_decay",
+        "eta_stable": 0.01740594042328594,
+        "final_a": 1.1875,
+        "final_b": 0.5,
+        "final_loss": 0.017643407695732024,
+        "ecr_state": "ESCAPE_WITHOUT_CAPTURE",
+        "durable": 0
+      },
+      {
+        "m": 8,
+        "mode": "pure_bf16_adam",
+        "eta_stable": 0.01740594042328594,
+        "final_a": 0.99609375,
+        "final_b": 1.0078125,
+        "final_loss": 0.0001296775090891732,
+        "ecr_state": "DURABLE_CAPTURE",
+        "durable": 1
+      },
+      {
+        "m": 8,
+        "mode": "master_f64_bf16_forward",
+        "eta_stable": 0.01740594042328594,
+        "final_a": 0.99609375,
+        "final_b": 0.9921875,
+        "final_loss": 0.0010615055834982564,
+        "ecr_state": "DURABLE_CAPTURE",
+        "durable": 1
+      },
+      {
+        "m": 16,
+        "mode": "pure_bf16_fixed_scalar",
+        "eta_stable": 0.00459797115375135,
+        "final_a": 0.578125,
+        "final_b": 0.25,
+        "final_loss": 0.5889795252790447,
+        "ecr_state": "QUANTIZATION_TRAP",
+        "durable": 0
+      },
+      {
+        "m": 16,
+        "mode": "pure_bf16_step_lr_decay",
+        "eta_stable": 0.00459797115375135,
+        "final_a": 1.1328125,
+        "final_b": 0.361328125,
+        "final_loss": 0.009614210797445608,
+        "ecr_state": "DURABLE_CAPTURE",
+        "durable": 1
+      },
+      {
+        "m": 16,
+        "mode": "pure_bf16_adam",
+        "eta_stable": 0.00459797115375135,
+        "final_a": 0.95703125,
+        "final_b": 1.3984375,
+        "final_loss": 0.0014189725272361815,
+        "ecr_state": "DURABLE_CAPTURE",
+        "durable": 1
+      },
+      {
+        "m": 16,
+        "mode": "master_f64_bf16_forward",
+        "eta_stable": 0.00459797115375135,
+        "final_a": 1.03125,
+        "final_b": 0.78125,
+        "final_loss": 0.0004892233672498614,
+        "ecr_state": "DURABLE_CAPTURE",
+        "durable": 1
+      },
+      {
+        "m": 24,
+        "mode": "pure_bf16_fixed_scalar",
+        "eta_stable": 0.0020654289500673995,
+        "final_a": 0.5,
+        "final_b": 0.25,
+        "final_loss": 0.6249999962747097,
+        "ecr_state": "QUANTIZATION_TRAP",
+        "durable": 0
+      },
+      {
+        "m": 24,
+        "mode": "pure_bf16_step_lr_decay",
+        "eta_stable": 0.0020654289500673995,
+        "final_a": 2.753178647370686e+30,
+        "final_b": 7.675228243569358e+29,
+        "final_loss": 1000000.0,
+        "ecr_state": "DIVERGED",
+        "durable": 0
+      },
+      {
+        "m": 24,
+        "mode": "pure_bf16_adam",
+        "eta_stable": 0.0020654289500673995,
+        "final_a": 0.98046875,
+        "final_b": 1.2890625,
+        "final_loss": 0.000804716118932405,
+        "ecr_state": "DURABLE_CAPTURE",
+        "durable": 1
+      },
+      {
+        "m": 24,
+        "mode": "master_f64_bf16_forward",
+        "eta_stable": 0.0020654289500673995,
+        "final_a": 1.0546875,
+        "final_b": 0.51171875,
+        "final_loss": 0.003307590766219631,
+        "ecr_state": "DURABLE_CAPTURE",
+        "durable": 1
+      },
+      {
+        "m": 32,
+        "mode": "pure_bf16_fixed_scalar",
+        "eta_stable": 0.0011661851635498405,
+        "final_a": 0.25,
+        "final_b": 0.25,
+        "final_loss": 0.78125,
+        "ecr_state": "QUANTIZATION_TRAP",
+        "durable": 0
+      },
+      {
+        "m": 32,
+        "mode": "pure_bf16_step_lr_decay",
+        "eta_stable": 0.0011661851635498405,
+        "final_a": 1.078125,
+        "final_b": 0.287109375,
+        "final_loss": 0.006648980624377061,
+        "ecr_state": "DURABLE_CAPTURE",
+        "durable": 1
+      },
+      {
+        "m": 32,
+        "mode": "pure_bf16_adam",
+        "eta_stable": 0.0011661851635498405,
+        "final_a": 0.98046875,
+        "final_b": 1.2734375,
+        "final_loss": 0.009623016869760581,
+        "ecr_state": "DURABLE_CAPTURE",
+        "durable": 1
+      },
+      {
+        "m": 32,
+        "mode": "master_f64_bf16_forward",
+        "eta_stable": 0.0011661851635498405,
+        "final_a": 1.0546875,
+        "final_b": 0.369140625,
+        "final_loss": 0.03305499790792479,
+        "ecr_state": "LIMIT_CYCLE",
+        "durable": 0
+      }
+    ],
+    "y2b_control_hierarchy": {
+      "controllers": [
+        {
+          "controller": "C0_fixed_scalar_stable",
+          "control_dof_rank": 1,
+          "stochastic": false,
+          "trials": 1,
+          "escape_rate": 0.0,
+          "capture_rate": 0.0,
+          "durable_capture_rate": 0.0,
+          "durable_ci95_lo": 0.0,
+          "durable_ci95_hi": 0.975,
+          "primary_ecr_state": "QUANTIZATION_TRAP",
+          "mean_final_loss": 0.5032763584084538
+        },
+        {
+          "controller": "C0_fixed_scalar_high",
+          "control_dof_rank": 1,
+          "stochastic": false,
+          "trials": 1,
+          "escape_rate": 1.0,
+          "capture_rate": 0.0,
+          "durable_capture_rate": 0.0,
+          "durable_ci95_lo": 0.0,
+          "durable_ci95_hi": 0.975,
+          "primary_ecr_state": "DIVERGED",
+          "mean_final_loss": 1000000.0
+        },
+        {
+          "controller": "C1_poly_decay_slow",
+          "control_dof_rank": 1,
+          "stochastic": false,
+          "trials": 1,
+          "escape_rate": 0.0,
+          "capture_rate": 0.0,
+          "durable_capture_rate": 0.0,
+          "durable_ci95_lo": 0.0,
+          "durable_ci95_hi": 0.975,
+          "primary_ecr_state": "QUANTIZATION_TRAP",
+          "mean_final_loss": 0.50003637676846
+        },
+        {
+          "controller": "C1_poly_decay_fast",
+          "control_dof_rank": 1,
+          "stochastic": false,
+          "trials": 1,
+          "escape_rate": 0.0,
+          "capture_rate": 0.0,
+          "durable_capture_rate": 0.0,
+          "durable_ci95_lo": 0.0,
+          "durable_ci95_hi": 0.975,
+          "primary_ecr_state": "QUANTIZATION_TRAP",
+          "mean_final_loss": 0.5028834827872917
+        },
+        {
+          "controller": "C1_cosine_anneal",
+          "control_dof_rank": 1,
+          "stochastic": false,
+          "trials": 1,
+          "escape_rate": 1.0,
+          "capture_rate": 0.0,
+          "durable_capture_rate": 0.0,
+          "durable_ci95_lo": 0.0,
+          "durable_ci95_hi": 0.975,
+          "primary_ecr_state": "DIVERGED",
+          "mean_final_loss": 1000000.0
+        },
+        {
+          "controller": "C2_grad_norm_normalized_scalar",
+          "control_dof_rank": 1,
+          "stochastic": false,
+          "trials": 1,
+          "escape_rate": 1.0,
+          "capture_rate": 1.0,
+          "durable_capture_rate": 1.0,
+          "durable_ci95_lo": 0.025,
+          "durable_ci95_hi": 1.0,
+          "primary_ecr_state": "DURABLE_CAPTURE",
+          "mean_final_loss": 0.0027116833489166797
+        },
+        {
+          "controller": "C3_two_block_diag_eta_a_eta_b",
+          "control_dof_rank": 2,
+          "stochastic": false,
+          "trials": 1,
+          "escape_rate": 0.0,
+          "capture_rate": 0.0,
+          "durable_capture_rate": 0.0,
+          "durable_ci95_lo": 0.0,
+          "durable_ci95_hi": 0.975,
+          "primary_ecr_state": "QUANTIZATION_TRAP",
+          "mean_final_loss": 0.504897482022602
+        },
+        {
+          "controller": "C5a_momentum_sgd_scalar",
+          "control_dof_rank": 1,
+          "stochastic": false,
+          "trials": 1,
+          "escape_rate": 1.0,
+          "capture_rate": 1.0,
+          "durable_capture_rate": 1.0,
+          "durable_ci95_lo": 0.025,
+          "durable_ci95_hi": 1.0,
+          "primary_ecr_state": "DURABLE_CAPTURE",
+          "mean_final_loss": 0.0005699438024574789
+        },
+        {
+          "controller": "C5b_rmsprop_diagonal_only",
+          "control_dof_rank": 2,
+          "stochastic": false,
+          "trials": 1,
+          "escape_rate": 1.0,
+          "capture_rate": 1.0,
+          "durable_capture_rate": 1.0,
+          "durable_ci95_lo": 0.025,
+          "durable_ci95_hi": 1.0,
+          "primary_ecr_state": "DURABLE_CAPTURE",
+          "mean_final_loss": 0.004140350998640753
+        },
+        {
+          "controller": "C5c_error_feedback_sigma_delta",
+          "control_dof_rank": 2,
+          "stochastic": false,
+          "trials": 1,
+          "escape_rate": 1.0,
+          "capture_rate": 1.0,
+          "durable_capture_rate": 1.0,
+          "durable_ci95_lo": 0.025,
+          "durable_ci95_hi": 1.0,
+          "primary_ecr_state": "DURABLE_CAPTURE",
+          "mean_final_loss": 0.0018978616964248002
+        },
+        {
+          "controller": "C5d_master_weight_float64",
+          "control_dof_rank": 2,
+          "stochastic": false,
+          "trials": 1,
+          "escape_rate": 1.0,
+          "capture_rate": 1.0,
+          "durable_capture_rate": 1.0,
+          "durable_ci95_lo": 0.025,
+          "durable_ci95_hi": 1.0,
+          "primary_ecr_state": "DURABLE_CAPTURE",
+          "mean_final_loss": 0.0018978616964248002
+        },
+        {
+          "controller": "C5e_full_adam_quantized",
+          "control_dof_rank": 2,
+          "stochastic": false,
+          "trials": 1,
+          "escape_rate": 1.0,
+          "capture_rate": 1.0,
+          "durable_capture_rate": 1.0,
+          "durable_ci95_lo": 0.025,
+          "durable_ci95_hi": 1.0,
+          "primary_ecr_state": "DURABLE_CAPTURE",
+          "mean_final_loss": 0.00010610717317726377
+        },
+        {
+          "controller": "C6a_stochastic_rounding",
+          "control_dof_rank": 1,
+          "stochastic": true,
+          "trials": 64,
+          "escape_rate": 1.0,
+          "capture_rate": 1.0,
+          "durable_capture_rate": 1.0,
+          "durable_ci95_lo": 0.944,
+          "durable_ci95_hi": 1.0,
+          "primary_ecr_state": "DURABLE_CAPTURE",
+          "mean_final_loss": 0.0019179930188887094
+        },
+        {
+          "controller": "C6b_timed_noise_at_stable_eta",
+          "control_dof_rank": 1,
+          "stochastic": true,
+          "trials": 64,
+          "escape_rate": 1.0,
+          "capture_rate": 0.953125,
+          "durable_capture_rate": 0.953125,
+          "durable_ci95_lo": 0.8691,
+          "durable_ci95_hi": 0.9902,
+          "primary_ecr_state": "DURABLE_CAPTURE",
+          "mean_final_loss": 0.009313407055239345
+        }
+      ],
+      "exact_interval_verification": {
+        "eta_range": [
+          0.0001,
+          0.25
+        ],
+        "analytic_trap_subinterval": [
+          0.0001,
+          0.0625
+        ],
+        "intervals_enumerated": 7337,
+        "exact_piecewise_certified_fraction": 1.0,
+        "durable_capture_subintervals_found": 0,
+        "psfg_interval_verified": true,
+        "measure_by_ecr_state": {
+          "QUANTIZATION_TRAP": 0.069053,
+          "DIVERGED": 0.180847
+        }
+      }
+    },
+    "y2c_deep_mlp_summary": {
+      "total_runs": 80,
+      "durability_by_depth": {
+        "L=2": {
+          "float64_durable_rate": 1.0,
+          "pure_bf16_scalar_durable_rate": 0.8,
+          "int8_scalar_durable_rate": 0.0,
+          "pure_bf16_adam_durable_rate": 1.0,
+          "bf16_master_weight_durable_rate": 1.0
+        },
+        "L=4": {
+          "float64_durable_rate": 1.0,
+          "pure_bf16_scalar_durable_rate": 0.9,
+          "int8_scalar_durable_rate": 0.0,
+          "pure_bf16_adam_durable_rate": 1.0,
+          "bf16_master_weight_durable_rate": 1.0
+        },
+        "L=6": {
+          "float64_durable_rate": 0.9,
+          "pure_bf16_scalar_durable_rate": 0.6,
+          "int8_scalar_durable_rate": 0.0,
+          "pure_bf16_adam_durable_rate": 1.0,
+          "bf16_master_weight_durable_rate": 0.9
+        },
+        "L=8": {
+          "float64_durable_rate": 0.7,
+          "pure_bf16_scalar_durable_rate": 0.3,
+          "int8_scalar_durable_rate": 0.0,
+          "pure_bf16_adam_durable_rate": 1.0,
+          "bf16_master_weight_durable_rate": 0.7
+        }
+      },
+      "predictor_showdown_spearman": {
+        "grad_norm_0_spearman": 0.5065619519864056,
+        "chi_max_spearman": 0.9002432709007439,
+        "chi_active_spearman": 0.9030658031551069,
+        "neg_Pi_shelf_spearman": 0.22305595537183426,
+        "probe20_rel_drop_spearman": 0.710171776983057
+      }
+    },
+    "anomalies_logged": [
+      "ANOM-S05-Y2-01",
+      "ANOM-S05-Y2-02"
+    ]
+  },
+  "negative_controls": [
+    {
+      "name": "all_open_loop_time_only_1dof_scalar_schedules_zero_durable_in_psfg",
+      "description": "Inside m=16 PSFG, all 5 open-loop time-only scalar schedules (C0 low/high, C1 poly slow/fast, C1 cosine) score 0.00 durable capture.",
+      "passed": true,
+      "max_open_loop_1dof_durable_rate": 0.0
+    },
+    {
+      "name": "shallow_L2_mlp_high_durability_baseline",
+      "description": "Reproduces Sprint 04 X1-B shallow L=2 high durability (>=0.80) before deep L=6,8 collapse.",
+      "passed": true,
+      "L2_rates": {
+        "float64_durable_rate": 1.0,
+        "pure_bf16_scalar_durable_rate": 0.8,
+        "int8_scalar_durable_rate": 0.0,
+        "pure_bf16_adam_durable_rate": 1.0,
+        "bf16_master_weight_durable_rate": 1.0
+      }
+    }
+  ],
+  "metrics": {
+    "Pi_depth_exp_law_R2_m_ge_8": 0.944134809925827,
+    "psfg_interval_verified": true,
+    "psfg_intervals_enumerated": 7337,
+    "psfg_certified_fraction": 1.0,
+    "C1_cosine_durable_rate": 0.0,
+    "C2_grad_norm_durable_rate": 1.0,
+    "C3_two_block_diag_durable_rate": 0.0,
+    "C5a_momentum_durable_rate": 1.0,
+    "C5b_rmsprop_durable_rate": 1.0,
+    "C5c_error_feedback_durable_rate": 1.0,
+    "C5e_adam_durable_rate": 1.0,
+    "mlp_L2_pure_bf16_durable": 0.8,
+    "mlp_L8_pure_bf16_durable": 0.3,
+    "mlp_L2_int8_durable": 0.0,
+    "mlp_L8_int8_durable": 0.0,
+    "mlp_L8_bf16_adam_durable": 1.0,
+    "mlp_spearman_probe20": 0.710171776983057,
+    "mlp_spearman_neg_Pi_shelf": 0.22305595537183426,
+    "mlp_spearman_chi_active": 0.9030658031551069,
+    "mlp_spearman_grad_norm0": 0.5065619519864056,
+    "runtime_sec": 89.5829
+  },
+  "verdict": "PASS",
+  "go_nogo": "DISCOVERY_LOCKED",
+  "notes": [
+    "Continuous-eta breakpoint partition certifies 0 durable fixed-scalar subintervals across 100% of [1e-4, 0.25].",
+    "Falsifies static DOF conjecture P06: time-invariant 2-DOF diagonal C3 fails (0.00), whereas closed-loop state/velocity controllers (C2 grad-norm, C5a momentum, RMSProp, Error-Feedback, Master-Weight, Adam = 1.00) succeed while open-loop C0/C1 schedules score 0.00.",
+    "Deep natural ReLU/SiLU MLPs collapse spontaneously with depth L=2 -> L=8 under pure IEEE bfloat16 (0.80 -> 0.30) while pure-BF16 Adam retains 1.00."
+  ]
+}

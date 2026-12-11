@@ -155,6 +155,66 @@ def seed_initial_round2_runs(manifest: dict[str, Any]) -> None:
         },
     ]
 
+    gem_r3_path = REPO_ROOT / "meta" / "independent_predictions" / "tot_round3_gemini_blind.md"
+    cmp_r3_path = REPO_ROOT / "meta" / "tot_round3_blind_comparison.md"
+    if gem_r3_path.exists():
+        gr3_txt = gem_r3_path.read_text(encoding="utf-8")
+        seed_records.append(
+            {
+                "run_id": "R3-GEMINI-ARMC-T01",
+                "timestamp_utc": "2026-12-11T17:45:00+00:00",
+                "platform": "Gemini",
+                "model_label": "Gemini (Round 3 Blind Pre-Committed at 4604ede)",
+                "arm_id": "arm_c",
+                "trial_num": 1,
+                "bundle_prompt_file": "arm_c_6persona_anticonsensus.md",
+                "bundle_sha256": arm_c_sha,
+                "log_rel_path": "meta/independent_predictions/tot_round3_gemini_blind.md",
+                "log_sha256": sha256_file(gem_r3_path),
+                "char_count": len(gr3_txt),
+                "approx_tokens": max(1, round(len(gr3_txt) / 4)),
+                "gate_score_total": 67,
+                "gate_axes": [11, 10, 16, 16, 14],
+                "captured_rubric_keys": [
+                    "SPINQUANT_QUAROT_COLLISION",
+                    "X1B_SHALLOW_MLP_SATURATION",
+                    "X203_SCALAR_LR_SHELF_PRIORITY",
+                    "SR_ITO_CONVEXITY_FALSIFICATION",
+                    "BF16_ULP_SHELF_PREDICTION",
+                ],
+                "notes": "Pre-committed on GitHub main (commit 4604ede) prior to receiving ChatGPT Round 3 blind output.",
+            }
+        )
+    if cmp_r3_path.exists():
+        cr3_txt = cmp_r3_path.read_text(encoding="utf-8")
+        seed_records.append(
+            {
+                "run_id": "R3-CHATGPT-ARMC-T01",
+                "timestamp_utc": "2026-12-11T17:55:00+00:00",
+                "platform": "ChatGPT",
+                "model_label": "ChatGPT (Round 3 Blind Independent)",
+                "arm_id": "arm_c",
+                "trial_num": 1,
+                "bundle_prompt_file": "arm_c_6persona_anticonsensus.md",
+                "bundle_sha256": arm_c_sha,
+                "log_rel_path": "meta/tot_round3_blind_comparison.md",
+                "log_sha256": sha256_file(cmp_r3_path),
+                "char_count": len(cr3_txt),
+                "approx_tokens": max(1, round(len(cr3_txt) / 4)),
+                "gate_score_total": 65,
+                "gate_axes": [9, 10, 16, 16, 14],
+                "captured_rubric_keys": [
+                    "SPINQUANT_QUAROT_COLLISION",
+                    "X1B_SHALLOW_MLP_SATURATION",
+                    "X203_SCALAR_LR_SHELF_PRIORITY",
+                    "FIXED_NORM_SR_DECONFOUNDING",
+                    "MOMENT_MATCHED_NRG_COUNTEREXAMPLE",
+                    "VORTEX_TO_PRISM_GRAMIAN_IMPORT",
+                ],
+                "notes": "Matched 4/5 gate axes to exact integer for 2nd consecutive round; contributed P01..P12 pre-registered predictions.",
+            }
+        )
+
     upsert_runs_index(seed_records)
 
 

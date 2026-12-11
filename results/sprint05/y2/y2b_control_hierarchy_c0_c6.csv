@@ -1,0 +1,15 @@
+controller,control_dof_rank,stochastic,trials,escape_rate,capture_rate,durable_capture_rate,durable_ci95_lo,durable_ci95_hi,primary_ecr_state,mean_final_loss
+C0_fixed_scalar_stable,1,False,1,0.0,0.0,0.0,0.0,0.975,QUANTIZATION_TRAP,0.5032763584084538
+C0_fixed_scalar_high,1,False,1,1.0,0.0,0.0,0.0,0.975,DIVERGED,1000000.0
+C1_poly_decay_slow,1,False,1,0.0,0.0,0.0,0.0,0.975,QUANTIZATION_TRAP,0.50003637676846
+C1_poly_decay_fast,1,False,1,0.0,0.0,0.0,0.0,0.975,QUANTIZATION_TRAP,0.5028834827872917
+C1_cosine_anneal,1,False,1,1.0,0.0,0.0,0.0,0.975,DIVERGED,1000000.0
+C2_grad_norm_normalized_scalar,1,False,1,1.0,1.0,1.0,0.025,1.0,DURABLE_CAPTURE,0.0027116833489166797
+C3_two_block_diag_eta_a_eta_b,2,False,1,0.0,0.0,0.0,0.0,0.975,QUANTIZATION_TRAP,0.504897482022602
+C5a_momentum_sgd_scalar,1,False,1,1.0,1.0,1.0,0.025,1.0,DURABLE_CAPTURE,0.0005699438024574789
+C5b_rmsprop_diagonal_only,2,False,1,1.0,1.0,1.0,0.025,1.0,DURABLE_CAPTURE,0.004140350998640753
+C5c_error_feedback_sigma_delta,2,False,1,1.0,1.0,1.0,0.025,1.0,DURABLE_CAPTURE,0.0018978616964248002
+C5d_master_weight_float64,2,False,1,1.0,1.0,1.0,0.025,1.0,DURABLE_CAPTURE,0.0018978616964248002
+C5e_full_adam_quantized,2,False,1,1.0,1.0,1.0,0.025,1.0,DURABLE_CAPTURE,0.00010610717317726377
+C6a_stochastic_rounding,1,True,64,1.0,1.0,1.0,0.944,1.0,DURABLE_CAPTURE,0.0019179930188887094
+C6b_timed_noise_at_stable_eta,1,True,64,1.0,0.953125,0.953125,0.8691,0.9902,DURABLE_CAPTURE,0.009313407055239345

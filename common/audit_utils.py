@@ -13,6 +13,7 @@ MANIFEST_REL_PATHS = {
     "audit/sprint02_sha256_manifest.txt",
     "audit/sprint03_sha256_manifest.txt",
     "audit/sprint04_sha256_manifest.txt",
+    "audit/sprint05_sha256_manifest.txt",
 }
 
 

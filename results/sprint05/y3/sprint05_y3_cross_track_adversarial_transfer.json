@@ -1,0 +1,299 @@
+{
+  "schema_version": "atlas.experiment.v1",
+  "project": "Project ATLAS",
+  "sprint": "Sprint 05 (Pure Discovery)",
+  "track": "discovery_y3",
+  "experiment_id": "sprint05_y3_cross_track_adversarial_transfer",
+  "title": "Sprint 05 Y3: SpinQuant Upper/Lower Crossover, VORTEX->PRISM Gramian Transfer, & Noise-Order Holonomy",
+  "timestamp_utc": "2026-12-11T18:12:21+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "CPU",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu"
+  },
+  "precision": "float64 + STE QAT + uniform grid RN/SR + exact IEEE bfloat16",
+  "unifying_proposition": "Future Response Separation (FRS): Even when current observables match O(z_1) = O(z_2), future response distance under finite horizon T and finite budget E separates: D_{T,E}(z_1, z_2) > 0.",
+  "positive_case": {
+    "name": "Upper_Clip_vs_Lower_Freeze_Crossover_And_Zero_Leakage_Gramian_Transfer",
+    "description": "Demonstrates SpinQuant/Hadamard vs Identity crossover between Upper-Clipping and Lower-Freeze regimes, evaluates RN vs SR rotation re-inversion, reverse-imports VORTEX error Gramian into natural deep MLPs via a zero-leakage 20-step probe, and proves VORTEX equal-covariance noise separation & Noise-Order Holonomy.",
+    "passed": true,
+    "y3a_summary_by_regime": {
+      "Upper_Clipping_Outlier_Regime": {
+        "1_Identity": {
+          "mean_RN_recall": 0.8150000000000001,
+          "mean_RN_mse": 0.013993450181594608,
+          "mean_SR_recall": 0.8093333333333333,
+          "mean_SR_mse": 0.014070729771808777,
+          "mean_SR_minus_RN_recall": -0.005666666666666686
+        },
+        "2_Haar_Random": {
+          "mean_RN_recall": 0.766,
+          "mean_RN_mse": 0.016227692385375744,
+          "mean_SR_recall": 0.7670625,
+          "mean_SR_mse": 0.016467934754645797,
+          "mean_SR_minus_RN_recall": 0.0010624999999999996
+        },
+        "3_Hadamard": {
+          "mean_RN_recall": 0.7789999999999999,
+          "mean_RN_mse": 0.01655315431143451,
+          "mean_SR_recall": 0.772125,
+          "mean_SR_mse": 0.016745702437400128,
+          "mean_SR_minus_RN_recall": -0.006874999999999997
+        },
+        "4_Calibration_SpinQuant": {
+          "mean_RN_recall": 0.829,
+          "mean_RN_mse": 0.012245410993215047,
+          "mean_SR_recall": 0.8252291666666668,
+          "mean_SR_mse": 0.01242265564873075,
+          "mean_SR_minus_RN_recall": -0.003770833333333301
+        },
+        "5_Post_Rotation_ReQAT": {
+          "mean_RN_recall": 0.6669999999999999,
+          "mean_RN_mse": 0.034649394920498996,
+          "mean_SR_recall": 0.6667500000000001,
+          "mean_SR_mse": 0.03477903467998148,
+          "mean_SR_minus_RN_recall": -0.00024999999999996553
+        },
+        "6_Covariant_Quantizer_QU": {
+          "mean_RN_recall": 0.8150000000000001,
+          "mean_RN_mse": 0.01399345018159461,
+          "mean_SR_recall": 0.8093333333333333,
+          "mean_SR_mse": 0.014070729771808777,
+          "mean_SR_minus_RN_recall": -0.005666666666666686
+        }
+      },
+      "Lower_Freeze_QAT_Aligned_Regime": {
+        "1_Identity": {
+          "mean_RN_recall": 0.8995,
+          "mean_RN_mse": 0.008754435243799655,
+          "mean_SR_recall": 0.33820833333333333,
+          "mean_SR_mse": 0.061664454645969445,
+          "mean_SR_minus_RN_recall": -0.5612916666666666
+        },
+        "2_Haar_Random": {
+          "mean_RN_recall": 0.8574999999999999,
+          "mean_RN_mse": 0.010632958692470483,
+          "mean_SR_recall": 0.3408541666666666,
+          "mean_SR_mse": 0.061739607472006054,
+          "mean_SR_minus_RN_recall": -0.5166458333333334
+        },
+        "3_Hadamard": {
+          "mean_RN_recall": 0.8714999999999999,
+          "mean_RN_mse": 0.010093692236302687,
+          "mean_SR_recall": 0.3404166666666667,
+          "mean_SR_mse": 0.06153690895416175,
+          "mean_SR_minus_RN_recall": -0.5310833333333334
+        },
+        "4_Calibration_SpinQuant": {
+          "mean_RN_recall": 0.8755000000000001,
+          "mean_RN_mse": 0.009661226442263108,
+          "mean_SR_recall": 0.33125,
+          "mean_SR_mse": 0.06209158307758651,
+          "mean_SR_minus_RN_recall": -0.5442499999999999
+        },
+        "5_Post_Rotation_ReQAT": {
+          "mean_RN_recall": 0.9560000000000001,
+          "mean_RN_mse": 0.006279044516659211,
+          "mean_SR_recall": 0.15347916666666667,
+          "mean_SR_mse": 0.12424733835820952,
+          "mean_SR_minus_RN_recall": -0.8025208333333333
+        },
+        "6_Covariant_Quantizer_QU": {
+          "mean_RN_recall": 0.8995,
+          "mean_RN_mse": 0.008754435243799657,
+          "mean_SR_recall": 0.33820833333333333,
+          "mean_SR_mse": 0.06166445464596944,
+          "mean_SR_minus_RN_recall": -0.5612916666666666
+        }
+      }
+    },
+    "y3a_sr_reversal_witnesses": [
+      {
+        "d_state": 4,
+        "seed": 0,
+        "regime": "Lower_Freeze_QAT_Aligned_Regime",
+        "basis_1": "1_Identity",
+        "basis_2": "4_Calibration_SpinQuant",
+        "RN_recall_1": 0.895,
+        "RN_recall_2": 0.95,
+        "SR_recall_1": 0.4798,
+        "SR_recall_2": 0.4692
+      },
+      {
+        "d_state": 4,
+        "seed": 1,
+        "regime": "Lower_Freeze_QAT_Aligned_Regime",
+        "basis_1": "1_Identity",
+        "basis_2": "4_Calibration_SpinQuant",
+        "RN_recall_1": 0.895,
+        "RN_recall_2": 0.86,
+        "SR_recall_1": 0.26,
+        "SR_recall_2": 0.2748
+      },
+      {
+        "d_state": 4,
+        "seed": 2,
+        "regime": "Lower_Freeze_QAT_Aligned_Regime",
+        "basis_1": "1_Identity",
+        "basis_2": "2_Haar_Random",
+        "RN_recall_1": 0.81,
+        "RN_recall_2": 0.895,
+        "SR_recall_1": 0.2871,
+        "SR_recall_2": 0.2692
+      },
+      {
+        "d_state": 4,
+        "seed": 3,
+        "regime": "Lower_Freeze_QAT_Aligned_Regime",
+        "basis_1": "2_Haar_Random",
+        "basis_2": "3_Hadamard",
+        "RN_recall_1": 0.845,
+        "RN_recall_2": 0.775,
+        "SR_recall_1": 0.2548,
+        "SR_recall_2": 0.2692
+      },
+      {
+        "d_state": 4,
+        "seed": 4,
+        "regime": "Lower_Freeze_QAT_Aligned_Regime",
+        "basis_1": "1_Identity",
+        "basis_2": "3_Hadamard",
+        "RN_recall_1": 0.975,
+        "RN_recall_2": 0.855,
+        "SR_recall_1": 0.4717,
+        "SR_recall_2": 0.4858
+      },
+      {
+        "d_state": 4,
+        "seed": 4,
+        "regime": "Lower_Freeze_QAT_Aligned_Regime",
+        "basis_1": "3_Hadamard",
+        "basis_2": "4_Calibration_SpinQuant",
+        "RN_recall_1": 0.855,
+        "RN_recall_2": 0.92,
+        "SR_recall_1": 0.4858,
+        "SR_recall_2": 0.4646
+      },
+      {
+        "d_state": 8,
+        "seed": 0,
+        "regime": "Lower_Freeze_QAT_Aligned_Regime",
+        "basis_1": "1_Identity",
+        "basis_2": "3_Hadamard",
+        "RN_recall_1": 0.79,
+        "RN_recall_2": 0.88,
+        "SR_recall_1": 0.2358,
+        "SR_recall_2": 0.2169
+      },
+      {
+        "d_state": 8,
+        "seed": 2,
+        "regime": "Lower_Freeze_QAT_Aligned_Regime",
+        "basis_1": "1_Identity",
+        "basis_2": "2_Haar_Random",
+        "RN_recall_1": 0.91,
+        "RN_recall_2": 0.795,
+        "SR_recall_1": 0.3242,
+        "SR_recall_2": 0.3579
+      },
+      {
+        "d_state": 8,
+        "seed": 2,
+        "regime": "Lower_Freeze_QAT_Aligned_Regime",
+        "basis_1": "1_Identity",
+        "basis_2": "3_Hadamard",
+        "RN_recall_1": 0.91,
+        "RN_recall_2": 0.79,
+        "SR_recall_1": 0.3242,
+        "SR_recall_2": 0.3398
+      }
+    ],
+    "y3b_predictor_correlations": {
+      "neg_grad_norm_t0": {
+        "spearman_rho_vs_terminal_loss": 0.3857477730895452,
+        "p_value": 0.0004097179143906637,
+        "within_depth_mean_spearman_rho": 0.19473684210526315
+      },
+      "neg_chi_max_t0": {
+        "spearman_rho_vs_terminal_loss": 0.8327238631036099,
+        "p_value": 1.0147080578181027e-21,
+        "within_depth_mean_spearman_rho": 0.8176691729323308
+      },
+      "neg_chi_active_t0": {
+        "spearman_rho_vs_terminal_loss": 0.8725701174022984,
+        "p_value": 5.529431538085496e-26,
+        "within_depth_mean_spearman_rho": 0.8270783318159733
+      },
+      "neg_probe20_loss_drop_only": {
+        "spearman_rho_vs_terminal_loss": 0.5816093394191376,
+        "p_value": 1.5359764251767627e-08,
+        "within_depth_mean_spearman_rho": 0.49686819109357494
+      },
+      "vortex_to_prism_gramian_nsr_standalone": {
+        "spearman_rho_vs_terminal_loss": 0.5972339428035631,
+        "p_value": 4.982945042097481e-09,
+        "within_depth_mean_spearman_rho": 0.5864661654135337
+      },
+      "vortex_to_prism_gramian_propagated_estimator": {
+        "spearman_rho_vs_terminal_loss": 0.6470698546647914,
+        "p_value": 8.870277377600939e-11,
+        "within_depth_mean_spearman_rho": 0.6642857142857143
+      }
+    },
+    "y3c_summary": {
+      "mean_recall_NoiseA_at_0p24Delta": 0.7569999999999999,
+      "mean_recall_NoiseB_at_0p24Delta": 0.5855,
+      "mean_early_write_recall": 0.51,
+      "mean_mid_hold_recall": 0.3195,
+      "mean_late_readout_recall": 0.29100000000000004,
+      "mean_temporal_window_recall_spread": 0.2305
+    },
+    "anomalies_logged": [
+      "ANOM-S05-Y3-01",
+      "ANOM-S05-Y3-02"
+    ]
+  },
+  "negative_controls": [
+    {
+      "name": "Covariant_Quantizer_QU_Exact_Invariance",
+      "description": "Basis-covariant quantizer Q_U(z) = U Q_Delta(U^T z) on Hadamard-rotated SSM reproduces unrotated Identity MSE to machine precision.",
+      "passed": true,
+      "max_discrepancy": 8.673617379884035e-18
+    },
+    {
+      "name": "Noise_Order_Holonomy_Exact_Multiset_Energy_Equality",
+      "description": "Permuting the 16-step noise burst across Early-Write, Mid-Hold, and Late-Readout preserves exact total l_2 sample energy.",
+      "passed": true,
+      "max_discrepancy": 2.842170943040401e-14
+    }
+  ],
+  "metrics": {
+    "upper_clip_Identity_RN_recall": 0.815,
+    "upper_clip_Hadamard_RN_recall": 0.779,
+    "upper_clip_SpinQuant_RN_recall": 0.829,
+    "lower_freeze_Identity_RN_recall": 0.8995,
+    "lower_freeze_Hadamard_RN_recall": 0.8715,
+    "lower_freeze_SpinQuant_RN_recall": 0.8755,
+    "lower_freeze_Identity_SR_recall": 0.3382,
+    "lower_freeze_Hadamard_SR_recall": 0.3404,
+    "sr_rotation_pair_reversal_count": 9,
+    "max_covariant_quantizer_rn_mse_diff": 8.673617379884035e-18,
+    "y3b_rho_grad_norm_t0": 0.3857,
+    "y3b_rho_chi_max_t0": 0.8327,
+    "y3b_rho_probe20_drop_only": 0.5816,
+    "y3b_rho_vortex_prism_gramian_nsr": 0.5972,
+    "y3b_rho_vortex_prism_propagated_est": 0.6471,
+    "y3c_moment_matched_recall_gap_A_minus_B": 0.1715,
+    "y3c_noise_order_temporal_recall_spread": 0.2305,
+    "runtime_sec": 172.065
+  },
+  "verdict": "PASS",
+  "go_nogo": "DISCOVERY_LOCKED",
+  "notes": [
+    "SpinQuantSO(d) rotation optimized strictly on disjoint T=32 calibration set; evaluated strictly on held-out T=64.",
+    "VORTEX->PRISM Gramian estimator uses strictly steps 0..20 (zero future leakage) to predict step-220 terminal quantized loss.",
+    "Noise-Order Holonomy permutes the exact same 16-step noise sample multiset across Early-Write, Mid-Hold, and Late-Readout windows."
+  ]
+}

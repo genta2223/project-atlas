@@ -1,0 +1,4 @@
+d,initial_grid_err,initial_S0_exact_match,convex_half_d_SR_speedup_over_float64,signed_indefinite_float64_t_capture,signed_indefinite_SR_mean_t_capture,signed_indefinite_det_drift_t_capture,signed_indefinite_SR_speedup_over_float64,signed_indefinite_det_drift_speedup_over_float64,equal_mag_S0_zero_float64_ecr,equal_mag_S0_zero_det_drift_ecr,equal_mag_S0_zero_SR_durable_rate,equal_mag_S0_zero_SR_mean_t_capture
+8,0.0,0.0010240000000000002,0.453125,72.0,71.6875,72.0,0.3125,0.0,DURABLE_CAPTURE,DURABLE_CAPTURE,1.0,74.859375
+32,0.0,0.001024,0.5,72.0,71.609375,71.0,0.390625,1.0,DURABLE_CAPTURE,DURABLE_CAPTURE,1.0,74.484375
+128,0.0,0.0010240000000000002,0.921875,72.0,71.109375,71.0,0.890625,1.0,DURABLE_CAPTURE,DURABLE_CAPTURE,1.0,74.09375

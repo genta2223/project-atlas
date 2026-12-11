@@ -2,62 +2,62 @@
 
 > **Usage**: Copy-paste this entire file (<200 lines) to synchronize **Gemini / ChatGPT / Antigravity**.
 > **Canonical SSOT**: `https://github.com/genta2223/project-atlas` (`main`)
-> **Current Mode**: **PURE DISCOVERY PHASE** — Paper/Preprint/Review Mode **STRICTLY FROZEN** (`Discovery-to-Review Gate: 56/100 LOCKED` [blind range `56–57`], unlock requires $\ge 85/100$, $\ge 15/20$ all 5 axes, 0 fatal disqualifiers, 2 consecutive new-evidence passes).
-> **Last Automated Sync (UTC)**: `2026-12-11T17:42:55+00:00`
+> **Current Mode**: **PURE DISCOVERY PHASE** — Paper/Preprint/Review Mode **STRICTLY FROZEN** (`Discovery-to-Review Gate: 65/100 LOCKED` [Round 3 blind range `65–67`], unlock requires $\ge 85/100$, $\ge 15/20$ all 5 axes, 0 fatal disqualifiers, 2 consecutive new-evidence passes).
+> **Last Automated Sync (UTC)**: `2026-12-11T18:34:42+00:00`
 
 ---
 
-## 1. Lineage, Unifying Proposition (FRS), & Meta-ToT Blind Reconciliation
+## 1. Lineage, Unifying Proposition (FRS), & ToT Round 3 Blind Reconciliation
 - **Predecessor**: `genta2223/project-janus` frozen at `v1.0.0-preprint` (`e5ce53f`, `51/51` SHA-256 PASS). Never touch `project-janus`.
 - **Proposition (FRS)**: Even when current observables match $\mathcal{O}(z_1)=\mathcal{O}(z_2)$, responses under finite horizon $T<\infty$ & finite precision/noise/step budget $E<\infty$ separate: $D_{T,E}(z_1,z_2) > 0$.
-- **ToT Round 2 & Round 3 Blind Governance**: Round 2 reconciled at official **`56/100 LOCKED`** (Gemini blind `56` vs ChatGPT blind `57`, 4/5 axes exact integer match; `discovery/discovery_to_review_gate.yaml`). **ToT Round 3 (Post-Sprint 04 `061caec`) Gemini blind pre-commitment locked** (`meta/independent_predictions/tot_round3_gemini_blind.md`, `meta/exploration_ablation.jsonl`: provisional **`67/100 LOCKED`** `[11,10,16,16,14]`, **ATLAS-Core** 3-stage reversal backbone, *QuaRot/SpinQuant* Hadamard upper-clipping vs lower-freeze paradox, pure-BF16 ULP shelf prediction, proposed `S05-1..S05-3`; **ChatGPT Round 3 blind response PENDING**; official gate file kept at `56/100 LOCKED`).
-- **Frozen Replication Bundle (`meta/tot_benchmarks/r2_frozen_bundle/`)**: Self-contained `Arm A` (Baseline), `Arm B` (Standard ToT), `Arm C` (6-Persona + Anti-Consensus), `Arm D` (Token-Matched Control) SHA-256 locked in `bundle_manifest.json` + CLI `scripts/log_tot_run.py` ready for fresh-chat anti-drift reruns.
-- **Audit Status**: CPU-first (`float64` + `SymPy` + PyTorch `float64`), **`AST assert == 0`** across `20` `.py` files (`PASS`), SHA-256 manifests (`audit/sha256_manifest.txt`, `sprint02..04`) **`80/80` (100% PASS)**, `10` pre-registered predictions, `13` logged anomalies, `0` `.tex`/`.pdf` files.
+- **ToT Round 3 Blind Reconciliation (`meta/tot_round3_blind_comparison.md`)**: Gemini pre-committed (`4604ede`: **`67/100`** `[11,10,16,16,14]`) vs ChatGPT blind (**`65/100`** `[9,10,16,16,14]`) — **4/5 axes exact integer match for the 2nd consecutive round** (diff `2` pts on Axis 1 Novelty only). Official gate updated to conservative **`65/100 LOCKED`** (`discovery/discovery_to_review_gate.yaml`; bottlenecks: Axis 1 `9`, Axis 2 `10`, Axis 5 `14`). Both independently detected the *SpinQuant/QuaRot* collision, shallow MLP `0.99` saturation, secondary shelf priority, and SR causal decomposition.
+- **Frozen Replication Infrastructure (`meta/tot_benchmarks/`)**: `Arm A..D` frozen prompts (`r2_frozen_bundle/bundle_manifest.json`) + `runs_index.jsonl` (`4` blind runs logged via `scripts/log_tot_run.py`).
+- **Audit Status**: CPU-first (`float64` + `SymPy` + PyTorch `float64` + IEEE `bfloat16`), **`AST assert == 0`** across `23` `.py` files (`PASS`), SHA-256 manifests (`audit/sha256_manifest.txt`, `sprint02..05`) **`99/99` (100% PASS)**, `24` pre-registered predictions (`14` scored in `results/sprint05/prediction_scorecard.json`), `19` logged anomalies, `0` `.tex`/`.pdf` files.
 
 ---
 
-## 2. Sprints 01–03 Condensed Foundation (`6106269` $\to$ `709cd28` $\to$ `d552cb0`)
-- **Sprint 01–02**: Exact $(f_0,K_0)$ higher-order NTK split; `216`-grid Lyapunov memory-noise Pareto (`10000x` similarity gauge invariance); invertible $C[A,B]z=0, CB[A,B]z=1/8$ & affine $[\widetilde{U}_1,\widetilde{U}_2]$; Sprint 02 technical litmus Spearman L0 `0.030` $\to$ L3 `0.907` (BAcc `0.551` $\to$ `0.924`).
-- **Sprint 03 Pure Discovery**: **E1** 2-channel $\ell_2$-vs-$\ell_\infty$ `RANKING_REVERSAL` (`float64` steps `96<97` vs quantized AB frozen / BA step `118`, `4/4` phases); **E2** SR harmonic warm-up lag (`emp 48.4` vs `static 22.8`), structural-vs-quantized diagnostic matrix, `gradient_noise` `96%` escape $\to$ `90%` blow-up; **E3** $\Gamma_0=0$ blindness for `5/6` depths ($m\ge 3$, recall `0.118` vs `k=100` probe `0.941`) + $m=16$ stiffness rebound (`7/9` runs).
+## 2. Sprints 01–04 Condensed Foundation (`6106269` $\to$ `709cd28` $\to$ `d552cb0` $\to$ `061caec`)
+- **Sprints 01–03**: Exact $(f_0,K_0)$ higher-order NTK split; `216`-grid Lyapunov Pareto (`10000x` similarity invariance); invertible $C[A,B]z=0, CB[A,B]z=1/8$; Sprint 02 litmus Spearman L0 `0.030` $\to$ L3 `0.907`; Sprint 03 $\ell_2$-vs-$\ell_\infty$ `RANKING_REVERSAL` (`4/4` phases), `gradient_noise` `96%` escape $\to$ `90%` blow-up, $\Gamma_0=0$ blindness for $m\ge 3$ (recall `0.118`) + $m=16$ stiffness rebound.
+- **Sprint 04 (`X1`–`X3`)**: $d=k^2\in\{1..256\}$ lattice-exact $\|b_C\|_2=\|b_D\|_2$ **2nd Ranking Reversal** under SR (`73.0 < 75` float64 steps); `7` PSFG slices bridged by SR/Adam (`1.00`) & Timed Noise (`0.91`) while scalar 2-stage LR decay failed (`0.00`), True Causal Sign Reversal (`+0.58` vs `-0.34`), growth clock $\Lambda(T)$ `23.2x` CV collapse; learned QAT SSM $O(d)$ rotation fracture (`0.895 -> 0.805`, MSE up to `5.43x`).
 
 ---
 
 <!-- AUTO_STATUS_START -->
-## 3. Latest Execution Status — Sprint 04 Pure Discovery (`X1` / `X2` / `X3` with Unified ECR)
+## 3. Latest Execution Status — Sprint 05 Pure Discovery (`Y1` / `Y2` / `Y3` & `P01..P14` Scorecard)
 
-### X1 — Exact $d=k^2$ Lattice Equivalence Breaking, 2nd Reversal, & Natural MLPs (`results/sprint04/x1/sprint04_x1_equivalence_breaking.json`)
-- **X1-A ($d=k^2 \in \{1..256\}$ Lattice-Exact $\|b_C\|_2 \equiv \|b_D\|_2$, `0.0` rounding mismatch)**:
-  - Unquantized `float64` trajectories match within `2.22e-16` across all dimensions.
-  - **2nd Ranking Reversal Confirmed (`5/5` high-$d$ slices)**: Deterministic fixed-point traps distributed $b_D$ (`QUANTIZATION_TRAP`) while $b_C$ reaches `DURABLE_CAPTURE`; switching to **Stochastic Rounding** flips superiority back to $b_D$, and at $d=256$ $b_D$ captures in **`73.0` steps** — beating BOTH SR $b_C$ (`74.8`) AND unquantized `float64` (`75`) via extensive $O(d)$ Itô variance drift!
-- **X1-B (Natural Width-32 ReLU & tanh MLPs, 8D tasks)**: Initial update-to-grid ratio $\chi_{\max}$ strongly predicts quantized Task-C loss reduction (**Spearman $\rho = 0.7148$**); at $\Delta=3.5\times 10^{-3}$, L1-concentrated pretraining retains `0.820` reduction vs L2-distributed `0.825` (overall durable rates: `fixed_q=0.99`, `sr_q=1.00`, `master_ste=1.00`).
+### Y1 — Fixed-Norm SR Causal Split, Non-Convex Falsification, & Moment-Matched Separation (`results/sprint05/y1/sprint05_y1_moment_matched_rounding.json`)
+- **Y1-A (Fixed Norm $R=0.032$, `0.0` initial grid error — `P01..P03` CONFIRMED, `P14` FALSIFIED)**:
+  - Under fixed $\Delta=10^{-3}$ (Regime B), relative Itô drift $D_{\mathrm{rel}}$ grows `8.39x` as $\sqrt{d}$ (`2.01e-04` $\to$ `1.69e-03`), keeping SR distributed capture **`+1.97` steps** faster than `float64` (`73.03` vs `75.0`). Under scaled $\Delta_d \propto d^{-1/2}$ (Regime C), speedup saturates (`+0.14` $\to$ `+0.03`).
+  - **5-Way Causal Isolation**: Zero-randomness **Deterministic Radial Drift** achieves `+4.00` steps (`203.2%` attribution). **Surprise (`P14` Falsified)**: On lattice-exact signed non-convex gates $f_2=a^2\sum c_i b_i^2$ ($c_i=\pm 1$, even from $S_0=0$), SR STILL accelerates (`+0.89` steps at $d=128$ vs convex `+0.92`) because gradient amplification breaks $+ / -$ variance symmetry after step 1!
+- **Y1-B (Moment-Matched NRG Breakdown — `P04` CONFIRMED)**: Zero-mean, identical-variance ($\sigma^2=(0.2\Delta)^2=4\times 10^{-8}$) bounded Noise A vs sparse-impulse Noise B separates durable capture **`0.000` vs `0.858`** on trapped $b_0=0.002$.
 
-### X2 — PSFG Feasibility Gap, Timed Rescue, Causal Sign Reversal, & Clock $\Lambda(T)$ (`results/sprint04/x2/sprint04_x2_precision_stability_window.json`)
-- **X2-A (PSFG & Discretization vs Quantization)**: SymPy verified $\lambda_+(16)=260.98, \eta_c(16)=0.00766$. Continuous `DOP853` has `0` rebound; `float64` GD rebounds for $\eta > \eta_c(m)$, while quantization freezes $\eta < \Delta/(4|b_0|)$, creating **`7` exact PSFG slices** with `0/7` fixed-$\eta$ `DURABLE_CAPTURE`.
-- **X2-B (Interventions, Scalar LR-Decay Failure, & True Causal Sign Reversal at $m=16$)**: Inside PSFG ($b_0=0.004, \Delta=10^{-3}$), `DURABLE_CAPTURE` rises from `none=0.00` / `stationary_noise=0.58` to **`timed_noise=0.91`**, **`SR=1.00`**, & **`adam=1.00`**, whereas scalar 2-stage LR decay fails (`0.00`) due to a newly discovered **secondary shelf $a_{\mathrm{stall}}^m \approx \exp(-\Delta m^3/4)$** vs first-impact blow-up! Stationary noise exhibits **True Causal Sign Reversal**: $\Delta P_{\mathrm{durable}} = +0.58$ ($b_0=0.004$) vs **`-0.34`** ($b_0=0.25$).
-- **X2-C (Intrinsic Growth Clock $\Lambda(T) = \sum_{k<T} 2\eta_b a_k^m$)**: Collapses across-schedule escape variation from physical-step CV `0.571` down to $\Lambda$-clock CV **`0.025` (`23.2x` collapse)** onto exact $H_5-H_1 = 1.2833$.
+### Y2 — Universal $\Pi_{\mathrm{depth}}$ Shelf, Control Hierarchy (`C0..C6`), & Deep BF16 MLPs (`results/sprint05/y2/sprint05_y2_control_rank_precision_shelf.json`)
+- **Y2-A ($\Pi_{\mathrm{depth}}=\Delta m^3$ & Pure IEEE `bfloat16` — `P05`, `P13` CONFIRMED)**: Reduced upstream shelf $a_{\mathrm{stall}}^m$ collapses onto $\exp(-\Pi_{\mathrm{depth}}/(4\alpha))$ with **$R^2 = 0.9441$** ($m\ge 8$). Pure IEEE `bfloat16` (7-bit mantissa, zero master weights) spontaneously traps fixed-scalar GD at $m\ge 16$ ($a=0.5781$), while pure-BF16 Adam achieves `DURABLE_CAPTURE` across all $m\in\{2..32\}$.
+- **Y2-B (Exact Interval Proof & Control Hierarchy — `P07` CONFIRMED, `P06` PARTIALLY FALSIFIED)**:
+  - Hybrid analytic + piecewise-affine breakpoint partition over $\eta\in[10^{-4}, 0.25]$ (`7337` exact intervals, certified fraction **`1.000000`**) certifies **`0` `DURABLE_CAPTURE` sub-intervals (`PSFG_INTERVAL_VERIFIED=True`)**.
+  - **Major Surprise (`P06` Falsification)**: Static 2-DOF block-diagonal `C3 = diag(eta_a, eta_b)` **FAILS (`0.00`)** due to algebraic ceiling $\max_{\eta_a}[a_{\mathrm{stall}}^m(2-257\eta_a)/4]=0.0320 < 0.0625$, whereas closed-loop 1-DOF **C2 Grad-Norm (`1.00`)** and **C5a Momentum (`1.00`)** SUCCEED alongside RMSProp/Error-Feedback/Master/Adam/SR (`1.00`), while open-loop time schedules C0/C1 poly/cosine all score `0.00`!
+- **Y2-C (Deep Natural ReLU/SiLU MLPs $L\in\{2,4,6,8\}$ — `P08` PARTIALLY CONFIRMED)**: Breaks Sprint 04 `L=2` saturation: pure-BF16 scalar GD durability collapses from **`0.80` ($L=2$) $\to$ `0.30` ($L=8$)** while pure-BF16 Adam retains **`1.00`** (`INT8` $\Delta=6\times 10^{-3}$ freezes at `0.00`). Predictor Spearman vs reduction: `$\chi_{\mathrm{active}}$=0.903` > `probe20=0.710` > `grad_norm0=0.507` > `-$\Pi_{\mathrm{shelf}}$=0.223`.
 
-### X3 — Learned Switching SSM ($d=4,8$), $2\times 2$ Precision, & $O(d)$ Rotation Breaking (`results/sprint04/x3/sprint04_x3_learned_ssm_transfer.json`)
-- **X3-A (2-Slot Selective Copy, $T=16,32 \to$ Held-Out $T=64$)**: `20` learned SSMs develop spontaneous non-normality in $A_1$ (`2.764`). At held-out $T=64$ ($d=8$), `float64` eval recall is `0.919`; under quantized eval $\Delta=0.10$, **QAT-trained SSMs beat `float64`-trained SSMs (`0.897` vs `0.746`)**.
-- **X3-B ($O(d)$ Orthogonal Rotation Equivalence Breaking)**: Haar/Hadamard rotations preserve `float64` outputs within `3.39e-14`, yet fracture quantized QAT recall (`Identity 0.895 -> Haar 0.805`, max spread **`0.390`**, MSE ratio up to **`5.43x`**), proving QAT aligns memory slots with the $\ell_\infty$ coordinate lattice!
+### Y3 — SpinQuant Crossover, Bidirectional Gramian, & Noise-Order Holonomy (`results/sprint05/y3/sprint05_y3_cross_track_adversarial_transfer.json`)
+- **Y3-A (Learned SSM SpinQuant 2x2 Crossover & SR Twist — `P09` PARTIAL, `P10` CONFIRMED+TWIST)**: On held-out $T=64$ (disjoint $T=32$ calibration), **Calibration-SpinQuant** beats Identity in **Upper-Clipping** (`0.8290` > `0.8150`) but **LOSES to QAT Identity in Lower-Freeze** (`0.8995` > `0.8755`, Hadamard `0.8715`; Re-QAT `0.9560`; Covariant $Q_U$ diff `8.67e-18`). Switching RN $\to$ SR re-inverts `9` rotation pairs (`Hadamard SR 0.3404 > Identity SR 0.3382`) **while collapsing absolute 64-step recurrent recall (`~0.90 -> ~0.34`) via SR random-walk diffusion**!
+- **Y3-B (Zero-Leakage 20-Step VORTEX$\to$PRISM Gramian — `P11` PARTIAL)**: Propagated Gramian estimator (**Spearman $\rho=0.6471$**, NSR `0.5972`) beats $t=0$ grad norm (`0.3857`) and 20-step loss drop alone (`0.5816`), trailing static `$\chi_{\max}$` (`0.8327`).
+- **Y3-C (VORTEX Moment-Matched Noise & Noise-Order Holonomy — `P12` CONFIRMED)**: Equal-covariance Noise A vs B separates SSM recall by **`+0.1715`** (`0.7570` vs `0.5855`), and permuting the **exact same 16-step noise multiset** across Early-Write (`0.5100`), Mid-Hold (`0.3195`), and Late-Readout (`0.2910`) shifts recall by **`0.2305`** (energy diff `2.84e-14`).
 
-### Cumulative Anomaly Registry (`discovery/anomaly_registry.jsonl` — `13` Entries)
-- **`ANOM-S03-E1-01` (`RANKING_REVERSAL_CONFIRMED`)**: l2-vs-l_inf Precision-Induced History Ranking Reversal (Gamma_AB > Gamma_BA Inverted by Quantization)
-- **`ANOM-S03-E1-03` (`EXPLAINED_BY_EXISTING_THEORY`)**: Logarithmic Floating-Point Mantissa (float16) Rescues Small Gates Trapped by Uniform Fixed-Point Delta=1e-3
-- **`ANOM-S03-E2-01` (`THEORY_DEVIATION`)**: Early Feature-Build Transient (a_k < 1) Adds Systematic Positive Lag Over Static Harmonic Escape Law
-- **`ANOM-S03-E2-02` (`RANKING_REVERSAL_CONFIRMED`)**: History-Dependent Optimal Noise-Direction Reversal & Post-Escape Quartic Blow-Up Under Large Multiplicative/Over-Noise
-- **`ANOM-S03-E3-01` (`METRIC_BLINDNESS_CONFIRMED`)**: Complete False-Negative Collapse of Gamma_0 and K_dot_0 for Response Depth d_resp = m >= 3
-- **`ANOM-S03-E3-02` (`UNEXPECTED_ANOMALY`)**: Taylor Visibility Divergence (T_vis ~ ln m) & Discrete-Step Post-Convergence Limit-Cycle Rebound at Depth m = 16
-- **`ANOM-S04-X1-01` (`RANKING_REVERSAL_CONFIRMED`)**: Rounding-Rule Second Ranking Reversal & Super-Continuous Ito Acceleration in High-d Lattice-Equivalent Gates (d=k^2)
-- **`ANOM-S04-X1-02` (`REPRODUCED_ANOMALY`)**: Spontaneous Gradient-Concentration Sensitivity (chi_max & d_{eff,inf}) in Natural ReLU/tanh MLPs Under Quantized GD
-- **`ANOM-S04-X2-01` (`REPRODUCED_ANOMALY`)**: Precision-Stability Feasibility Gap (PSFG): Empty Fixed-eta Window Bridged by Timed Noise, SR, and Adam
-- **`ANOM-S04-X2-02` (`RANKING_REVERSAL_CONFIRMED`)**: True Causal Sign Reversal of Stationary Rescue Noise (Delta P_durable > 0 vs < 0) & Intrinsic Growth Clock Lambda(T) Collapse
-- **`ANOM-S04-X3-01` (`REPRODUCED_ANOMALY`)**: Coordinate-Basis Fragility of Learned QAT Switching SSMs Under Exact Orthogonal Rotation U in O(d)
-- **`ANOM-S04-X3-02` (`REPRODUCED_ANOMALY`)**: VORTEX Escape-Capture-Retention Duality: Switching Order Separates Transient Decodability from Noisy Terminal Retention
-- **`ANOM-S04-X2-03` (`UNEXPECTED_ANOMALY`)**: Failure of Scalar Step-LR Decay Inside Deep PSFG: Secondary Shelf Freeze exp(-Delta*m^3/4) vs First-Impact Blow-Up
+### Sprint 05 Pre-Registered Scorecard (`results/sprint05/prediction_scorecard.json` — `14` Scored)
+- **Summary**: `CONFIRMED`: `8` (`P01..P05, P07, P12, P13`) | `CONFIRMED_WITH_UNEXPECTED_TWIST`: `1` (`P10`) | `PARTIALLY_CONFIRMED`: `3` (`P08, P09, P11`) | `PARTIALLY_FALSIFIED_MAJOR_DISCOVERY`: `1` (`P06`) | `FALSIFIED_INFORMATIVE`: `1` (`P14`).
+
+### Anomaly Registry (`discovery/anomaly_registry.jsonl` — `19` Total; `6` New in Sprint 05)
+- **Sprints 03–04 (`13`)**: `ANOM-S03-E1-01`, `ANOM-S03-E1-03`, `ANOM-S03-E2-01`, `ANOM-S03-E2-02`, `ANOM-S03-E3-01`, `ANOM-S03-E3-02`, `ANOM-S04-X1-01`, `ANOM-S04-X1-02`, `ANOM-S04-X2-01`, `ANOM-S04-X2-02`, `ANOM-S04-X3-01`, `ANOM-S04-X3-02`, `ANOM-S04-X2-03`
+- **`ANOM-S05-Y1-01` (`EXPLAINED_BY_EXISTING_THEORY`)**: Causal Isolation of SR Super-Continuous Acceleration: Conditional 2nd-Moment Radial Drift + Dynamic Symmetry Breaking on Signed Gates
+- **`ANOM-S05-Y1-02` (`METRIC_BLINDNESS_CONFIRMED`)**: Moment-Matched Accessibility Separation: Identical Mean & Covariance Noise Laws Produce 0.000 vs 0.858 Durable Capture
+- **`ANOM-S05-Y2-01` (`UNEXPECTED_ANOMALY`)**: Falsification of Static Control-Rank Conjecture (P06) & Exact Interval Proof (P07): Time-Invariant 2-DOF Diagonal C3 Fails (0.00), While Dynamic State/History Scaling (C2 Grad-Norm & C5a Momentum = 1.00) Succeeds
+- **`ANOM-S05-Y2-02` (`REPRODUCED_ANOMALY`)**: Spontaneous Depth-Driven Freeze in Pure BFloat16 (7-bit Mantissa) & Deep Natural MLPs (L=2 -> L=8 Collapse)
+- **`ANOM-S05-Y3-01` (`RANKING_REVERSAL_CONFIRMED`)**: SpinQuant Upper-Clipping vs Lower-Freeze Orthogonal Rotation Crossover on Learned SSMs
+- **`ANOM-S05-Y3-02` (`METRIC_BLINDNESS_CONFIRMED`)**: VORTEX Equal-Covariance Noise Separation & Exact-Multiset Noise-Order Holonomy
 <!-- AUTO_STATUS_END -->
 
 ---
 
-## 4. Next Steps (Post-Sprint 04 Blind Gate Re-Evaluation — Still `LOCKED`)
-1. Receive & reconcile **ChatGPT ToT Round 3 Blind Response** against Gemini's pre-committed `67/100 LOCKED` record (`meta/independent_predictions/tot_round3_gemini_blind.md`), then update official `discovery_to_review_gate.yaml` and launch Sprint 05 (`S05-1..S05-3`).
-2. Execute fresh-chat `Arm A..D` replication trials (`t01..t03`) using `meta/tot_benchmarks/r2_frozen_bundle/` and register via `scripts/log_tot_run.py`.
+## 4. Next Steps (ToT Round 4 Blind Re-Evaluation — Still `LOCKED` at `65/100`)
+1. Run independent **6-Persona ToT Round 4** on Sprint 05 discoveries (especially `P06` Closed-Loop Feedback vs Static DOF falsification, `P10` SR recurrent random-walk collapse vs PRISM SR rescue duality, pure-BF16 $L=2\to 8$ MLP collapse, and SpinQuant upper/lower crossover) to re-score Axes 1–5.
+2. Execute fresh-chat `Arm A..D` anti-drift reruns (`meta/tot_benchmarks/r2_frozen_bundle/`).

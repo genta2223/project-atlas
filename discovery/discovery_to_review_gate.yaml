@@ -5,9 +5,9 @@ gate_id: "ATLAS-DISCOVERY-TO-REVIEW-GATE-V1"
 phase: "PURE_DISCOVERY_PHASE"
 paper_packaging_frozen: true
 status: "LOCKED"
-evaluated_at_utc: "2026-12-11T17:05:00+00:00"
-evaluated_commit_baseline: "b098f72"
-reconciled_round: "TOT-R2-S03 (Gemini Blind 56/100 vs ChatGPT Blind 57/100 -> Conservative Official 56/100)"
+evaluated_at_utc: "2026-12-11T17:55:00+00:00"
+evaluated_commit_baseline: "4604ede"
+reconciled_round: "TOT-R3-S04 (Gemini Blind 67/100 vs ChatGPT Blind 65/100 -> Conservative Official 65/100)"
 
 unlock_criteria:
   min_total_score: 85
@@ -29,64 +29,74 @@ score_history:
     chatgpt_blind_score: 57
     official_score: 56
     status: "LOCKED"
+  - round: "Post-Sprint-04 (ToT Round 3 Blind Consensus)"
+    commit: "061caec"
+    gemini_blind_score: 67
+    chatgpt_blind_score: 65
+    official_score: 65
+    status: "LOCKED"
 
 current_official_score:
-  total_score: 56
-  blind_score_range: [56, 57]
+  total_score: 65
+  blind_score_range: [65, 67]
   axes:
     axis_1_novelty:
       score: 9
-      gemini_blind: 9
+      gemini_blind: 11
       chatgpt_blind: 9
       max_score: 20
       rationale: >
-        l2-vs-l_inf quantization ranking reversal and Precision-Stability Feasibility Gap (PSFG /
-        Impossible eta Window) establish non-trivial finite-budget phenomena, but remain demonstrated
-        primarily on minimal synthetic gates prior to Sprint 04.
+        Bottleneck #1 (conservative min 9 of [9, 11]): rotational sensitivity under quantization
+        collides with SpinQuant/QuaRot (ICLR 2025) unless Sprint 05 proves upper-clipping vs
+        lower-freeze regime inversion, calibration-optimized rotation SR re-inversion, and
+        moment-matched non-Gaussian accessibility separation.
     axis_2_generality_and_universality:
-      score: 6
-      gemini_blind: 6
-      chatgpt_blind: 6
+      score: 10
+      gemini_blind: 10
+      chatgpt_blind: 10
       max_score: 20
       rationale: >
-        Primary bottleneck (unanimous 6/20 hold): spontaneous emergence in natural multi-layer
-        ReLU/tanh MLPs and actually learned switching RNN/SSMs had zero verification through Sprint 03.
+        Bottleneck #2 (unanimous 10/20): learned switching SSMs (X3) succeeded strongly, but
+        shallow 2-layer natural MLPs (X1-B) saturated at 0.99 durability without firing deep
+        BF16/INT8 spontaneous freezes or reversals.
     axis_3_unexpectedness_and_anomalies:
-      score: 13
-      gemini_blind: 13
+      score: 16
+      gemini_blind: 16
+      chatgpt_blind: 16
+      max_score: 20
+      rationale: >
+        Unanimous 16/20 (>=15 met): 0.00 wipeout of scalar 2-stage LR decay via secondary
+        quantization shelf exp(-Delta*m^3/4), 2nd ranking reversal & super-continuous SR speed,
+        and QAT O(d) basis fragility (5.43x MSE).
+    axis_4_mathematical_and_audit_strength:
+      score: 16
+      gemini_blind: 16
+      chatgpt_blind: 16
+      max_score: 20
+      rationale: >
+        Unanimous 16/20 (>=15 met): exact d=k^2 zero-mismatch lattice pairs, exact lambda_+(m),
+        23.2x Lambda(T) clock CV collapse onto H_5-H_1, blind pre-commitments, AST assert == 0,
+        and 100% SHA-256 integrity.
+    axis_5_cross_track_necessity:
+      score: 14
+      gemini_blind: 14
       chatgpt_blind: 14
       max_score: 20
       rationale: >
-        Conservative min of [13, 14]: m=16 post-convergence stiffness rebound (7/9 discrete runs),
-        multiplicative gradient-noise 96% escape -> 90% quartic blow-up, and upstream warm-up lag
-        over static harmonic theory.
-    axis_4_mathematical_and_audit_strength:
-      score: 15
-      gemini_blind: 15
-      chatgpt_blind: 15
-      max_score: 20
-      rationale: >
-        Meets >=15 threshold: exact SymPy proofs across m in {2..16}, pre-registered predictions,
-        blind hash pre-commitment (b098f72), AST assert == 0, and 100% SHA-256 integrity.
-    axis_5_cross_track_necessity:
-      score: 13
-      gemini_blind: 13
-      chatgpt_blind: 13
-      max_score: 20
-      rationale: >
-        Strong PRISM x HOLONOMY x VORTEX precision/noise coupling in E1-E3, though Track 2 VORTEX
-        learned sequence memory needed full restoration in Sprint 04 (X3).
+        Unanimous 14/20 (1 pt below 15): PRISM and VORTEX share O(d) lattice breaking and ECR,
+        requiring reverse-import of VORTEX error Gramians into PRISM MLP prediction and
+        Noise-Order Holonomy in Sprint 05 (Y3).
 
 active_fatal_disqualifiers:
   - id: "FD-01"
-    description: "Axis 2 Generality (6/20) is far below the 15/20 minimum threshold pending natural MLP and learned SSM transfer."
+    description: "Three axes remain below 15/20 (Axis 1 Novelty=9, Axis 2 Generality=10, Axis 5 Cross-Track=14)."
     resolved: false
   - id: "FD-02"
-    description: "Escape-only metrics conflate transient visits with durable retention under high target stiffness / multiplicative noise (requires ECR framework)."
+    description: "X1-A SR super-continuous acceleration must be de-confounded from growing norm R=2*sqrt(d)*Delta and convex ||b||_2^2 Jensen bias."
     resolved: false
 
-sprint04_mandate:
-  principle: "Lattice & Natural MLP Equivalence Breaking (X1) -> PSFG Window, ECR & Timed Intervention (X2) -> Learned Switching SSM & Orthogonal Rotation Transfer (X3)"
+sprint05_mandate:
+  principle: "Fixed-Norm SR Causal Decomposition & Moment-Matched Counterexample (Y1) -> Pi_shelf/BF16, Control-Rank C0..C6 & Deep Natural MLPs (Y2) -> SpinQuant Adversarial Rotation, VORTEX->PRISM Gramian Import & Noise-Order Holonomy (Y3)"
   prohibited_artifacts:
     - "LaTeX manuscripts (.tex)"
     - "PDF preprints (.pdf)"
