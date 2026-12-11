@@ -101,3 +101,22 @@ To benchmark the **3 Geniuses + 3 Assistants** cognitive architecture rigorously
 | **Turn 3 Assistant Math & Benchmark Catches** | **Asst A**: Sign-indefinite non-convex Itô falsification; `ULP_BF16(0.87)=3.91e-3` shelf prediction.<br>**Asst B**: Zero-leakage predictor showdown across families. | **Asst A**: Deterministic radial-drift 2nd-moment control $z_{\mathrm{drift}}$; $\Pi_{\mathrm{depth}}=\Delta m^3$ & $\Pi_{\mathrm{shelf}}$; exact continuous-$\eta$ breakpoint proof.<br>**Asst B**: Held-out calibration-optimized SpinQuant rotation + covariant quantizer $Q_U$. | Combined all exact controls & `P01..P12` pre-registered predictions |
 | **Turn 3 Assistant C (Anti-Consensus) Catches** | 1) 13-anomaly fragmentation warning (`ATLAS-Core`);<br>2) **QuaRot / SpinQuant Hadamard Paradox** (upper clipping vs lower freeze);<br>3) Sequential $Q_\Delta$ iteration gap (shallow MLP vs recurrent SSM) | 1) **Independent SpinQuant / QuaRot novelty collision check** (`Axis 1 = 9`);<br>2) **Equal-Covariance Bounded vs Sparse-Impulse Noise Counterexample** breaking 2nd-moment FRG/NRG;<br>3) Noise-Order Holonomy | **Double-blind convergence** on SpinQuant collision, shallow MLP saturation, & X2-03 priority |
 | **Proposed Sprint 05 Suite** | `S05-1` (Deep MLP $L\in\{2..8\}$ BF16/INT8), `S05-2` (SSM 3-stage & Hadamard crossover), `S05-3` (Non-convex Itô & predictor showdown) | `Y1` (Fixed-$R$ SR causal split & equal-cov counterexample), `Y2` ($\Pi_{\mathrm{shelf}}$, `C0..C6`, exact interval & deep MLP), `Y3` (SpinQuant opt-rotation, VORTEX$\to$PRISM Gramian, noise holonomy) | Merged into **`Y1` / `Y2` / `Y3`** |
+
+
+---
+
+## 6. Round 4 — Anti-Consensus Enhanced 6-Persona ToT Blind Comparison (Post-Sprint 05 `4dcccba`)
+
+- **Pre-Commitment Integrity**: Gemini's full 4-turn Round 4 evaluation (`meta/independent_predictions/tot_round4_gemini_blind.md`) and structured entry (`meta/exploration_ablation.jsonl`, `round_id: "TOT-R4-S05"`) are committed and SHA-256 locked on GitHub `main` **prior** to receiving ChatGPT's blind Round 4 output. Official `discovery/discovery_to_review_gate.yaml` remains untouched at **`65/100 LOCKED`** until blind reconciliation completes.
+
+### 6.1 Blind Comparison Matrix (`TOT-R4-S05` — Gemini Pre-Committed, ChatGPT Pending)
+
+| Dimension | Gemini 6-Persona ToT (Pre-Committed Blind) | ChatGPT 6-Persona ToT (Blind Independent) | Post-Unblinding Reconciliation |
+| :--- | :--- | :--- | :--- |
+| **Record & Hash Anchor** | `meta/independent_predictions/tot_round4_gemini_blind.md` (SHA-256 locked in `audit/sha256_manifest.txt`) | `PENDING (Blind)` | `PENDING` |
+| **Provisional Gate Score** | **`79 / 100` (`LOCKED`, `+14` vs Official `65`)** | `PENDING (Blind)` | `PENDING` |
+| **Axis Breakdown (N / G / U / M / C)** | `13 / 14 / 18 / 18 / 16` (Axes 3, 4, 5 $\ge 15$; Axes 1 [`13`], 2 [`14`] bottlenecks) | `PENDING (Blind)` | `PENDING` |
+| **Turn 1–2 Expert Critique & Pruning** | `Y3-A` Calibration-SpinQuant Upper/Lower crossover (`0.829>0.815` vs `0.900>0.876`); `P06` falsification $\implies$ **Open-Loop vs Closed-Loop Feedback** separatrix + test `C0..C6` on $L=8$ pure-BF16 MLPs; SR PRISM-rescue vs VORTEX-diffusion duality; drop defeated $-\Pi_{\mathrm{shelf}}$/Gramian in favor of $\chi_{\mathrm{active}}$ | `PENDING (Blind)` | `PENDING` |
+| **Turn 3 Assistant Math & Benchmark Catches** | **Asst A**: Escalate `C3` ceiling (`0.0320 < 0.0625`) + `7,337`-interval proof to **Open-Loop Constant-Diagonal Impossibility Theorem**; close `Y1-A` Itô sub-vein.<br>**Asst B**: Scale pure-BF16 deep MLP to 15–20 seeds + $\mathbb{Z}_{17}$ task family + full `C0..C6`. | `PENDING (Blind)` | `PENDING` |
+| **Turn 3 Assistant C (Anti-Consensus) Catches** | 1) Honest acceptance that simple local $\chi_{\mathrm{active}}$ (`0.903`) / $\chi_{\max}$ (`0.833`) defeated $-\Pi_{\mathrm{shelf}}$ (`0.223`) & propagated Gramian (`0.647`) $\implies$ pivot predictor to $\chi_{\mathrm{active}} \times \text{Closed-Loop}$;<br>2) Formulate single non-decomposable 3-track backbone (Finite-Precision Dual Barrier: Open-Loop Impossibility vs Closed-Loop Feedback + SR Optimization-vs-Recurrence Duality) | `PENDING (Blind)` | `PENDING` |
+| **Proposed Sprint 06 Suite** | `S06-Z1` (BF16 Deep MLP $L\in\{2..8\}$ $\times$ `C0..C6` & $\mathbb{Z}_{17}$), `S06-Z2` (SR critical horizon $T_c$ & PRISM Noise-Order Holonomy), `S06-Z3` ($\chi_{\mathrm{active}}$ LOFO unified predictor & `literature/atlas_novelty_matrix.md`) | `PENDING (Blind)` | `PENDING` |

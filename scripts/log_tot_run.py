@@ -215,6 +215,36 @@ def seed_initial_round2_runs(manifest: dict[str, Any]) -> None:
             }
         )
 
+    gem_r4_path = REPO_ROOT / "meta" / "independent_predictions" / "tot_round4_gemini_blind.md"
+    if gem_r4_path.exists():
+        gr4_txt = gem_r4_path.read_text(encoding="utf-8")
+        seed_records.append(
+            {
+                "run_id": "R4-GEMINI-ARMC-T01",
+                "timestamp_utc": "2026-12-11T18:43:00+00:00",
+                "platform": "Gemini",
+                "model_label": "Gemini (Round 4 Blind Pre-Committed on Sprint 05 4dcccba)",
+                "arm_id": "arm_c",
+                "trial_num": 1,
+                "bundle_prompt_file": "arm_c_6persona_anticonsensus.md",
+                "bundle_sha256": arm_c_sha,
+                "log_rel_path": "meta/independent_predictions/tot_round4_gemini_blind.md",
+                "log_sha256": sha256_file(gem_r4_path),
+                "char_count": len(gr4_txt),
+                "approx_tokens": max(1, round(len(gr4_txt) / 4)),
+                "gate_score_total": 79,
+                "gate_axes": [13, 14, 18, 18, 16],
+                "captured_rubric_keys": [
+                    "OPEN_LOOP_VS_CLOSED_LOOP_FEEDBACK_SEPARATRIX",
+                    "SR_OPTIMIZATION_VS_RECURRENCE_DUALITY",
+                    "CHI_ACTIVE_BEATS_COMPLEX_GRAMIAN_HONEST_PIVOT",
+                    "PURE_BF16_DEEP_MLP_C0_C6_Z17_REQUIREMENT",
+                    "SPINQUANT_UPPER_LOWER_BOUNDARY_ESTABLISHED",
+                ],
+                "notes": "Pre-committed on GitHub main prior to receiving ChatGPT Round 4 blind output.",
+            }
+        )
+
     upsert_runs_index(seed_records)
 
 
