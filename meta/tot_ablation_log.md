@@ -139,3 +139,23 @@ To benchmark the **3 Geniuses + 3 Assistants** cognitive architecture rigorously
 | **Turn 3 Assistant Math & Benchmark Catches** | **Asst A**: PSFG audit closed; boundary vs `arXiv:2609.04490`.<br>**Asst B**: Out-of-architecture replication (`LSTM`) + **`ProcessPoolExecutor` CPU parallelization**. | **Asst A**: Controlled perturbation contraction $d_\ell, o_\ell$ + readout margin control + SSM SR growth $T\in\{16..128\}$.<br>**Asst B**: Full $5\times 2$ (`Optimizer × BF16/FP64`) factorial interaction $I_M$ + 7-way `1`-bit history ablation + $C_{AR}=J-AR$. | Combined all causal controls, `LSTM` ($d=16$), & CPU parallelization |
 | **Turn 3 Assistant C (Anti-Consensus) Catches** | Maximum Unlock-Bias alert at borderline `85/100`; penalized `R4-P07` & enforced `R4-P09` null pruning; held `LOCKED` for Pass 2/2 | **Decisive Anti-Unlock-Bias Interception**: Caught `Z3-B` optimizer confounding (`BF16 Adam/M3` vs `FP64 Fixed-GD`), `Z1` lack of true gradient parameter updates (`Axis 5 = 14`), & post-hoc GRU attractor claim (`Axis 1 = 10`) | **Prevented premature unlock**; focused Sprint 07 on exact causal mechanisms |
 | **Proposed Sprint 07 Suite** | `S07-W1` (`LSTM`/Attention), `S07-W2` (GRU Jacobian & BF16), `S07-W3` (Audit/Triage) | `W1` (Causal Perturbation & Jacobian Intervention), `W2` (Discrete-vs-Continuous Compensation Crossover on Toy + `SSM/GRU/LSTM`), `W3` (Rank-2 Adapter Gradient$\times$State$\times$History + 7-way 1-bit + Factorial BF16/FP64) | Merged into **`W1` / `W2` / `W3`** (`R5-P01..P12`) |
+
+
+---
+
+## 8. Round 6 — Anti-Consensus Enhanced 6-Persona ToT Blind Comparison (Post-Sprint 07 `f03cd1a`)
+
+- **Pre-Commitment Integrity**: Gemini's full 4-turn Round 6 evaluation (`meta/independent_predictions/tot_round6_gemini_blind.md`) and structured entry (`meta/exploration_ablation.jsonl`, `round_id: "TOT-R6-S07"`) are committed and SHA-256 locked on GitHub `main` **prior** to receiving ChatGPT's blind Round 6 output. Official `discovery/discovery_to_review_gate.yaml` remains untouched at **`75/100 LOCKED`** pending blind reconciliation.
+
+### 8.1 Blind Comparison Matrix (`TOT-R6-S07` — Awaiting ChatGPT Blind Response)
+
+| Dimension | Gemini 6-Persona ToT (Pre-Committed on `f03cd1a`) | ChatGPT 6-Persona ToT (Blind Independent) | Post-Unblinding Reconciliation |
+| :--- | :--- | :--- | :--- |
+| **Record & Hash Anchor** | `meta/independent_predictions/tot_round6_gemini_blind.md` | `PENDING (Blind)` | `PENDING (Blind)` |
+| **Provisional Gate Score** | **`79 / 100` (`LOCKED`, `+4` vs Official `75`)** | `PENDING (Blind)` | `PENDING (Blind)` |
+| **Axis Breakdown (N / G / U / M / C)** | `13 / 16 / 18 / 19 / 13` | `PENDING (Blind)` | `PENDING (Blind)` |
+| **Turn 1–2 Expert Critique & Pruning** | High marks for `W1-A` margin-equalized shock (`+0.4984`) & Jacobian neutralization (`-0.1100`), `W2-A` discrete (`+0.4817`) vs continuous (`-0.2179` / `4.51x` MSE) sign flip, `W2-B` `Quantized_LSTM` replication, `W3-B` 7-way 1-bit (`+0.4100`/`+0.6850`), & `W3-C` $5\times 2$ BF16/FP64 interaction ($I_M=+0.0625..+0.1250$); sharply critiqued `W2-B` sub-grid write confounding (`-0.0259`) & `W3-A` complete falsification (`|I_PVH|=0.0014`) | `PENDING (Blind)` | `PENDING (Blind)` |
+| **Turn 3 Assistant Math & Benchmark Catches** | **Asst A**: Proved un-damped EF cancels internal quantization $O(T\Delta^2)$ while integrating exogenous noise $O(T\sigma_w^2)$ (`W2-A` $T=128$ narrowing); closed `W3-C` optimizer confounding.<br>**Asst B**: Designed 2-phase Clean-Write + **Pure-Hold** protocol to isolate natural-model cardinality crossover (`S08-V1`). | `PENDING (Blind)` | `PENDING (Blind)` |
+| **Turn 3 Assistant C (Anti-Consensus) Catches** | 1) **Honest Axis-5 downward deduction (`14 -> 13`, `-1` pt)** after `W3-A` online 3-track coupling falsification (`|J_UV-J_VU|=0.0000, |I_PVH|=0.0014`);<br>2) Held Axis 1 at `13/20` (`<15`) due to `W2-B` sub-grid write confounding, enforcing strict **`79/100 LOCKED`** | `PENDING (Blind)` | `PENDING (Blind)` |
+| **Proposed Sprint 08 Suite** | `S08-V1` (Pure-Hold Phase discrete-vs-continuous crossover on $d=16$ `SSM/GRU/LSTM` + Leaky-EF), `S08-V2` (1–2 step quantized-freeze boundary $I_{\mathrm{PVH}}$ test OR formal retirement of simultaneous 3-way coupling) | `PENDING (Blind)` | `PENDING (Blind)` |
+

@@ -335,6 +335,36 @@ def seed_initial_round2_runs(manifest: dict[str, Any]) -> None:
             }
         )
 
+    gem_r6_path = REPO_ROOT / "meta" / "independent_predictions" / "tot_round6_gemini_blind.md"
+    if gem_r6_path.exists():
+        gr6_txt = gem_r6_path.read_text(encoding="utf-8")
+        seed_records.append(
+            {
+                "run_id": "R6-GEMINI-ARMC-T01",
+                "timestamp_utc": "2026-12-12T11:24:00+00:00",
+                "platform": "Gemini",
+                "model_label": "Gemini (Round 6 Blind Pre-Committed on Sprint 07 f03cd1a)",
+                "arm_id": "arm_c",
+                "trial_num": 1,
+                "bundle_prompt_file": "arm_c_6persona_anticonsensus.md",
+                "bundle_sha256": arm_c_sha,
+                "log_rel_path": "meta/independent_predictions/tot_round6_gemini_blind.md",
+                "log_sha256": sha256_file(gem_r6_path),
+                "char_count": len(gr6_txt),
+                "approx_tokens": max(1, round(len(gr6_txt) / 4)),
+                "gate_score_total": 79,
+                "gate_axes": [13, 16, 18, 19, 13],
+                "captured_rubric_keys": [
+                    "HONEST_AXIS5_DEDUCTION_ON_W3A_FALSIFICATION",
+                    "W2B_SUBGRID_WRITE_CONFOUNDING_PURE_HOLD_ISOLATION",
+                    "UNDAMPED_EF_EXOGENOUS_DISTURBANCE_DRIFT_LIMIT",
+                    "W1A_MARGIN_SHOCK_AND_W3C_FACTORIAL_CAUSAL_CLOSURE",
+                    "LOCKED_79_ZERO_UNLOCK_BIAS",
+                ],
+                "notes": "Pre-committed on GitHub main (provisional 79/100 LOCKED, Axis 5 honestly deducted 14->13 after W3-A falsification) prior to receiving ChatGPT Round 6 blind output.",
+            }
+        )
+
     upsert_runs_index(seed_records)
 
 

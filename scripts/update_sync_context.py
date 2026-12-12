@@ -348,8 +348,8 @@ def render_sync_context_markdown(
 ## 1. Unifying Core (Selective State Mobility & Internalization of Error Compensation) & ToT Round 5
 - **Predecessor**: `genta2223/project-janus` frozen at `v1.0.0-preprint` (`e5ce53f`, `51/51` SHA-256 PASS). Never touch `project-janus`.
 - **Unifying Core**: **Selective State Mobility & Internalization of Error Compensation** — finite-precision systems trade sub-grid mobility against protected memory stability; low-cardinality discrete symbols internalize error compensation into `0`-bit nonlinear restoring basins, whereas dense/continuous manifolds and unobservable histories require external persistent auxiliary bits (`Error Feedback` / `1-bit history` / `moments`).
-- **ToT Round 5 Blind Reconciliation (`meta/tot_round5_blind_comparison.md`)**: Gemini pre-committed (`125b344`: **`85/100`** `[15,16,18,19,17]`) vs ChatGPT blind (**`75/100`** `[10,15,18,18,14]` — firm anti-unlock-bias brake!) — Axis 3 exact match (`18/20`, 3rd round in a row!), unanimous first crossing of Axis 2 $\\ge 15$ (`16` & `15`), official **`75/100 LOCKED`** (`discovery/discovery_to_review_gate.yaml`; bottlenecks: Axis 1 Novelty `10`, Axis 5 Cross-Track `14`).
-- **Audit Status**: CPU multi-core (`ProcessPoolExecutor`, `float64` + `SymPy` + PyTorch `float64` + strict layerwise IEEE `bfloat16`), **`AST assert == {ast_audit['total_asserts']}`** across `{ast_audit['files_checked']}` `.py` files (`PASS`), SHA-256 manifests (`audit/sha256_manifest.txt`, `sprint02..07`) **`{tracked_count}/{tracked_count}` (100% PASS)**, `{len(predictions)}` pre-registered predictions (`12` R5 scored in `results/sprint07/prediction_scorecard_r5.json`), `{len(anomalies)}` logged anomalies, `8` ToT runs (`runs_index.jsonl`), `0` `.tex`/`.pdf` files.
+- **ToT Round 5 Official Gate & Round 6 Gemini Blind Pre-Commitment**: Official gate is **`75/100 LOCKED`** (`discovery/discovery_to_review_gate.yaml`, Round 5 reconciled `75–85`). For Sprint 07 (`f03cd1a`), **ToT Round 6 Gemini blind record is pre-committed (`meta/independent_predictions/tot_round6_gemini_blind.md`: provisional `79/100 LOCKED` `[13,16,18,19,13]` — Axis 5 honestly deducted `14->13` on `W3-A` falsification, ChatGPT Round 6 blind response `PENDING`)**.
+- **Audit Status**: CPU multi-core (`ProcessPoolExecutor`, `float64` + `SymPy` + PyTorch `float64` + strict layerwise IEEE `bfloat16`), **`AST assert == {ast_audit['total_asserts']}`** across `{ast_audit['files_checked']}` `.py` files (`PASS`), SHA-256 manifests (`audit/sha256_manifest.txt`, `sprint02..07`) **`{tracked_count}/{tracked_count}` (100% PASS)**, `{len(predictions)}` pre-registered predictions (`12` R5 scored in `results/sprint07/prediction_scorecard_r5.json`), `{len(anomalies)}` logged anomalies, `9` ToT runs (`runs_index.jsonl`), `0` `.tex`/`.pdf` files.
 
 ---
 
@@ -391,8 +391,8 @@ def render_sync_context_markdown(
 
 ---
 
-## 4. Next Steps (ToT Round 6 Blind Re-Evaluation — Official Gate Currently `75/100 LOCKED`)
-1. Run independent **6-Persona ToT Round 6** on Sprint 07 (`W1`–`W3` + `R5-P01..P12` scorecard) to evaluate whether Axis 1 (`Internalization of Error Compensation` crossover) and Axis 5 (`Online Rank-2 Gradient × State × History` coupling) now clear $\\ge 15/20$ cleanly without fatal disqualifiers.
+## 4. Next Steps (ToT Round 6 Blind Reconciliation — Official Gate Untouched at `75/100 LOCKED`)
+1. **ToT Round 6 Status**: Gemini blind pre-commitment locked (`79/100 LOCKED` `[13,16,18,19,13]`; proposes `S08-V1` Pure-Hold Phase cardinality crossover & `S08-V2` 1–2 step freeze-boundary $I_{{\\mathrm{{PVH}}}}$ test / formal 2-axis purification); awaiting ChatGPT blind Round 6 response for unblinding & Sprint 08 execution.
 """
     lines = len(content.splitlines())
     if lines > 200:
