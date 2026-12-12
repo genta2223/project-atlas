@@ -1,0 +1,236 @@
+{
+  "schema_version": "atlas.experiment.v1",
+  "project": "Project ATLAS",
+  "sprint": "Sprint 08",
+  "track": "discovery_u3",
+  "experiment_id": "DISC-S08-U3-BIDIRECTIONAL-MECHANISM",
+  "title": "Sprint 08 U3: Unified EF Operator Isomorphism, 48-Pair BF16/FP64 Bootstrap CI, & HOLONOMY TOST Closeout",
+  "timestamp_utc": "2026-12-12T12:00:55+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "pytorch": "2.15.0+cpu",
+    "cpu_workers": 8,
+    "device": "cpu"
+  },
+  "precision": "float64 + strict layerwise IEEE bfloat16 (48 paired L=8 runs)",
+  "unifying_proposition": "Future Response Separation (FRS): Even when current observables match O(z_1) = O(z_2), future response distance under finite horizon T and finite budget E separates: D_{T,E}(z_1, z_2) > 0.",
+  "positive_case": {
+    "description": "Exact EF propagation identity s_{k+1} = J_k s_k + (I - J_k) r_k, bidirectional zero-shot VORTEX<->PRISM EF-benefit transfer, 48-pair BF16/FP64 paired bootstrap CI, and HOLONOMY TOST equivalence closeout.",
+    "passed": false,
+    "operator_identity": {
+      "max_prism_operator_identity_err": 6.176809299700368e-16,
+      "max_vortex_operator_identity_err": 7.250127294527322e-16,
+      "max_overall_operator_identity_err": 7.250127294527322e-16
+    },
+    "bidirectional_transfer": {
+      "VORTEX_to_PRISM__Operator_Isomorphism_src_acc": 0.75,
+      "VORTEX_to_PRISM__Operator_Isomorphism_zero_shot_acc": 1.0,
+      "VORTEX_to_PRISM__Naive_Update_Ratio_src_acc": 0.6667,
+      "VORTEX_to_PRISM__Naive_Update_Ratio_zero_shot_acc": 0.6667,
+      "VORTEX_to_PRISM__Short_3Step_Probe_src_acc": 0.875,
+      "VORTEX_to_PRISM__Short_3Step_Probe_zero_shot_acc": 0.7917,
+      "PRISM_to_VORTEX__Operator_Isomorphism_src_acc": 1.0,
+      "PRISM_to_VORTEX__Operator_Isomorphism_zero_shot_acc": 0.6667,
+      "PRISM_to_VORTEX__Naive_Update_Ratio_src_acc": 0.8333,
+      "PRISM_to_VORTEX__Naive_Update_Ratio_zero_shot_acc": 0.5833,
+      "PRISM_to_VORTEX__Short_3Step_Probe_src_acc": 0.8333,
+      "PRISM_to_VORTEX__Short_3Step_Probe_zero_shot_acc": 0.4167
+    },
+    "fresh_32_pair_stats": {
+      "n_pairs": 32,
+      "optimizers": {
+        "fixed_GD": {
+          "FP64_durable_rate": 0.3438,
+          "BF16_durable_rate": 0.25,
+          "DeltaP_precision": -0.0938,
+          "DeltaP_ci95": [
+            -0.2188,
+            0.0312
+          ],
+          "interaction_I_M": 0.0,
+          "interaction_I_M_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_counts_fp1bf1_fp1bf0_fp0bf1_fp0bf0": [
+            7,
+            4,
+            1,
+            20
+          ]
+        },
+        "sign_memory": {
+          "FP64_durable_rate": 0.5938,
+          "BF16_durable_rate": 0.5312,
+          "DeltaP_precision": -0.0625,
+          "DeltaP_ci95": [
+            -0.1562,
+            0.0
+          ],
+          "interaction_I_M": 0.0312,
+          "interaction_I_M_ci95": [
+            -0.125,
+            0.1875
+          ],
+          "paired_counts_fp1bf1_fp1bf0_fp0bf1_fp0bf0": [
+            17,
+            2,
+            0,
+            13
+          ]
+        },
+        "momentum": {
+          "FP64_durable_rate": 0.7188,
+          "BF16_durable_rate": 0.625,
+          "DeltaP_precision": -0.0938,
+          "DeltaP_ci95": [
+            -0.25,
+            0.0312
+          ],
+          "interaction_I_M": 0.0,
+          "interaction_I_M_ci95": [
+            -0.1875,
+            0.1875
+          ],
+          "paired_counts_fp1bf1_fp1bf0_fp0bf1_fp0bf0": [
+            19,
+            4,
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "pooled_48_pair_stats": {
+      "n_pairs": 48,
+      "optimizers": {
+        "fixed_GD": {
+          "FP64_durable_rate": 0.3333,
+          "BF16_durable_rate": 0.2292,
+          "DeltaP_precision": -0.1042,
+          "DeltaP_ci95": [
+            -0.2292,
+            0.0208
+          ],
+          "interaction_I_M": 0.0,
+          "interaction_I_M_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_counts_fp1bf1_fp1bf0_fp0bf1_fp0bf0": [
+            9,
+            7,
+            2,
+            30
+          ]
+        },
+        "sign_memory": {
+          "FP64_durable_rate": 0.5833,
+          "BF16_durable_rate": 0.5208,
+          "DeltaP_precision": -0.0625,
+          "DeltaP_ci95": [
+            -0.1458,
+            0.0
+          ],
+          "interaction_I_M": 0.0417,
+          "interaction_I_M_ci95": [
+            -0.1042,
+            0.1875
+          ],
+          "paired_counts_fp1bf1_fp1bf0_fp0bf1_fp0bf0": [
+            25,
+            3,
+            0,
+            20
+          ]
+        },
+        "momentum": {
+          "FP64_durable_rate": 0.6875,
+          "BF16_durable_rate": 0.625,
+          "DeltaP_precision": -0.0625,
+          "DeltaP_ci95": [
+            -0.1667,
+            0.0417
+          ],
+          "interaction_I_M": 0.0417,
+          "interaction_I_M_ci95": [
+            -0.125,
+            0.2083
+          ],
+          "paired_counts_fp1bf1_fp1bf0_fp0bf1_fp0bf0": [
+            28,
+            5,
+            2,
+            13
+          ]
+        }
+      }
+    },
+    "holonomy_tost_closeout": {
+      "P0_float64_step0_mean_param_L2_diff": 0.00209,
+      "P0_float64_step16_mean_param_L2_diff": 0.00214,
+      "P1_quantized_step0_mean_param_L2_diff": 0.0,
+      "step16_mean_Delta_J": 0.0,
+      "step16_ci90": [
+        -0.0009,
+        0.0009
+      ],
+      "tost_margin_epsilon_J": 0.02,
+      "tost_pvalue": 0.0,
+      "tost_equivalent": true
+    }
+  },
+  "negative_controls": [
+    {
+      "name": "Exact_Machine_Precision_Operator_Identity_PRISM_And_VORTEX",
+      "description": "Both quadratic GD (J = I - eta H) and affine recurrence (J = A_k) satisfy s_{k+1} = J_k s_k + (I - J_k) r_k to <= 1e-13.",
+      "passed": true,
+      "max_err": 7.250127294527322e-16
+    },
+    {
+      "name": "HOLONOMY_Online_Adaptation_TOST_Equivalence_Closeout_R6_P10",
+      "description": "Non-zero initial UV vs VU adapter divergence (>0.01) decays into TOST practical equivalence |Delta J(16)| < 0.02.",
+      "passed": false,
+      "step0_phi_diff": 0.00209,
+      "step16_ci90": [
+        -0.0009,
+        0.0009
+      ],
+      "tost_pvalue": 0.0
+    }
+  ],
+  "metrics": {
+    "max_operator_identity_err": 7.250127294527322e-16,
+    "VORTEX_to_PRISM_operator_zero_shot_acc": 1.0,
+    "VORTEX_to_PRISM_naive_ratio_zero_shot_acc": 0.6667,
+    "VORTEX_to_PRISM_probe3_zero_shot_acc": 0.7917,
+    "PRISM_to_VORTEX_operator_zero_shot_acc": 0.6667,
+    "PRISM_to_VORTEX_naive_ratio_zero_shot_acc": 0.5833,
+    "PRISM_to_VORTEX_probe3_zero_shot_acc": 0.4167,
+    "fresh32_fixed_GD_DeltaP_prec": -0.0938,
+    "fresh32_sign_memory_I_M": 0.0312,
+    "fresh32_momentum_I_M": 0.0,
+    "fresh32_momentum_I_M_ci95_lo": -0.1875,
+    "pooled48_fixed_GD_DeltaP_prec": -0.1042,
+    "pooled48_sign_memory_I_M": 0.0417,
+    "pooled48_sign_memory_I_M_ci95_lo": -0.1042,
+    "pooled48_sign_memory_I_M_ci95_hi": 0.1875,
+    "pooled48_momentum_I_M": 0.0417,
+    "pooled48_momentum_I_M_ci95_lo": -0.125,
+    "pooled48_momentum_I_M_ci95_hi": 0.2083,
+    "holonomy_step0_phi_L2_diff": 0.00209,
+    "holonomy_step16_phi_L2_diff": 0.00214,
+    "holonomy_step16_mean_Delta_J": 0.0,
+    "holonomy_step16_ci90_lo": -0.0009,
+    "holonomy_step16_ci90_hi": 0.0009,
+    "holonomy_tost_pvalue": 0.0,
+    "holonomy_tost_equivalent": true,
+    "runtime_sec": 56.039
+  },
+  "verdict": "DISCOVERY_LOGGED",
+  "go_nogo": "DISCOVERY_LOCKED",
+  "notes": [
+    "Evaluates R6-P08 (48-pair BF16/FP64 bootstrap CI), R6-P09 (s_{k+1}=J_k s_k + (I-J_k)r_k identity & bidirectional transfer), and R6-P10 (HOLONOMY TOST equivalence closeout)."
+  ]
+}

@@ -365,6 +365,36 @@ def seed_initial_round2_runs(manifest: dict[str, Any]) -> None:
             }
         )
 
+    cmp_r6_path = REPO_ROOT / "meta" / "tot_round6_blind_comparison.md"
+    if cmp_r6_path.exists():
+        cr6_txt = cmp_r6_path.read_text(encoding="utf-8")
+        seed_records.append(
+            {
+                "run_id": "R6-CHATGPT-ARMC-T01",
+                "timestamp_utc": "2026-12-12T11:42:00+00:00",
+                "platform": "ChatGPT",
+                "model_label": "ChatGPT (Round 6 Blind Independent — Downward Gate Correction & Two-Axis Purification)",
+                "arm_id": "arm_c",
+                "trial_num": 1,
+                "bundle_prompt_file": "arm_c_6persona_anticonsensus.md",
+                "bundle_sha256": arm_c_sha,
+                "log_rel_path": "meta/tot_round6_blind_comparison.md",
+                "log_sha256": sha256_file(cmp_r6_path),
+                "char_count": len(cr6_txt),
+                "approx_tokens": max(1, round(len(cr6_txt) / 4)),
+                "gate_score_total": 71,
+                "gate_axes": [9, 15, 17, 19, 11],
+                "captured_rubric_keys": [
+                    "WRITE_DEFICIT_VS_RETENTION_CORRUPTION_FACTORIZATION",
+                    "HOLONOMY_ARCHIVED_PRISM_VORTEX_TWO_AXIS_PURIFICATION",
+                    "ARXIV_2610_15709_AND_2609_39185_ISOMEMORY_BENCHMARK",
+                    "UNIFIED_EF_OPERATOR_ISOMORPHISM_BIDIRECTIONAL_TRANSFER",
+                    "HONEST_DOWNWARD_GATE_CORRECTION_75_TO_71",
+                ],
+                "notes": "Matched Axis 4 exact (19/20), unanimously deducted Axis 5 after W3-A falsification, lowered official gate 75->71 LOCKED, and contributed R6-P01..R6-P10.",
+            }
+        )
+
     upsert_runs_index(seed_records)
 
 

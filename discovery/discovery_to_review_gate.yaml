@@ -5,9 +5,14 @@ gate_id: "ATLAS-DISCOVERY-TO-REVIEW-GATE-V1"
 phase: "PURE_DISCOVERY_PHASE"
 paper_packaging_frozen: true
 status: "LOCKED"
-evaluated_at_utc: "2026-12-12T10:05:00+00:00"
-evaluated_commit_baseline: "125b344"
-reconciled_round: "TOT-R5-S06 (Gemini Blind 85/100 vs ChatGPT Blind 75/100 -> Conservative Official 75/100)"
+evaluated_at_utc: "2026-12-12T11:42:00+00:00"
+evaluated_commit_baseline: "edf25bc"
+reconciled_round: "TOT-R6-S07 (Gemini Blind 79/100 vs ChatGPT Blind 71/100 -> Conservative Official 71/100 [-4 pts honest correction])"
+
+active_track_scope:
+  prism: "ACTIVE"
+  vortex: "ACTIVE_PRIMARY"
+  holonomy: "ARCHIVED_FROZEN (mandatory 3-track coupling withdrawn after W3-A |I_PVH|=0.0014; all verified S01-S07 assets preserved)"
 
 unlock_criteria:
   min_total_score: 85
@@ -47,77 +52,86 @@ score_history:
     chatgpt_blind_score: 75
     official_score: 75
     status: "LOCKED"
+  - round: "Post-Sprint-07 (ToT Round 6 Blind Consensus — Honest Downward Correction & Two-Axis Purification)"
+    commit: "f03cd1a"
+    gemini_blind_score: 79
+    chatgpt_blind_score: 71
+    official_score: 71
+    status: "LOCKED"
 
 current_official_score:
-  total_score: 75
-  blind_score_range: [75, 85]
+  total_score: 71
+  delta_vs_previous_round: -4
+  blind_score_range: [71, 79]
   axes:
     axis_1_novelty:
-      score: 10
-      gemini_blind: 15
-      chatgpt_blind: 10
+      score: 9
+      gemini_blind: 13
+      chatgpt_blind: 9
       max_score: 20
       rationale: >
-        Bottleneck #1 (conservative min 10 of [10, 15]): ChatGPT's anti-unlock-bias audit noted
-        that SR-QAT GRU robustness in Z1 was not yet causally separated from readout-margin
-        scaling, and differentiating against arXiv:2609.04490 / classic Error Feedback requires
-        proving the Internalization of Error Compensation crossover (discrete internal attractors
-        vs continuous external Error Feedback) in Sprint 07 (W1, W2).
+        Bottleneck #1 (conservative min 9 of [9, 13], -1 vs 10): W2-B natural-model cardinality
+        crossover was confounded by sub-grid Slot-B Write-Deficit (EF boosted Binary +0.2394 and
+        Continuous +0.2135 almost equally), and Sprint 08 must separate Write-Deficit vs
+        Retention-Corruption (U1) and establish clear operational boundaries against newly caught
+        2026 baselines arXiv:2610.15709 (Bounded Directional Rounding) and arXiv:2609.39185
+        (Low-Discrepancy Dither) plus continuous-attractor / Delta-Sigma theory (U2).
     axis_2_generality_and_universality:
       score: 15
       gemini_blind: 16
       chatgpt_blind: 15
       max_score: 20
       rationale: >
-        Unanimous first crossing of >=15/20 (conservative 15 of [15, 16]): replicated across 10
-        held-out Confirmation seeds on Switching SSMs and Nonlinear GRUs, strict pure-BF16 L=8
-        MLPs across 8D regression and Z_17 modular arithmetic, and 3-family LOFO; Sprint 07
-        extends to dimension-matched d=16 LSTM.
+        Unanimous >=15/20 maintained (15 of [15, 16]): replicated across dimension-matched d=16
+        Switching SSM, Nonlinear GRU, and newly introduced Quantized_LSTM, plus paired L=8
+        BF16/FP64 MLPs across 8D regression and Z_17 modular arithmetic (expanded to 48 pairs in U3-B).
     axis_3_unexpectedness_and_anomalies:
-      score: 18
+      score: 17
       gemini_blind: 18
-      chatgpt_blind: 18
+      chatgpt_blind: 17
       max_score: 20
       rationale: >
-        Exact unanimous 18/20 for the 3rd consecutive blind round: surprise RN-QAT GRU staircase
-        overfitting vs SR-QAT + EF synergy (0.058 -> 0.637), balanced by honest commutative LTI
-        null pruning of Y3-C noise-order spread (Z2-C).
+        Conservative 17/20 (>=15 strongly met): uncovered un-damped EF's exogenous disturbance
+        integration limit at long horizons (W2-A), sub-Brownian SSM saturation (alpha=0.6800), and
+        momentum achieving 0.0000 BF16 precision loss (I_M=+0.1250), balanced honestly against
+        R5-P01 and R5-P11 falsifications.
     axis_4_mathematical_and_audit_strength:
-      score: 18
+      score: 19
       gemini_blind: 19
-      chatgpt_blind: 18
+      chatgpt_blind: 19
       max_score: 20
       rationale: >
-        Conservative 18/20 (>=15 strongly met): 7,400 measure-zero breakpoints + endpoints under
-        both tie-rules, exact SymPy Schur bound, 4/4 exact I0 counterexamples, 117/117 SHA-256
-        PASS, AST assert == 0; Sprint 07 removes Z3-B optimizer confounding via full 5x2
-        (Optimizer x BF16/FP64) factorial controls (W3-C).
+        Exact unanimous 19/20: paired 5x2 (Optimizer x BF16/FP64) factorial de-confounding, 7-way
+        1-bit history ablation (+0.4100 vs random/shuffled, +0.6850 vs reset), exact 2x2
+        contingency accounting, 100% SHA-256 manifest verification, and AST assert == 0.
     axis_5_cross_track_necessity:
-      score: 14
-      gemini_blind: 17
-      chatgpt_blind: 14
+      score: 11
+      gemini_blind: 13
+      chatgpt_blind: 11
       max_score: 20
       rationale: >
-        Bottleneck #2 (conservative min 14 of [14, 17]): Z1 tested hidden-state micro-input
-        accumulation under frozen weights rather than actual gradient parameter updates; Sprint 07
-        W3-A tests true rank-2 adapter gradient adaptation x hidden-state retention x UV/VU
-        history order (2x2x2 factorial interaction I_PVH).
+        Bottleneck #2 (unanimous downward deduction from 14 -> 11 conservative min of [11, 13]):
+        W3-A falsified simultaneous online Rank-2 parameter gradient x quantized state x UV/VU
+        history coupling (|J_UV - J_VU|=0.0000, |I_PVH|=0.0014). Mandatory 3-track HOLONOMY
+        coupling is formally retired (ARCHIVED_FROZEN); Sprint 08 U3-A tests whether PRISM x VORTEX
+        survives as a genuine two-axis unification via s_{k+1} = J_k s_k + (I - J_k) r_k or splits
+        cleanly under meta/track_scope_revision.md.
 
 active_fatal_disqualifiers:
   - id: "FD-01"
-    description: "Two axes remain below 15/20 under conservative consensus (Axis 1 Novelty=10, Axis 5 Cross-Track=14)."
+    description: "Two axes remain below 15/20 under conservative consensus (Axis 1 Novelty=9, Axis 5 Cross-Track=11)."
     resolved: false
-  - id: "FD-04"
-    description: "GRU SR-QAT internal restoration must be causally verified via controlled state perturbations, readout-margin controls, and local Jacobian contraction interventions (W1)."
+  - id: "FD-06"
+    description: "Write-Deficit vs Retention-Corruption must be factorized on d=16 SSM/GRU/LSTM via EF temporal windows E00..E11 (U1-A) and Iso-Memory benchmarks against arXiv:2610.15709 & arXiv:2609.39185 (U2-A)."
     resolved: false
-  - id: "FD-05"
-    description: "Z3-B BF16 auxiliary-bit gains must be de-confounded from optimizer superiority via full 5x2 (Optimizer x BF16/FP64) matched factorial comparison (W3-C)."
+  - id: "FD-07"
+    description: "PRISM <-> VORTEX two-axis unification must pass zero-shot bidirectional EF operator transfer (U3-A) or trigger clean domain split (case_B in meta/track_scope_revision.md)."
     resolved: false
 
-sprint07_mandate:
-  unifying_core: "Selective State Mobility & Internalization of Error Compensation (Discrete Internal Restoration vs Continuous External Error Feedback)"
-  principle: "Controlled Perturbation & Jacobian Causal Restoration (W1) -> Discrete-vs-Continuous Compensation Crossover on Exact Minimal Model & d=16 SSM/GRU/LSTM (W2) -> True Rank-2 Gradient Parameter x Hidden State x History Order 2x2x2 Integration, 7-Way 1-Bit Ablation & 5x2 BF16/FP64 Factorial (W3)"
+sprint08_mandate:
+  unifying_core: "PRISM x VORTEX Two-Axis Purification: Write-Deficit vs Retention-Corruption Factorization & Unified Error-Propagation Operator s_{k+1} = J_k s_k + (I - J_k) r_k"
+  principle: "Write-vs-Hold 4x4 Temporal EF Factorization & 3-Control GRU Restoration (U1) -> 2D Iso-Memory Compensation Phase Diagram vs Bounded Directional Rounding & Low-Discrepancy Dither (U2) -> Exact EF Operator Isomorphism, Bidirectional PRISM<->VORTEX Transfer, +32 Paired BF16/FP64 Confirmation Runs & HOLONOMY TOST Closeout (U3)"
   prohibited_artifacts:
     - "LaTeX manuscripts (.tex)"
     - "PDF preprints (.pdf)"
-    - "New ad-hoc universal Gramians or redundant scalar predictor indices"
+    - "Forced 3-track HOLONOMY revival or ungrounded scalar predictor indices"

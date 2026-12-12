@@ -1,0 +1,62 @@
+{
+  "schema_version": "atlas.experiment.v1",
+  "project": "Project ATLAS",
+  "sprint": "Sprint 08",
+  "track": "discovery_u2",
+  "experiment_id": "DISC-S08-U2-ISOMEMORY-COMPENSATION",
+  "title": "Sprint 08 U2: 2D Iso-Memory Compensation Phase Diagram & Competing 2026 Baseline Boundaries",
+  "timestamp_utc": "2026-12-12T11:54:24+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "vectorized_samples_N": 2048,
+    "device": "cpu"
+  },
+  "precision": "float64 vectorized exact 2D Iso-Memory operators A_{lambda, phi}",
+  "unifying_proposition": "Future Response Separation (FRS): Even when current observables match O(z_1) = O(z_2), future response distance under finite horizon T and finite budget E separates: D_{T,E}(z_1, z_2) > 0.",
+  "positive_case": {
+    "description": "Vectorized 2D Iso-Memory phase diagram verifying exact O(Delta) EF tangent bound, normal-contraction x tangent-EF complementarity, and head-to-head separation against Bounded_Directional_Rounding and Low_Discrepancy_Dither.",
+    "passed": false,
+    "undisturbed_oblique_T128_tangent_mse": {
+      "External_EF": 0.0008663,
+      "RN": 0.0007828,
+      "SR": 0.0183853,
+      "Bounded_Directional_Rounding_2610_15709": 0.0018917,
+      "Low_Discrepancy_Dither_2609_39185": 0.0163545
+    }
+  },
+  "negative_controls": [
+    {
+      "name": "High_Precision_Float64_IsoMemory_Exact_Invariance_R6_P03",
+      "description": "Unquantized float64 dynamics preserves continuous memory p_phi^T h_T = s across all (phi, lambda, T) to <= 1e-13.",
+      "passed": true,
+      "max_float64_iso_err": 4.04121180963557e-14
+    },
+    {
+      "name": "EF_Blindness_To_Exogenous_Tangent_Disturbance_R6_P05",
+      "description": "External EF cannot suppress exogenous tangent noise w_t || p_phi (MSE_tangent / (T * sigma_w^2) in [0.85, 1.25]).",
+      "passed": true,
+      "ef_tangent_mse_over_T_sigma2": 1.008
+    }
+  ],
+  "metrics": {
+    "max_float64_iso_err": 4.04121180963557e-14,
+    "ef_bound_violations": 0,
+    "max_ef_bound_ratio": 0.9999,
+    "ef_tangent_noise_over_T_sigma2": 1.008,
+    "oblique_normal_dist_total_mse_ratio_lam1_over_lam05": 60.0071,
+    "oblique_normal_dist_tangent_mse_ratio_0bit_over_EF": 20.762,
+    "undisturbed_oblique_EF_tangent_mse": 0.0008663,
+    "undisturbed_oblique_BDR_tangent_mse": 0.0018917,
+    "undisturbed_oblique_LDD_tangent_mse": 0.0163545,
+    "undisturbed_oblique_BDR_over_EF_mse_ratio": 2.184,
+    "undisturbed_oblique_LDD_over_EF_mse_ratio": 18.88,
+    "runtime_sec": 8.535
+  },
+  "verdict": "DISCOVERY_LOGGED",
+  "go_nogo": "DISCOVERY_LOCKED",
+  "notes": [
+    "Evaluates R6-P03 (exact float64 iso-memory), R6-P04 (exact |p^T d_t| <= (Delta/2)||p||_1 bound), R6-P05 (tangent disturbance limit), R6-P06 (normal x tangent complementarity), and R6-P07 (arXiv:2610.15709 & arXiv:2609.39185 comparison)."
+  ]
+}

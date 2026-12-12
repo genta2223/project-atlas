@@ -1,0 +1,101 @@
+{
+  "schema_version": "atlas.experiment.v1",
+  "project": "Project ATLAS",
+  "sprint": "Sprint 08",
+  "track": "discovery_u1",
+  "experiment_id": "DISC-S08-U1-WRITE-HOLD-FACTORIZATION",
+  "title": "Sprint 08 U1: Write-Deficit vs Retention-Corruption Temporal EF Factorization & 3-Control GRU Restoration",
+  "timestamp_utc": "2026-12-12T11:56:00+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "pytorch": "2.15.0+cpu",
+    "cpu_workers": 8,
+    "device": "cpu"
+  },
+  "precision": "float64 + STE QAT (Delta_train=0.06, Delta_eval=0.14, d=16 SSM/GRU/Quantized_LSTM)",
+  "unifying_proposition": "Future Response Separation (FRS): Even when current observables match O(z_1) = O(z_2), future response distance under finite horizon T and finite budget E separates: D_{T,E}(z_1, z_2) > 0.",
+  "positive_case": {
+    "description": "4x5 (Write/Hold Error Condition x EF Temporal Window) factorization across d=16 SSM/GRU/Quantized_LSTM plus 3-control (Output, State-L2, Relative) shock verification of SR-QAT GRU internal restoration.",
+    "passed": false,
+    "confirmation_W1N0": {
+      "E00": 0.2725,
+      "E10_write_only": 0.5049,
+      "E01_hold_only": 0.3337,
+      "E11_reset": 0.458,
+      "E11_carry": 0.4677
+    },
+    "confirmation_W1N1": {
+      "E00": 0.2073,
+      "E10_write_only": 0.3066,
+      "E01_hold_only": 0.2787,
+      "E11_reset": 0.357,
+      "E11_carry": 0.3595
+    },
+    "gru_3control_shock_summary": {
+      "1_Output_Matched": {
+        "RN_QAT_recovery": 0.0,
+        "SR_QAT_recovery": 0.8575,
+        "SR_minus_RN_recovery": 0.8575,
+        "RN_QAT_wrong_flip": 0.0,
+        "SR_QAT_wrong_flip": 0.0013,
+        "flip_ratio_SR_over_RN": 1260.0
+      },
+      "2_State_L2_Matched": {
+        "RN_QAT_recovery": 0.0,
+        "SR_QAT_recovery": 0.0,
+        "SR_minus_RN_recovery": 0.0,
+        "RN_QAT_wrong_flip": 1.0,
+        "SR_QAT_wrong_flip": 0.9362,
+        "flip_ratio_SR_over_RN": 0.9362
+      },
+      "3_Relative_Dist_Matched": {
+        "RN_QAT_recovery": 0.0,
+        "SR_QAT_recovery": 0.0425,
+        "SR_minus_RN_recovery": 0.0425,
+        "RN_QAT_wrong_flip": 0.5,
+        "SR_QAT_wrong_flip": 0.3787,
+        "flip_ratio_SR_over_RN": 0.7575
+      }
+    }
+  },
+  "negative_controls": [
+    {
+      "name": "Exact_Algebraic_Joint_Decomposition_And_2x2_Contingency_Identity",
+      "description": "Every row satisfies n11+n10+n01+n00 == 200 and |Delta J - (R_0*dA + A_0*dR + dA*dR + dC_AR)| <= 1e-12.",
+      "passed": true,
+      "max_decomp_identity_err": 2.220446049250313e-16
+    },
+    {
+      "name": "Boundary_Residual_Reset_vs_Carry_Invariance_Control",
+      "description": "Resetting vs carrying single-step quantization residual e_20 across the write->hold boundary shifts J by <= 0.05.",
+      "passed": true,
+      "W1N0_carry_minus_reset": 0.0097,
+      "W1N1_carry_minus_reset": 0.0025
+    }
+  ],
+  "metrics": {
+    "W1N0_E10_write_EF_gain": 0.2324,
+    "W1N0_E01_hold_EF_gain": 0.0612,
+    "W1N0_E10_over_E01_ratio": 3.8,
+    "W0N1_binary_gated_SR_minus_RN_E00": 0.1405,
+    "W0N1_E01_gain_binary_SRQAT": 0.1637,
+    "W0N1_E01_gain_continuous_SRQAT": 0.0607,
+    "W0N1_E01_cont_minus_bin": -0.103,
+    "W1N1_E11_reset_minus_E00": 0.1497,
+    "W1N1_carry_minus_reset": 0.0025,
+    "GRU_Output_matched_SR_minus_RN_recovery": 0.8575,
+    "GRU_State_matched_SR_minus_RN_recovery": 0.0,
+    "GRU_Relative_matched_SR_minus_RN_recovery": 0.0425,
+    "GRU_3control_min_recovery_gap": 0.0,
+    "GRU_3control_max_wrong_flip_ratio": 1260.0,
+    "max_decomp_identity_err": 2.220446049250313e-16,
+    "runtime_sec": 90.556
+  },
+  "verdict": "DISCOVERY_LOGGED",
+  "go_nogo": "DISCOVERY_LOCKED",
+  "notes": [
+    "Pure Discovery Phase (`71/100 LOCKED`): factorizes W2-B write vs hold roles without introducing new scalar indices.",
+    "Evaluates R6-P01 (temporal EF factorization) and R6-P02 (3-control shock invariance)."
+  ]
+}

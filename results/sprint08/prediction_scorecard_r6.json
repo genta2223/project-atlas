@@ -1,0 +1,86 @@
+{
+  "sprint": "Sprint 08",
+  "round": "ToT Round 6 Pre-Registered Predictions",
+  "timestamp_utc": "2026-12-12T12:02:52+00:00",
+  "official_gate_before_sprint08": "71/100 LOCKED (-4 pts honest correction: ChatGPT 71 vs Gemini 79)",
+  "active_scope": "PRISM (ACTIVE) x VORTEX (ACTIVE_PRIMARY) | HOLONOMY (ARCHIVED_FROZEN)",
+  "post_sprint08_decision_tree_indication": "case_B_SPLIT_INTO_INDEPENDENT_STUDIES",
+  "total_predictions_scored": 10,
+  "outcome_counts": {
+    "PARTIALLY_CONFIRMED": 5,
+    "FALSIFIED": 1,
+    "CONFIRMED": 4
+  },
+  "predictions": [
+    {
+      "id": "R6-P01",
+      "category": "exploratory_mechanistic",
+      "decision_threshold": "On Confirmation seeds across d=16 SSM/GRU/Quantized_LSTM: (1) under Write-Deficit W1N0, Write-Only EF gain (J_E10 - J_E00) >= +0.12 and >= 1.5x Hold-Only EF gain (J_E01 - J_E00); (2) under Pure Hold Disturbance W0N1, 0-bit SR_QAT nonlinear hold (GRU/LSTM E00) beats RN_QAT E00 by >= +0.10 on Binary_Discrete while Hold-Only EF (E01 - E00) benefits Continuous_Scalar more than Binary_Discrete by >= +0.03",
+      "outcome": "PARTIALLY_CONFIRMED",
+      "summary": "W1N0 Write-EF (E10-E00)=+0.2324 vs Hold-EF (E01-E00)=+0.0612; W0N1 Binary gated SR-RN=+0.1405, Hold-EF (Cont - Bin)=-0.1030."
+    },
+    {
+      "id": "R6-P02",
+      "category": "exploratory_mechanistic",
+      "decision_threshold": "Across all 3 shock normalizations (Output-matched, State-matched, Relative-matched) on Confirmation seeds, SR_QAT_GRU achieves >= +0.15 higher quantized post-shock recovery than RN_QAT_GRU AND wrong-attractor flip rate <= 0.50x of RN_QAT_GRU",
+      "outcome": "FALSIFIED",
+      "summary": "GRU 3-control shock recovery gap (SR_QAT - RN_QAT): Output=+0.8575, State=+0.0000, Relative=+0.0425 (min=+0.0000, max wrong-flip ratio=1260.000x)."
+    },
+    {
+      "id": "R6-P03",
+      "category": "exact_identity",
+      "decision_threshold": "max_{|s|<=1, phi, lambda, T} |p_phi^T h_T^{(float64)} - s| <= 1e-13 under disturbance='none'",
+      "outcome": "CONFIRMED",
+      "summary": "Unquantized float64 Iso-Memory max drift across all (phi, lambda, T) = 4.04e-14 <= 1e-13."
+    },
+    {
+      "id": "R6-P04",
+      "category": "exact_identity",
+      "decision_threshold": "0 violations of |p_phi^T (h_t^{(EF)} - h_0)| <= (Delta / 2) * ||p_phi||_1 + 1e-12 across all undisturbed unsaturated rollouts (phi, lambda, Delta, T)",
+      "outcome": "CONFIRMED",
+      "summary": "Exact bound |p^T d_t| <= (Delta/2)||p||_1: 0 violations across all 216 cells (max tightness ratio 0.9999)."
+    },
+    {
+      "id": "R6-P05",
+      "category": "exploratory_mechanistic",
+      "decision_threshold": "Under tangent_direction disturbance at T=128 and Delta=0.05, ratio MSE_tangent(EF) / (T * sigma_w^2) lies in [0.85, 1.25] (EF reduces exogenous tangent Brownian drift by < 15%)",
+      "outcome": "CONFIRMED",
+      "summary": "Tangent disturbance MSE_tangent(EF) / (T * sigma_w^2) = 1.0080 (full exogenous Brownian pass-through)."
+    },
+    {
+      "id": "R6-P06",
+      "category": "exploratory_mechanistic",
+      "decision_threshold": "On oblique Iso-Memory (phi in {22.5, 45 deg}, T=128, Delta=0.05) under normal_direction disturbance: (lambda=0.5 + EF) reduces total 2D state MSE by >= 2.0x vs (lambda=1.0 + EF) AND reduces tangent memory MSE by >= 2.0x vs (lambda=0.5 + RN or SR without EF)",
+      "outcome": "CONFIRMED",
+      "summary": "Oblique normal disturbance: (lambda=0.5+EF) reduces total 2D MSE by 60.01x vs (lambda=1.0+EF) and reduces tangent memory MSE by 20.76x vs (lambda=0.5 + 0-bit RN/SR)."
+    },
+    {
+      "id": "R6-P07",
+      "category": "out_of_family",
+      "decision_threshold": "On undisturbed oblique Iso-Memory hold (phi in {22.5, 45 deg}, lambda=0.5, T=128, Delta in {0.05, 0.10}), External EF achieves >= 3.0x lower mean tangent memory MSE than BOTH Bounded_Directional_Rounding (arXiv:2610.15709) and Low_Discrepancy_Dither (arXiv:2609.39185)",
+      "outcome": "PARTIALLY_CONFIRMED",
+      "summary": "Undisturbed oblique T=128 hold tangent MSE ratio vs External_EF: Bounded_Directional_Rounding (arXiv:2610.15709) = 2.18x, Low_Discrepancy_Dither (arXiv:2609.39185) = 18.88x."
+    },
+    {
+      "id": "R6-P08",
+      "category": "out_of_family",
+      "decision_threshold": "Across 32 new paired confirmation L=8 runs (+ 16 prior = 48 total paired runs), Delta P_precision(fixed_GD) <= -0.08 AND 95% paired bootstrap CI lower bound of precision-rescue interaction I_M for momentum (or sign_memory) is strictly > 0.0",
+      "outcome": "PARTIALLY_CONFIRMED",
+      "summary": "Pooled 48-pair (+32 fresh) L=8 BF16/FP64: fixed_GD DeltaP=-0.1042; momentum I_M=+0.0417 CI95=[-0.1250, +0.2083]; sign_memory I_M=+0.0417 CI95=[-0.1042, +0.1875]."
+    },
+    {
+      "id": "R6-P09",
+      "category": "out_of_family",
+      "decision_threshold": "(1) Exact operator identity residual max ||s_{k+1} - [J_k s_k + (I - J_k) r_k]||_2 <= 1e-13 across quadratic GD and linear recurrence; AND (2) zero-shot EF-benefit sign prediction accuracy >= 0.75 in BOTH directions (VORTEX -> PRISM and PRISM -> VORTEX)",
+      "outcome": "PARTIALLY_CONFIRMED",
+      "summary": "Exact operator identity residual=7.25e-16; zero-shot Operator_Isomorphism transfer VORTEX->PRISM=1.0000 (Naive=0.6667, Probe3=0.7917), PRISM->VORTEX=0.6667 (Naive=0.5833, Probe3=0.4167)."
+    },
+    {
+      "id": "R6-P10",
+      "category": "exploratory_mechanistic",
+      "decision_threshold": "Initial UV vs VU adapter parameter divergence ||phi_UV(0) - phi_VU(0)||_2 > 0.01 decays across Task-C steps {0, 1, 2, 4, 8, 16} such that 90% paired CI of Delta J(16) = J_UV(16) - J_VU(16) lies strictly inside TOST equivalence band (-0.02, +0.02)",
+      "outcome": "PARTIALLY_CONFIRMED",
+      "summary": "HOLONOMY closeout: ||phi_UV(0)-phi_VU(0)||_2=0.0021 -> step 16 0.0021; DeltaJ(16)=+0.00000, CI90=[-0.00090, +0.00090], TOST(eps=0.02) p=0.00e+00 (eq=True)."
+    }
+  ]
+}
