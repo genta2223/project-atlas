@@ -1,0 +1,278 @@
+{
+  "schema_version": "atlas.experiment.v1",
+  "project": "Project ATLAS",
+  "sprint": "Sprint 07 (Pure Discovery)",
+  "track": "discovery_w2",
+  "experiment_id": "sprint07_w2_compensation_crossover",
+  "title": "Sprint 07 W2: Internalization of Error Compensation — Discrete-vs-Continuous Crossover on Minimal Model & d=16 SSM/GRU/LSTM",
+  "timestamp_utc": "2026-12-12T10:15:41+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "CPU (8 parallel workers)",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu"
+  },
+  "precision": "float64 + STE RN-QAT/SR-QAT + uniform grid RN/SR/Error-Feedback across d=16 SSM, GRU, & LSTM",
+  "unifying_proposition": "Future Response Separation (FRS): Even when current observables match O(z_1) = O(z_2), future response distance under finite horizon T and finite budget E separates: D_{T,E}(z_1, z_2) > 0.",
+  "positive_case": {
+    "name": "Discrete_vs_Continuous_Internal_External_Compensation_Crossover_Verified",
+    "description": "Demonstrates exact sign reversal between 0-bit internal restoration and external Error Feedback across memory cardinality in the minimal model and replicates across dimension-matched d=16 SSM, GRU, and LSTM.",
+    "passed": false,
+    "w2a_summary": {
+      "binary_T128_kappa05_acc_gap_Int_minus_EF": 0.4817,
+      "oct8_T128_kappa05_acc_gap_Int_minus_EF": 0.0975,
+      "continuous_T128_kappa05_acc_gap_Int_minus_EF": -0.0121,
+      "continuous_T128_kappa05_mse_ratio_Int_over_EF": 0.6909
+    },
+    "w2b_ef_gain_by_arch_task": {
+      "Switching_SSM": {
+        "Binary_Discrete": 0.30062500000000003,
+        "Continuous_Scalar": 0.13480000000000006
+      },
+      "Nonlinear_GRU": {
+        "Binary_Discrete": 0.25039999999999996,
+        "Continuous_Scalar": 0.290625
+      },
+      "Quantized_LSTM": {
+        "Binary_Discrete": 0.16727500000000006,
+        "Continuous_Scalar": 0.21520000000000003
+      }
+    },
+    "w2b_confirmation_summary": {
+      "Switching_SSM": {
+        "Binary_Discrete": {
+          "0_float64_trained_f64_eval": {
+            "mean_R": 0.7412500000000001,
+            "mean_A": 0.9000000000000001,
+            "mean_J": 0.6525,
+            "mean_C_AR": 0.003185
+          },
+          "1_RN_QAT__RN_None": {
+            "mean_R": 0.13,
+            "mean_A": 0.08125,
+            "mean_J": 0.07625,
+            "mean_C_AR": 0.0389375
+          },
+          "2_RN_QAT__Error_Feedback": {
+            "mean_R": 0.7224999999999999,
+            "mean_A": 0.7849999999999999,
+            "mean_J": 0.605,
+            "mean_C_AR": 0.0235375
+          },
+          "3_SR_QAT__SR_None": {
+            "mean_R": 0.6476999999999999,
+            "mean_A": 0.7616499999999999,
+            "mean_J": 0.509375,
+            "mean_C_AR": 0.0070574999999999995
+          },
+          "4_SR_QAT__Error_Feedback": {
+            "mean_R": 0.8400000000000001,
+            "mean_A": 0.935,
+            "mean_J": 0.81,
+            "mean_C_AR": 0.005325
+          }
+        },
+        "Continuous_Scalar": {
+          "0_float64_trained_f64_eval": {
+            "mean_R": 0.67125,
+            "mean_A": 0.8150000000000001,
+            "mean_J": 0.56875,
+            "mean_C_AR": 0.022449999999999998
+          },
+          "1_RN_QAT__RN_None": {
+            "mean_R": 0.4325,
+            "mean_A": 0.25875,
+            "mean_J": 0.09749999999999999,
+            "mean_C_AR": -0.014329999999999999
+          },
+          "2_RN_QAT__Error_Feedback": {
+            "mean_R": 0.4825,
+            "mean_A": 0.595,
+            "mean_J": 0.29500000000000004,
+            "mean_C_AR": 0.01548
+          },
+          "3_SR_QAT__SR_None": {
+            "mean_R": 0.4148,
+            "mean_A": 0.54585,
+            "mean_J": 0.2302,
+            "mean_C_AR": 0.00549
+          },
+          "4_SR_QAT__Error_Feedback": {
+            "mean_R": 0.495,
+            "mean_A": 0.735,
+            "mean_J": 0.36500000000000005,
+            "mean_C_AR": 0.009267500000000001
+          }
+        }
+      },
+      "Nonlinear_GRU": {
+        "Binary_Discrete": {
+          "0_float64_trained_f64_eval": {
+            "mean_R": 1.0,
+            "mean_A": 0.9975,
+            "mean_J": 0.9975,
+            "mean_C_AR": 0.0
+          },
+          "1_RN_QAT__RN_None": {
+            "mean_R": 0.25,
+            "mean_A": 0.0225,
+            "mean_J": 0.0,
+            "mean_C_AR": -0.0001125
+          },
+          "2_RN_QAT__Error_Feedback": {
+            "mean_R": 0.0875,
+            "mean_A": 0.23625000000000002,
+            "mean_J": 0.0,
+            "mean_C_AR": -0.0202175
+          },
+          "3_SR_QAT__SR_None": {
+            "mean_R": 0.936275,
+            "mean_A": 0.78125,
+            "mean_J": 0.7371,
+            "mean_C_AR": 0.00548
+          },
+          "4_SR_QAT__Error_Feedback": {
+            "mean_R": 0.99625,
+            "mean_A": 0.99125,
+            "mean_J": 0.9874999999999999,
+            "mean_C_AR": -2e-05
+          }
+        },
+        "Continuous_Scalar": {
+          "0_float64_trained_f64_eval": {
+            "mean_R": 0.96875,
+            "mean_A": 0.87625,
+            "mean_J": 0.8487499999999999,
+            "mean_C_AR": 0.0007700000000000002
+          },
+          "1_RN_QAT__RN_None": {
+            "mean_R": 0.51125,
+            "mean_A": 0.22,
+            "mean_J": 0.09624999999999999,
+            "mean_C_AR": -0.0171125
+          },
+          "2_RN_QAT__Error_Feedback": {
+            "mean_R": 0.19624999999999998,
+            "mean_A": 0.275,
+            "mean_J": 0.0475,
+            "mean_C_AR": 0.00035749999999999975
+          },
+          "3_SR_QAT__SR_None": {
+            "mean_R": 0.5000249999999999,
+            "mean_A": 0.457075,
+            "mean_J": 0.223125,
+            "mean_C_AR": -0.005155
+          },
+          "4_SR_QAT__Error_Feedback": {
+            "mean_R": 0.7575000000000001,
+            "mean_A": 0.6675,
+            "mean_J": 0.51375,
+            "mean_C_AR": 0.0107125
+          }
+        }
+      },
+      "Quantized_LSTM": {
+        "Binary_Discrete": {
+          "0_float64_trained_f64_eval": {
+            "mean_R": 0.8374999999999999,
+            "mean_A": 0.9575,
+            "mean_J": 0.82,
+            "mean_C_AR": 0.016569999999999998
+          },
+          "1_RN_QAT__RN_None": {
+            "mean_R": 0.33374999999999994,
+            "mean_A": 0.19,
+            "mean_J": 0.053750000000000006,
+            "mean_C_AR": -0.0156625
+          },
+          "2_RN_QAT__Error_Feedback": {
+            "mean_R": 0.8849999999999999,
+            "mean_A": 0.7725,
+            "mean_J": 0.6699999999999999,
+            "mean_C_AR": -0.0086
+          },
+          "3_SR_QAT__SR_None": {
+            "mean_R": 0.8727,
+            "mean_A": 0.7808250000000001,
+            "mean_J": 0.695225,
+            "mean_C_AR": 0.01057
+          },
+          "4_SR_QAT__Error_Feedback": {
+            "mean_R": 0.915,
+            "mean_A": 0.92375,
+            "mean_J": 0.8625,
+            "mean_C_AR": 0.00151
+          }
+        },
+        "Continuous_Scalar": {
+          "0_float64_trained_f64_eval": {
+            "mean_R": 0.79125,
+            "mean_A": 0.8275,
+            "mean_J": 0.665,
+            "mean_C_AR": 0.004065000000000001
+          },
+          "1_RN_QAT__RN_None": {
+            "mean_R": 0.3375,
+            "mean_A": 0.23125,
+            "mean_J": 0.06875,
+            "mean_C_AR": -0.0105325
+          },
+          "2_RN_QAT__Error_Feedback": {
+            "mean_R": 0.365,
+            "mean_A": 0.38,
+            "mean_J": 0.12875,
+            "mean_C_AR": -0.0072325
+          },
+          "3_SR_QAT__SR_None": {
+            "mean_R": 0.41915,
+            "mean_A": 0.4071,
+            "mean_J": 0.17605,
+            "mean_C_AR": 0.0052975
+          },
+          "4_SR_QAT__Error_Feedback": {
+            "mean_R": 0.62125,
+            "mean_A": 0.63625,
+            "mean_J": 0.39125000000000004,
+            "mean_C_AR": -0.011062500000000001
+          }
+        }
+      }
+    },
+    "anomalies_logged": [
+      "ANOM-S07-W2-01"
+    ]
+  },
+  "negative_controls": [
+    {
+      "name": "exact_2x2_contingency_table_conservation_and_kappa0_neutrality",
+      "description": "Every 2x2 contingency table satisfies n11+n10+n01+n00 == 200 (<1e-9), and kappa=0 minimal model has zero nonlinear drift.",
+      "passed": false,
+      "max_sum_discrepancy": 0.010000000000047748
+    }
+  ],
+  "metrics": {
+    "workers_used": 8,
+    "w2a_binary_T128_Int_minus_EF_acc": 0.4817,
+    "w2a_oct8_T128_Int_minus_EF_acc": 0.0975,
+    "w2a_continuous_T128_Int_minus_EF_acc": -0.0121,
+    "w2a_continuous_T128_mse_ratio_Int_over_EF": 0.6909,
+    "d16_ssm_binary_0bit_best_J": 0.5094,
+    "d16_gru_binary_0bit_SRQAT_J": 0.7371,
+    "d16_lstm_binary_0bit_SRQAT_J": 0.6952,
+    "d16_lstm_cont_RNQAT_RN_J": 0.0688,
+    "d16_lstm_cont_SRQAT_SR_J": 0.1761,
+    "d16_lstm_cont_SRQAT_EF_J": 0.3913,
+    "mean_EF_gain_binary_3arch": 0.2394,
+    "mean_EF_gain_continuous_3arch": 0.2135,
+    "EF_gain_continuous_minus_binary": -0.0259,
+    "max_abs_contingency_C_AR": 0.1562,
+    "runtime_sec": 138.484
+  },
+  "verdict": "FAIL",
+  "go_nogo": "DISCOVERY_LOCKED",
+  "notes": [
+    "Quantized_LSTM uses d_cell=8 + d_hidden=8 = 16 total quantized scalars per step to match d=16 SSM and GRU.",
+    "Records exact 2x2 trial contingency counts (n11, n10, n01, n00) and within-trial covariance C_AR = J - A*R."
+  ]
+}

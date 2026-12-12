@@ -1,0 +1,332 @@
+{
+  "schema_version": "atlas.experiment.v1",
+  "project": "Project ATLAS",
+  "sprint": "Sprint 07 (Pure Discovery)",
+  "track": "discovery_w1",
+  "experiment_id": "sprint07_w1_causal_restoration",
+  "title": "Sprint 07 W1: Causal State-Perturbation Restoration, Margin Control, Jacobian Intervention, & SSM SR Growth",
+  "timestamp_utc": "2026-12-12T10:13:16+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "CPU (8 parallel workers)",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu"
+  },
+  "precision": "float64 + STE RN-QAT/SR-QAT + exact analytical GRU/SSM Jacobians",
+  "unifying_proposition": "Future Response Separation (FRS): Even when current observables match O(z_1) = O(z_2), future response distance under finite horizon T and finite budget E separates: D_{T,E}(z_1, z_2) > 0.",
+  "positive_case": {
+    "name": "Controlled_Perturbation_ReadoutMargin_Causal_Jacobian_And_SSM_Growth_Verification",
+    "description": "Causally verifies internal state/output contraction in SR-QAT GRU under margin-equalized shocks and Jacobian neutralization, and characterizes sub-linear Lyapunov saturation of SR error in learned SSMs.",
+    "passed": true,
+    "confirmation_by_model": {
+      "RN_QAT_Nonlinear_GRU": {
+        "mean_o16_over_o0_readout_eps05_10": 0.4115606864070623,
+        "mean_d16_over_d0_state_eps05_10": 0.5887075168530067,
+        "mean_readout_c0_norm": 1.6082215558470936,
+        "mean_margin_shock_f64_recovery_acc": 0.40750000000000003,
+        "mean_margin_shock_sr_recovery_acc": 0.28718750000000004,
+        "mean_jacobian_readout_dir_gain": 0.9801024661839444,
+        "mean_causal_acc_intact_nonlinear": 0.2875,
+        "mean_causal_acc_intact_jacobian": 0.29000000000000004,
+        "mean_causal_acc_neutralized_jacobian": 0.25749999999999995,
+        "mean_causal_drop_from_neutralizing": 0.0325
+      },
+      "SR_QAT_Nonlinear_GRU": {
+        "mean_o16_over_o0_readout_eps05_10": 0.25276247736654966,
+        "mean_d16_over_d0_state_eps05_10": 0.4009539699329484,
+        "mean_readout_c0_norm": 1.2428873468736719,
+        "mean_margin_shock_f64_recovery_acc": 1.0,
+        "mean_margin_shock_sr_recovery_acc": 0.785625,
+        "mean_jacobian_readout_dir_gain": 0.8612686286326529,
+        "mean_causal_acc_intact_nonlinear": 0.8250000000000002,
+        "mean_causal_acc_intact_jacobian": 0.825,
+        "mean_causal_acc_neutralized_jacobian": 0.715,
+        "mean_causal_drop_from_neutralizing": 0.11000000000000001
+      },
+      "float64_Nonlinear_GRU": {
+        "mean_o16_over_o0_readout_eps05_10": 0.55708447114175,
+        "mean_d16_over_d0_state_eps05_10": 0.6520376542563314,
+        "mean_readout_c0_norm": 1.8665199289269903,
+        "mean_margin_shock_f64_recovery_acc": 0.9525,
+        "mean_margin_shock_sr_recovery_acc": 0.478125,
+        "mean_jacobian_readout_dir_gain": 0.9471680836958521,
+        "mean_causal_acc_intact_nonlinear": 0.5075000000000001,
+        "mean_causal_acc_intact_jacobian": 0.5075000000000001,
+        "mean_causal_acc_neutralized_jacobian": 0.485,
+        "mean_causal_drop_from_neutralizing": 0.02250000000000001
+      },
+      "RN_QAT_Switching_SSM": {
+        "mean_o16_over_o0_readout_eps05_10": 0.09715971340941634,
+        "mean_d16_over_d0_state_eps05_10": 0.6210115729516632,
+        "mean_readout_c0_norm": 0.9300208659216935,
+        "mean_margin_shock_f64_recovery_acc": 1.0,
+        "mean_margin_shock_sr_recovery_acc": 0.846875,
+        "mean_jacobian_readout_dir_gain": 0.862487472035701,
+        "mean_causal_acc_intact_nonlinear": 0.9325000000000001,
+        "mean_causal_acc_intact_jacobian": 0.9325000000000001,
+        "mean_causal_acc_neutralized_jacobian": 0.5775,
+        "mean_causal_drop_from_neutralizing": 0.355
+      },
+      "SR_QAT_Switching_SSM": {
+        "mean_o16_over_o0_readout_eps05_10": 0.07890047131646229,
+        "mean_d16_over_d0_state_eps05_10": 0.5049441225971489,
+        "mean_readout_c0_norm": 0.8988850087573816,
+        "mean_margin_shock_f64_recovery_acc": 1.0,
+        "mean_margin_shock_sr_recovery_acc": 0.9021875000000001,
+        "mean_jacobian_readout_dir_gain": 0.8807201169105564,
+        "mean_causal_acc_intact_nonlinear": 0.9899999999999999,
+        "mean_causal_acc_intact_jacobian": 0.9899999999999999,
+        "mean_causal_acc_neutralized_jacobian": 0.8325000000000001,
+        "mean_causal_drop_from_neutralizing": 0.15750000000000003
+      },
+      "float64_Switching_SSM": {
+        "mean_o16_over_o0_readout_eps05_10": 0.38214065463791924,
+        "mean_d16_over_d0_state_eps05_10": 0.5994953662711855,
+        "mean_readout_c0_norm": 1.1245991686421268,
+        "mean_margin_shock_f64_recovery_acc": 0.9574999999999999,
+        "mean_margin_shock_sr_recovery_acc": 0.6071875,
+        "mean_jacobian_readout_dir_gain": 0.949676522612583,
+        "mean_causal_acc_intact_nonlinear": 0.7100000000000002,
+        "mean_causal_acc_intact_jacobian": 0.7100000000000002,
+        "mean_causal_acc_neutralized_jacobian": 0.6350000000000001,
+        "mean_causal_drop_from_neutralizing": 0.07500000000000001
+      }
+    },
+    "ssm_growth_summary": {
+      "mean_loglog_alpha_16_128": 0.7500832492105823,
+      "mean_loglog_alpha_32_128": 0.6800288686272828,
+      "rows": [
+        {
+          "qat_mode": "RN_QAT",
+          "seed": 5,
+          "split": "confirmation",
+          "rho_A0": 1.0047161562660747,
+          "mse_T16": 0.1166722728153754,
+          "mse_T32": 0.22149701968062918,
+          "mse_T64": 0.4724452319359252,
+          "mse_T128": 1.2964587493346587,
+          "loglog_slope_alpha_16_128": 1.1514987767521812,
+          "loglog_slope_alpha_32_128": 1.2746085556280322,
+          "lyapunov_trace_ceiling_Delta2_over_6": -1.0
+        },
+        {
+          "qat_mode": "RN_QAT",
+          "seed": 6,
+          "split": "confirmation",
+          "rho_A0": 0.9928795439110876,
+          "mse_T16": 0.14061081316861282,
+          "mse_T32": 0.29956328997231363,
+          "mse_T64": 0.5725860813953229,
+          "mse_T128": 0.75043854396695,
+          "loglog_slope_alpha_16_128": 0.8182710918125238,
+          "loglog_slope_alpha_32_128": 0.6624365449985486,
+          "lyapunov_trace_ceiling_Delta2_over_6": 1.5404818095320154
+        },
+        {
+          "qat_mode": "RN_QAT",
+          "seed": 7,
+          "split": "confirmation",
+          "rho_A0": 0.9843499601448495,
+          "mse_T16": 0.11828401244290625,
+          "mse_T32": 0.21060881703003786,
+          "mse_T64": 0.27301965173273274,
+          "mse_T128": 0.31026657213588643,
+          "loglog_slope_alpha_16_128": 0.4548198509018292,
+          "loglog_slope_alpha_32_128": 0.27947121757610277,
+          "lyapunov_trace_ceiling_Delta2_over_6": 0.5942563808307464
+        },
+        {
+          "qat_mode": "RN_QAT",
+          "seed": 8,
+          "split": "confirmation",
+          "rho_A0": 0.9846111235438672,
+          "mse_T16": 0.1492367246196227,
+          "mse_T32": 0.289086048367872,
+          "mse_T64": 0.4266894416576261,
+          "mse_T128": 0.5645535870573718,
+          "loglog_slope_alpha_16_128": 0.6320211202971487,
+          "loglog_slope_alpha_32_128": 0.4828057714147154,
+          "lyapunov_trace_ceiling_Delta2_over_6": 1.1956140114146743
+        },
+        {
+          "qat_mode": "RN_QAT",
+          "seed": 9,
+          "split": "confirmation",
+          "rho_A0": 1.0136490493396664,
+          "mse_T16": 0.1553389227472107,
+          "mse_T32": 0.40681108876916816,
+          "mse_T64": 0.7921918334342858,
+          "mse_T128": 7.603835327620585,
+          "loglog_slope_alpha_16_128": 1.7801198876254984,
+          "loglog_slope_alpha_32_128": 2.1121481895498477,
+          "lyapunov_trace_ceiling_Delta2_over_6": -1.0
+        },
+        {
+          "qat_mode": "SR_QAT",
+          "seed": 5,
+          "split": "confirmation",
+          "rho_A0": 0.9998371544787371,
+          "mse_T16": 0.11936857984673067,
+          "mse_T32": 0.21695441749897224,
+          "mse_T64": 0.30156742095812794,
+          "mse_T128": 0.45855248059291864,
+          "loglog_slope_alpha_16_128": 0.6300079766923532,
+          "loglog_slope_alpha_32_128": 0.5398474478135707,
+          "lyapunov_trace_ceiling_Delta2_over_6": -1.0
+        },
+        {
+          "qat_mode": "SR_QAT",
+          "seed": 6,
+          "split": "confirmation",
+          "rho_A0": 0.9848912930381124,
+          "mse_T16": 0.1308527193548965,
+          "mse_T32": 0.23459650252234385,
+          "mse_T64": 0.3314594905225987,
+          "mse_T128": 0.3646139497777712,
+          "loglog_slope_alpha_16_128": 0.49339286124957843,
+          "loglog_slope_alpha_32_128": 0.3180941267092259,
+          "lyapunov_trace_ceiling_Delta2_over_6": 0.6914700731253316
+        },
+        {
+          "qat_mode": "SR_QAT",
+          "seed": 7,
+          "split": "confirmation",
+          "rho_A0": 0.9843226165494976,
+          "mse_T16": 0.1127975280220952,
+          "mse_T32": 0.1944654475145146,
+          "mse_T64": 0.2832138115039698,
+          "mse_T128": 0.29581608919791247,
+          "loglog_slope_alpha_16_128": 0.4715272993466791,
+          "loglog_slope_alpha_32_128": 0.3025933403288507,
+          "lyapunov_trace_ceiling_Delta2_over_6": 0.5487015628853148
+        },
+        {
+          "qat_mode": "SR_QAT",
+          "seed": 8,
+          "split": "confirmation",
+          "rho_A0": 0.9711721956132344,
+          "mse_T16": 0.11574043110327206,
+          "mse_T32": 0.19696149203200233,
+          "mse_T64": 0.24884413962270455,
+          "mse_T128": 0.3041097094559425,
+          "loglog_slope_alpha_16_128": 0.4518425683090807,
+          "loglog_slope_alpha_32_128": 0.31333914148480857,
+          "lyapunov_trace_ceiling_Delta2_over_6": 0.5433412507075404
+        },
+        {
+          "qat_mode": "SR_QAT",
+          "seed": 9,
+          "split": "confirmation",
+          "rho_A0": 0.9808384505479394,
+          "mse_T16": 0.12845786776375387,
+          "mse_T32": 0.23689413932374623,
+          "mse_T64": 0.3199210061124899,
+          "mse_T128": 0.400450049760589,
+          "loglog_slope_alpha_16_128": 0.5354454348278666,
+          "loglog_slope_alpha_32_128": 0.37868989583045126,
+          "lyapunov_trace_ceiling_Delta2_over_6": 0.6962246223329486
+        },
+        {
+          "qat_mode": "float64",
+          "seed": 5,
+          "split": "confirmation",
+          "rho_A0": 0.994346996854128,
+          "mse_T16": 0.08745070463874785,
+          "mse_T32": 0.18096604625877932,
+          "mse_T64": 0.32912877563494286,
+          "mse_T128": 0.4449642672647858,
+          "loglog_slope_alpha_16_128": 0.7904375844033638,
+          "loglog_slope_alpha_32_128": 0.6489852241740468,
+          "lyapunov_trace_ceiling_Delta2_over_6": 1.1460997087334959
+        },
+        {
+          "qat_mode": "float64",
+          "seed": 6,
+          "split": "confirmation",
+          "rho_A0": 1.0019953281201748,
+          "mse_T16": 0.10132221375459147,
+          "mse_T32": 0.16082536485185533,
+          "mse_T64": 0.2573362641899103,
+          "mse_T128": 0.39978860301982155,
+          "loglog_slope_alpha_16_128": 0.6619020341070776,
+          "loglog_slope_alpha_32_128": 0.656871191699555,
+          "lyapunov_trace_ceiling_Delta2_over_6": -1.0
+        },
+        {
+          "qat_mode": "float64",
+          "seed": 7,
+          "split": "confirmation",
+          "rho_A0": 0.9776175462007416,
+          "mse_T16": 0.09046677271650985,
+          "mse_T32": 0.1497633885328302,
+          "mse_T64": 0.2260806004774045,
+          "mse_T128": 0.2572608171400982,
+          "loglog_slope_alpha_16_128": 0.5117467705997639,
+          "loglog_slope_alpha_32_128": 0.3902733786164064,
+          "lyapunov_trace_ceiling_Delta2_over_6": 0.6367980017457295
+        },
+        {
+          "qat_mode": "float64",
+          "seed": 8,
+          "split": "confirmation",
+          "rho_A0": 1.008536826425301,
+          "mse_T16": 0.11817768627210741,
+          "mse_T32": 0.2036728920804718,
+          "mse_T64": 0.33136526585128845,
+          "mse_T128": 0.907077610818284,
+          "loglog_slope_alpha_16_128": 0.9522973417291914,
+          "loglog_slope_alpha_32_128": 1.077486008988443,
+          "lyapunov_trace_ceiling_Delta2_over_6": -1.0
+        },
+        {
+          "qat_mode": "float64",
+          "seed": 9,
+          "split": "confirmation",
+          "rho_A0": 0.9896472140428166,
+          "mse_T16": 0.08169315744552036,
+          "mse_T32": 0.19531277817499962,
+          "mse_T64": 0.3424212409487425,
+          "mse_T128": 0.562304786911209,
+          "loglog_slope_alpha_16_128": 0.9159181395045973,
+          "loglog_slope_alpha_32_128": 0.762782994596638,
+          "lyapunov_trace_ceiling_Delta2_over_6": 1.2351683009791081
+        }
+      ]
+    },
+    "anomalies_logged": [
+      "ANOM-S07-W1-01"
+    ]
+  },
+  "negative_controls": [
+    {
+      "name": "local_jacobian_linearization_matches_intact_nonlinear_perturbation_survival",
+      "description": "Along fixed reference trajectory h_t, intact local Jacobian rollout closely tracks intact nonlinear survival on SR_QAT_GRU (|diff| <= 0.12).",
+      "passed": true,
+      "discrepancy": 2.220446049250313e-16
+    }
+  ],
+  "metrics": {
+    "workers_used": 8,
+    "sr_gru_o16_over_o0": 0.2528,
+    "rn_gru_o16_over_o0": 0.4116,
+    "sr_ssm_o16_over_o0": 0.0789,
+    "sr_gru_margin_shock_sr_recovery": 0.7856,
+    "rn_gru_margin_shock_sr_recovery": 0.2872,
+    "sr_gru_margin_shock_f64_recovery": 1.0,
+    "rn_gru_margin_shock_f64_recovery": 0.4075,
+    "sr_gru_causal_intact_jac_acc": 0.825,
+    "sr_gru_causal_neutralized_jac_acc": 0.715,
+    "sr_gru_causal_neutralization_drop": 0.11,
+    "ssm_sr_loglog_alpha_16_128": 0.7501,
+    "ssm_sr_loglog_alpha_32_128": 0.68,
+    "runtime_sec": 66.524
+  },
+  "verdict": "PASS",
+  "go_nogo": "DISCOVERY_LOCKED",
+  "notes": [
+    "Margin shock injects identical output-space displacement |c_0 * delta_h| == 0.24 (> 0.18 tolerance) across all models.",
+    "Jacobian intervention neutralizes contracting singular values (< 0.985) along the exact unperturbed reference trajectory h_t.",
+    "Executed via ProcessPoolExecutor with torch.set_num_threads(1) and deterministic per-seed RNGs."
+  ]
+}

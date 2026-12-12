@@ -1,0 +1,321 @@
+{
+  "schema_version": "atlas.experiment.v1",
+  "project": "Project ATLAS",
+  "sprint": "Sprint 07 (Pure Discovery)",
+  "track": "discovery_w3",
+  "experiment_id": "sprint07_w3_parameter_state_history_integration",
+  "title": "Sprint 07 W3: Online Rank-2 Gradient×State×History Integration, 7-Way 1-Bit Ablation, & 5x2 BF16/FP64 Factorial",
+  "timestamp_utc": "2026-12-12T10:16:36+00:00",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "CPU (8 parallel workers)",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu"
+  },
+  "precision": "float64 + quantized online rank-2 adapter + strict layerwise IEEE bfloat16 vs matched float64",
+  "unifying_proposition": "Future Response Separation (FRS): Even when current observables match O(z_1) = O(z_2), future response distance under finite horizon T and finite budget E separates: D_{T,E}(z_1, z_2) > 0.",
+  "positive_case": {
+    "name": "ThreeTrack_Online_Adapter_Integration_7Way_1Bit_Ablation_And_5x2_Factorial_BF16",
+    "description": "Integrates online rank-2 adapter gradient updates with live quantized hidden-state retention and UV/VU history order, verifies 7-way 1-bit causal persistence, and de-confounds 5x2 Optimizer x BF16/FP64 precision interactions.",
+    "passed": true,
+    "w3a_2x2x2_summary": {
+      "Switching_SSM": {
+        "cells": {
+          "P0_V0_VU": {
+            "mean_R": 0.2264,
+            "mean_A": 0.232,
+            "mean_J": 0.0542,
+            "mean_C_AR": 0.00419
+          },
+          "P0_V0_UV": {
+            "mean_R": 0.2264,
+            "mean_A": 0.232,
+            "mean_J": 0.0542,
+            "mean_C_AR": 0.00419
+          },
+          "P0_V1_VU": {
+            "mean_R": 0.2681,
+            "mean_A": 0.232,
+            "mean_J": 0.0708,
+            "mean_C_AR": 0.0074
+          },
+          "P0_V1_UV": {
+            "mean_R": 0.2667,
+            "mean_A": 0.232,
+            "mean_J": 0.0708,
+            "mean_C_AR": 0.00771
+          },
+          "P1_V0_VU": {
+            "mean_R": 0.2264,
+            "mean_A": 0.232,
+            "mean_J": 0.0542,
+            "mean_C_AR": 0.00419
+          },
+          "P1_V0_UV": {
+            "mean_R": 0.2264,
+            "mean_A": 0.232,
+            "mean_J": 0.0542,
+            "mean_C_AR": 0.00419
+          },
+          "P1_V1_VU": {
+            "mean_R": 0.2514,
+            "mean_A": 0.232,
+            "mean_J": 0.0667,
+            "mean_C_AR": 0.00763
+          },
+          "P1_V1_UV": {
+            "mean_R": 0.257,
+            "mean_A": 0.232,
+            "mean_J": 0.0667,
+            "mean_C_AR": 0.00643
+          }
+        },
+        "quantized_order_gap_P1_V1_UV_minus_VU": 0.0,
+        "unquantized_order_gap_P0_V0_UV_minus_VU": 0.0,
+        "three_way_interaction_I_PVH": -0.0
+      },
+      "Nonlinear_GRU": {
+        "cells": {
+          "P0_V0_VU": {
+            "mean_R": 0.1861,
+            "mean_A": 0.2014,
+            "mean_J": 0.0347,
+            "mean_C_AR": 0.0002
+          },
+          "P0_V0_UV": {
+            "mean_R": 0.1861,
+            "mean_A": 0.2014,
+            "mean_J": 0.0347,
+            "mean_C_AR": 0.0002
+          },
+          "P0_V1_VU": {
+            "mean_R": 0.6639,
+            "mean_A": 0.2014,
+            "mean_J": 0.1375,
+            "mean_C_AR": 0.00519
+          },
+          "P0_V1_UV": {
+            "mean_R": 0.6708,
+            "mean_A": 0.2014,
+            "mean_J": 0.1389,
+            "mean_C_AR": 0.00511
+          },
+          "P1_V0_VU": {
+            "mean_R": 0.1861,
+            "mean_A": 0.2014,
+            "mean_J": 0.0347,
+            "mean_C_AR": 0.0002
+          },
+          "P1_V0_UV": {
+            "mean_R": 0.1861,
+            "mean_A": 0.2014,
+            "mean_J": 0.0347,
+            "mean_C_AR": 0.0002
+          },
+          "P1_V1_VU": {
+            "mean_R": 0.6709,
+            "mean_A": 0.2014,
+            "mean_J": 0.1375,
+            "mean_C_AR": 0.00338
+          },
+          "P1_V1_UV": {
+            "mean_R": 0.6722,
+            "mean_A": 0.2014,
+            "mean_J": 0.1375,
+            "mean_C_AR": 0.00319
+          }
+        },
+        "quantized_order_gap_P1_V1_UV_minus_VU": 0.0,
+        "unquantized_order_gap_P0_V0_UV_minus_VU": 0.0,
+        "three_way_interaction_I_PVH": -0.0014
+      }
+    },
+    "w3b_7way_ablation": {
+      "rows": [
+        {
+          "control_mode": "1_actual_history_bit",
+          "P_H1_adaptation": 0.7675,
+          "P_H2_retention": 1.0,
+          "equiprobable_mean": 0.8838,
+          "minimax_worst_history": 0.7675,
+          "equiprob_ci95_lo": 0.8595,
+          "equiprob_ci95_hi": 0.9051
+        },
+        {
+          "control_mode": "2_constant_0",
+          "P_H1_adaptation": 0.0,
+          "P_H2_retention": 1.0,
+          "equiprobable_mean": 0.5,
+          "minimax_worst_history": 0.0,
+          "equiprob_ci95_lo": 0.4648,
+          "equiprob_ci95_hi": 0.5352
+        },
+        {
+          "control_mode": "3_constant_1",
+          "P_H1_adaptation": 0.7675,
+          "P_H2_retention": 0.1825,
+          "equiprobable_mean": 0.475,
+          "minimax_worst_history": 0.1825,
+          "equiprob_ci95_lo": 0.4399,
+          "equiprob_ci95_hi": 0.5103
+        },
+        {
+          "control_mode": "4_independent_random_bit",
+          "P_H1_adaptation": 0.075,
+          "P_H2_retention": 0.255,
+          "equiprobable_mean": 0.165,
+          "minimax_worst_history": 0.075,
+          "equiprob_ci95_lo": 0.1399,
+          "equiprob_ci95_hi": 0.1926
+        },
+        {
+          "control_mode": "5_shuffled_history_bit",
+          "P_H1_adaptation": 0.3575,
+          "P_H2_retention": 0.5775,
+          "equiprobable_mean": 0.4675,
+          "minimax_worst_history": 0.3575,
+          "equiprob_ci95_lo": 0.4325,
+          "equiprob_ci95_hi": 0.5028
+        },
+        {
+          "control_mode": "6_reset_every_step",
+          "P_H1_adaptation": 0.0825,
+          "P_H2_retention": 0.255,
+          "equiprobable_mean": 0.1688,
+          "minimax_worst_history": 0.0825,
+          "equiprob_ci95_lo": 0.1434,
+          "equiprob_ci95_hi": 0.1965
+        },
+        {
+          "control_mode": "7_oracle_bit",
+          "P_H1_adaptation": 0.725,
+          "P_H2_retention": 1.0,
+          "equiprobable_mean": 0.8625,
+          "minimax_worst_history": 0.725,
+          "equiprob_ci95_lo": 0.8367,
+          "equiprob_ci95_hi": 0.8856
+        }
+      ],
+      "actual_history_minimax": 0.7675,
+      "best_non_history_minimax": 0.3575,
+      "gain_over_random_shuffled_const": 0.41,
+      "reset_every_step_minimax": 0.0825,
+      "gain_over_reset_every_step": 0.685,
+      "diff_vs_oracle_bit": 0.0425
+    },
+    "w3c_5x2_factorial": {
+      "fixed_GD": {
+        "bf16_bits_per_param": 0.0,
+        "bf16_total_auxiliary_bits": 0,
+        "P_FP64_durable": 0.3125,
+        "P_BF16_durable": 0.1875,
+        "Delta_P_precision_BF16_minus_FP64": -0.125,
+        "rel_reduction_FP64": 0.5077,
+        "rel_reduction_BF16": 0.3295,
+        "Delta_rel_reduction_BF16_minus_FP64": -0.1782,
+        "interaction_I_M_durable": 0.0,
+        "interaction_I_M_rel_reduction": 0.0
+      },
+      "normalized_GD": {
+        "bf16_bits_per_param": 0.0,
+        "bf16_total_auxiliary_bits": 0,
+        "P_FP64_durable": 0.3125,
+        "P_BF16_durable": 0.25,
+        "Delta_P_precision_BF16_minus_FP64": -0.0625,
+        "rel_reduction_FP64": 0.495,
+        "rel_reduction_BF16": 0.3781,
+        "Delta_rel_reduction_BF16_minus_FP64": -0.117,
+        "interaction_I_M_durable": 0.0625,
+        "interaction_I_M_rel_reduction": 0.0612
+      },
+      "sign_memory": {
+        "bf16_bits_per_param": 1.0,
+        "bf16_total_auxiliary_bits": 6657,
+        "P_FP64_durable": 0.5625,
+        "P_BF16_durable": 0.5,
+        "Delta_P_precision_BF16_minus_FP64": -0.0625,
+        "rel_reduction_FP64": 0.6483,
+        "rel_reduction_BF16": 0.5838,
+        "Delta_rel_reduction_BF16_minus_FP64": -0.0645,
+        "interaction_I_M_durable": 0.0625,
+        "interaction_I_M_rel_reduction": 0.1137
+      },
+      "momentum": {
+        "bf16_bits_per_param": 16.0,
+        "bf16_total_auxiliary_bits": 106512,
+        "P_FP64_durable": 0.625,
+        "P_BF16_durable": 0.625,
+        "Delta_P_precision_BF16_minus_FP64": 0.0,
+        "rel_reduction_FP64": 0.7286,
+        "rel_reduction_BF16": 0.6286,
+        "Delta_rel_reduction_BF16_minus_FP64": -0.1,
+        "interaction_I_M_durable": 0.125,
+        "interaction_I_M_rel_reduction": 0.0782
+      },
+      "Adam": {
+        "bf16_bits_per_param": 32.0,
+        "bf16_total_auxiliary_bits": 213024,
+        "P_FP64_durable": 1.0,
+        "P_BF16_durable": 0.9375,
+        "Delta_P_precision_BF16_minus_FP64": -0.0625,
+        "rel_reduction_FP64": 0.9983,
+        "rel_reduction_BF16": 0.9878,
+        "Delta_rel_reduction_BF16_minus_FP64": -0.0105,
+        "interaction_I_M_durable": 0.0625,
+        "interaction_I_M_rel_reduction": 0.1677
+      }
+    },
+    "anomalies_logged": [
+      "ANOM-S07-W3-01"
+    ]
+  },
+  "negative_controls": [
+    {
+      "name": "zero_gradient_control_confirms_task_c_requires_actual_parameter_updates",
+      "description": "When Task-C adapter gradient updates are disabled (eta_c = 0), Task-C adaptation A stays low (<= 0.35), confirming genuine parameter learning is required.",
+      "passed": true,
+      "frozen_adapter_mean_A": 0.2167
+    },
+    {
+      "name": "shuffled_history_bit_obeys_half_memoryless_ceiling",
+      "description": "Permuting the exact 50/50 history bits across trials destroys mutual information and collapses minimax success <= 0.50.",
+      "passed": true,
+      "best_non_history_minimax": 0.3575
+    }
+  ],
+  "metrics": {
+    "workers_used": 8,
+    "w3a_max_quantized_UV_vs_VU_order_gap_J": 0.0,
+    "w3a_max_abs_3way_interaction_I_PVH": 0.0014,
+    "w3a_frozen_adapter_control_A": 0.2167,
+    "w3b_actual_1bit_minimax": 0.7675,
+    "w3b_best_random_shuffled_const_minimax": 0.3575,
+    "w3b_gain_over_random_shuffled": 0.41,
+    "w3b_reset_every_step_minimax": 0.0825,
+    "w3b_gain_over_reset_every_step": 0.685,
+    "w3b_diff_vs_oracle_bit": 0.0425,
+    "w3c_fixed_GD_FP64_durable": 0.3125,
+    "w3c_fixed_GD_BF16_durable": 0.1875,
+    "w3c_fixed_GD_DeltaP_precision": -0.125,
+    "w3c_norm_GD_DeltaP_precision": -0.0625,
+    "w3c_sign1bit_FP64_durable": 0.5625,
+    "w3c_sign1bit_BF16_durable": 0.5,
+    "w3c_sign1bit_DeltaP_precision": -0.0625,
+    "w3c_sign1bit_interaction_I_M": 0.0625,
+    "w3c_momentum_DeltaP_precision": 0.0,
+    "w3c_momentum_interaction_I_M": 0.125,
+    "w3c_Adam_FP64_durable": 1.0,
+    "w3c_Adam_BF16_durable": 0.9375,
+    "w3c_Adam_DeltaP_precision": -0.0625,
+    "w3c_Adam_interaction_I_M": 0.0625,
+    "w3c_max_persistent_interaction_I_M": 0.125,
+    "runtime_sec": 50.504
+  },
+  "verdict": "PASS",
+  "go_nogo": "DISCOVERY_LOCKED",
+  "notes": [
+    "W3-A runs actual online gradient-descent parameter updates on a rank-2 adapter while stepping live quantized hidden state h_t.",
+    "W3-C runs all 5 optimizers in BOTH FP64 and strict BF16 on identical initial weights to remove optimizer confounding."
+  ]
+}

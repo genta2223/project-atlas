@@ -5,9 +5,9 @@ gate_id: "ATLAS-DISCOVERY-TO-REVIEW-GATE-V1"
 phase: "PURE_DISCOVERY_PHASE"
 paper_packaging_frozen: true
 status: "LOCKED"
-evaluated_at_utc: "2026-12-11T19:08:00+00:00"
-evaluated_commit_baseline: "34bc920"
-reconciled_round: "TOT-R4-S05 (Gemini Blind 79/100 vs ChatGPT Blind 73/100 -> Conservative Official 73/100)"
+evaluated_at_utc: "2026-12-12T10:05:00+00:00"
+evaluated_commit_baseline: "125b344"
+reconciled_round: "TOT-R5-S06 (Gemini Blind 85/100 vs ChatGPT Blind 75/100 -> Conservative Official 75/100)"
 
 unlock_criteria:
   min_total_score: 85
@@ -41,75 +41,83 @@ score_history:
     chatgpt_blind_score: 73
     official_score: 73
     status: "LOCKED"
+  - round: "Post-Sprint-06 (ToT Round 5 Blind Consensus)"
+    commit: "62294c9"
+    gemini_blind_score: 85
+    chatgpt_blind_score: 75
+    official_score: 75
+    status: "LOCKED"
 
 current_official_score:
-  total_score: 73
-  blind_score_range: [73, 79]
+  total_score: 75
+  blind_score_range: [75, 85]
   axes:
     axis_1_novelty:
       score: 10
-      gemini_blind: 13
+      gemini_blind: 15
       chatgpt_blind: 10
       max_score: 20
       rationale: >
-        Bottleneck #1 (conservative min 10 of [10, 13]): SpinQuant upper/lower crossover and
-        open-loop vs closed-loop feedback separation advanced novelty, but September 2026
-        recurrent-state write-back stochastic rounding (arXiv:2609.04490) and RN-QAT -> SR-eval
-        mismatch confounding require same-system Adaptation-Retention joint conflict J=P(A cap R)
-        and 2x2 RN-QAT vs SR-QAT testing in Sprint 06 (Z1).
+        Bottleneck #1 (conservative min 10 of [10, 15]): ChatGPT's anti-unlock-bias audit noted
+        that SR-QAT GRU robustness in Z1 was not yet causally separated from readout-margin
+        scaling, and differentiating against arXiv:2609.04490 / classic Error Feedback requires
+        proving the Internalization of Error Compensation crossover (discrete internal attractors
+        vs continuous external Error Feedback) in Sprint 07 (W1, W2).
     axis_2_generality_and_universality:
-      score: 13
-      gemini_blind: 14
-      chatgpt_blind: 13
+      score: 15
+      gemini_blind: 16
+      chatgpt_blind: 15
       max_score: 20
       rationale: >
-        Bottleneck #2 (conservative min 13 of [13, 14]): pure IEEE bfloat16 deep ReLU/SiLU MLPs
-        broke L=2 saturation (0.80 -> 0.30 at L=8), but require gated nonlinear recurrent models
-        (GRU), Discovery + Confirmation seed splits, FP64-subtracted durability Delta P_L, and
-        within-condition / Leave-One-Family-Out predictor testing.
+        Unanimous first crossing of >=15/20 (conservative 15 of [15, 16]): replicated across 10
+        held-out Confirmation seeds on Switching SSMs and Nonlinear GRUs, strict pure-BF16 L=8
+        MLPs across 8D regression and Z_17 modular arithmetic, and 3-family LOFO; Sprint 07
+        extends to dimension-matched d=16 LSTM.
     axis_3_unexpectedness_and_anomalies:
       score: 18
       gemini_blind: 18
       chatgpt_blind: 18
       max_score: 20
       rationale: >
-        Exact unanimous 18/20 (>=15 strongly met): pre-registered P06 falsification (static 2-DOF
-        C3 0.00 wipeout vs closed-loop 1-DOF C2/C5a 1.00 win), P10 SR 64-step recurrent diffusion
-        collapse (0.90 -> 0.34), and P14 dynamic symmetry breaking on S_0=0 signed saddles.
+        Exact unanimous 18/20 for the 3rd consecutive blind round: surprise RN-QAT GRU staircase
+        overfitting vs SR-QAT + EF synergy (0.058 -> 0.637), balanced by honest commutative LTI
+        null pruning of Y3-C noise-order spread (Z2-C).
     axis_4_mathematical_and_audit_strength:
-      score: 17
-      gemini_blind: 18
-      chatgpt_blind: 17
+      score: 18
+      gemini_blind: 19
+      chatgpt_blind: 18
       max_score: 20
       rationale: >
-        Conservative 17/20 (>=15 strongly met): 7,337-segment PSFG interval partition, C3 algebraic
-        ceiling, 14-prediction scorecard, AST assert == 0, and 100% SHA-256 PASS; Sprint 06 audits
-        measure-zero half-integer breakpoints, tie-rules, and exact determinant-coupled Schur bounds.
+        Conservative 18/20 (>=15 strongly met): 7,400 measure-zero breakpoints + endpoints under
+        both tie-rules, exact SymPy Schur bound, 4/4 exact I0 counterexamples, 117/117 SHA-256
+        PASS, AST assert == 0; Sprint 07 removes Z3-B optimizer confounding via full 5x2
+        (Optimizer x BF16/FP64) factorial controls (W3-C).
     axis_5_cross_track_necessity:
-      score: 15
-      gemini_blind: 16
-      chatgpt_blind: 15
+      score: 14
+      gemini_blind: 17
+      chatgpt_blind: 14
       max_score: 20
       rationale: >
-        Unanimous first crossing of >=15/20 (conservative 15 of [15, 16]): PRISM-VORTEX SR duality
-        (learning rescue vs recurrent diffusion), cross-track equal-covariance noise separation,
-        and Noise-Order Holonomy converge on Selective State Mobility.
+        Bottleneck #2 (conservative min 14 of [14, 17]): Z1 tested hidden-state micro-input
+        accumulation under frozen weights rather than actual gradient parameter updates; Sprint 07
+        W3-A tests true rank-2 adapter gradient adaptation x hidden-state retention x UV/VU
+        history order (2x2x2 factorial interaction I_PVH).
 
 active_fatal_disqualifiers:
   - id: "FD-01"
-    description: "Two axes remain below 15/20 (Axis 1 Novelty=10, Axis 2 Generality=13)."
+    description: "Two axes remain below 15/20 under conservative consensus (Axis 1 Novelty=10, Axis 5 Cross-Track=14)."
     resolved: false
-  - id: "FD-02"
-    description: "X1-A SR super-continuous acceleration de-confounded via fixed-norm R=0.032 and deterministic radial-drift control."
-    resolved: true
-  - id: "FD-03"
-    description: "Y3-A SR recurrent memory collapse must be de-confounded from RN-QAT -> SR-eval train/test mismatch via 2x2 RN-QAT vs SR-QAT matrix and arXiv:2609.04490 differentiation."
+  - id: "FD-04"
+    description: "GRU SR-QAT internal restoration must be causally verified via controlled state perturbations, readout-margin controls, and local Jacobian contraction interventions (W1)."
+    resolved: false
+  - id: "FD-05"
+    description: "Z3-B BF16 auxiliary-bit gains must be de-confounded from optimizer superiority via full 5x2 (Optimizer x BF16/FP64) matched factorial comparison (W3-C)."
     resolved: false
 
-sprint06_mandate:
-  unifying_hypothesis: "Selective State Mobility: In quantized dynamical systems, sub-grid mobility rescues small-signal adaptation while degrading long-horizon protected retention inside the same system."
-  principle: "Same-System Adaptation-Retention Conflict & 2x2 SR-QAT on SSM/GRU (Z1) -> Exact chi_active Counterexamples, Within-Condition/LOFO I0..I3 & Linear Noise-Order Control (Z2) -> Exact Schur/Breakpoint Audit, BF16 Arithmetic Manifest, Persistent Memory Bits M0..M5 & 1-Bit Hidden-History Control (Z3)"
+sprint07_mandate:
+  unifying_core: "Selective State Mobility & Internalization of Error Compensation (Discrete Internal Restoration vs Continuous External Error Feedback)"
+  principle: "Controlled Perturbation & Jacobian Causal Restoration (W1) -> Discrete-vs-Continuous Compensation Crossover on Exact Minimal Model & d=16 SSM/GRU/LSTM (W2) -> True Rank-2 Gradient Parameter x Hidden State x History Order 2x2x2 Integration, 7-Way 1-Bit Ablation & 5x2 BF16/FP64 Factorial (W3)"
   prohibited_artifacts:
     - "LaTeX manuscripts (.tex)"
     - "PDF preprints (.pdf)"
-    - "Camera-ready / Note promotional drafts"
+    - "New ad-hoc universal Gramians or redundant scalar predictor indices"

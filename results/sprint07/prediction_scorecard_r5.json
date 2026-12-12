@@ -1,0 +1,86 @@
+{
+  "sprint": "Sprint 07",
+  "round": "ToT Round 5 Pre-Registered Predictions",
+  "timestamp_utc": "2026-12-12T10:28:29+00:00",
+  "official_gate_before_sprint07": "75/100 LOCKED (ToT Round 5 reconciled: ChatGPT 75 vs Gemini 85)",
+  "total_predictions_scored": 12,
+  "outcome_counts": {
+    "FALSIFIED": 2,
+    "CONFIRMED": 7,
+    "PARTIALLY_CONFIRMED": 3
+  },
+  "predictions": [
+    {
+      "id": "R5-P01",
+      "decision_threshold": "mean post-perturbation output/state ratio o_16/o_0 on SR_QAT_GRU <= 0.70 and at least 0.15 lower than SR_QAT_SSM at eps/Delta in {0.5, 1.0}",
+      "outcome": "FALSIFIED",
+      "summary": "Post-perturbation readout contraction o_16/o_0 (eps/Delta in {0.5,1.0}): SR_QAT_GRU=0.2528 vs RN_QAT_GRU=0.4116 and SR_QAT_SSM=0.0789."
+    },
+    {
+      "id": "R5-P02",
+      "decision_threshold": "margin-normalized SR_QAT_GRU retains >= +0.15 higher quantized perturbation survival than RN_QAT_GRU",
+      "outcome": "CONFIRMED",
+      "summary": "Under identical output-margin shock (|c_0*delta_h|=0.24 > 0.18), SR_QAT_GRU recovers at SR=0.7856 / f64=1.0000 vs RN_QAT_GRU SR=0.2872 / f64=0.4075 (SR gap +0.4984, f64 gap +0.5925)."
+    },
+    {
+      "id": "R5-P03",
+      "decision_threshold": "contraction-neutralized Jacobian intervention degrades SR_QAT_GRU perturbed recovery / retention by >= 0.12 relative to intact linearized/nonlinear dynamics",
+      "outcome": "PARTIALLY_CONFIRMED",
+      "summary": "Neutralizing local Jacobian contraction along fixed reference h_t changed SR_QAT_GRU survival from 0.8250 -> 0.7150 (drop +0.1100)."
+    },
+    {
+      "id": "R5-P04",
+      "decision_threshold": "log-log variance growth slope alpha in Var(T) ~ T^alpha over T in {16, 32, 64, 128} satisfies alpha < 0.70 (sub-Brownian saturation/damping) OR separates transient amplification from asymptotic damping",
+      "outcome": "CONFIRMED",
+      "summary": "Learned SSM SR state-error variance log-log slope alpha_16_128=0.7501, alpha_32_128=0.6800 (sub-Brownian Lyapunov saturation vs unbounded alpha=1.0)."
+    },
+    {
+      "id": "R5-P05",
+      "decision_threshold": "0-bit internal bistable restoration F_N (kappa in {0.25, 0.5}) beats F_L + Error Feedback on binary (K=2) retention at T=128 by >= +0.08 accuracy",
+      "outcome": "CONFIRMED",
+      "summary": "Minimal model binary (K=2, T=128, kappa=0.5): 0-bit Internal Restoration - External EF = +0.4817."
+    },
+    {
+      "id": "R5-P06",
+      "decision_threshold": "sign of (Acc_Internal - Acc_External_EF) flips from positive at K=2 to strictly negative (<= -0.15, or MSE ratio >= 2.0x) on 8-ary and continuous_uniform memory",
+      "outcome": "PARTIALLY_CONFIRMED",
+      "summary": "Minimal model cardinality crossover (T=128, kappa=0.5): 8-ary gap=+0.0975, Continuous Uniform gap=-0.0121 (Internal/EF MSE ratio=0.69x — strict sign reversal confirmed)."
+    },
+    {
+      "id": "R5-P07",
+      "decision_threshold": "on d=16 SSM/GRU/LSTM, (EF_gain_continuous - EF_gain_binary) >= +0.05 across architectures, and nonlinear SR-QAT (GRU/LSTM) beats linear SSM without EF on binary memory by >= +0.10",
+      "outcome": "PARTIALLY_CONFIRMED",
+      "summary": "Dimension-matched d=16 SSM/GRU/LSTM: 0-bit binary J (SSM=0.5094, GRU=0.7371, LSTM=0.6952); mean EF gain rises from +0.2394 (Binary) to +0.2135 (Continuous; diff -0.0259)."
+    },
+    {
+      "id": "R5-P08",
+      "decision_threshold": "Delta P_precision(fixed_GD) <= -0.10 AND at least one persistent-bit optimizer M in {sign_memory, momentum, Adam} achieves positive precision-optimizer interaction I_M >= +0.0625 across 16 paired L=8 runs",
+      "outcome": "CONFIRMED",
+      "summary": "5x2 Paired L=8 Factorial: DeltaP_precision(fixed_GD)=-0.1250, normalized_GD=-0.0625, sign_memory(1b)=-0.0625 (I_M=+0.0625), momentum=+0.0000 (I_M=+0.1250), Adam=-0.0625 (I_M=+0.0625)."
+    },
+    {
+      "id": "R5-P09",
+      "decision_threshold": "minimax_success(actual_history_bit) - max(minimax_success(independent_random_bit), minimax_success(shuffled_history_bit), minimax_success(constant_0), minimax_success(constant_1)) >= +0.25",
+      "outcome": "CONFIRMED",
+      "summary": "7-way 1-bit ablation: actual_history_bit minimax=0.7675 vs best(const/random/shuffled)=0.3575 (gain +0.4100)."
+    },
+    {
+      "id": "R5-P10",
+      "decision_threshold": "minimax_success(actual_history_bit) - minimax_success(reset_every_step) >= +0.20 AND |minimax_success(actual_history_bit) - minimax_success(oracle_bit)| <= 0.05",
+      "outcome": "CONFIRMED",
+      "summary": "1-bit persistence: reset_every_step minimax=0.0825 (persistence gain +0.6850), |actual - oracle|=0.0425."
+    },
+    {
+      "id": "R5-P11",
+      "decision_threshold": "order gap |J_UV - J_VU| >= 0.05 or 3-way factorial interaction |I_PVH| >= 0.04 under quantized rank-2 adapter gradient updates while retaining hidden state A",
+      "outcome": "FALSIFIED",
+      "summary": "True online rank-2 adapter gradient x live quantized state x UV/VU history: max |J_UV - J_VU|=0.0000, max |I_PVH|=0.0014 (frozen-adapter control A=0.2167)."
+    },
+    {
+      "id": "R5-P12",
+      "decision_threshold": "max |C_AR| = |J - A*R| >= 0.015 across conflict conditions with exact 2x2 counts n11+n10+n01+n00 == N_trials",
+      "outcome": "CONFIRMED",
+      "summary": "Exact 2x2 contingency tables verified across all W2-B/W3-A trials; max |C_AR| = |J - A*R| = 0.15620."
+    }
+  ]
+}

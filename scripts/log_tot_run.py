@@ -305,6 +305,36 @@ def seed_initial_round2_runs(manifest: dict[str, Any]) -> None:
             }
         )
 
+    cmp_r5_path = REPO_ROOT / "meta" / "tot_round5_blind_comparison.md"
+    if cmp_r5_path.exists():
+        cr5_txt = cmp_r5_path.read_text(encoding="utf-8")
+        seed_records.append(
+            {
+                "run_id": "R5-CHATGPT-ARMC-T01",
+                "timestamp_utc": "2026-12-12T10:05:00+00:00",
+                "platform": "ChatGPT",
+                "model_label": "ChatGPT (Round 5 Blind Independent — Anti-Unlock-Bias Brake)",
+                "arm_id": "arm_c",
+                "trial_num": 1,
+                "bundle_prompt_file": "arm_c_6persona_anticonsensus.md",
+                "bundle_sha256": arm_c_sha,
+                "log_rel_path": "meta/tot_round5_blind_comparison.md",
+                "log_sha256": sha256_file(cmp_r5_path),
+                "char_count": len(cr5_txt),
+                "approx_tokens": max(1, round(len(cr5_txt) / 4)),
+                "gate_score_total": 75,
+                "gate_axes": [10, 15, 18, 18, 14],
+                "captured_rubric_keys": [
+                    "INTERNALIZATION_OF_ERROR_COMPENSATION_CROSSOVER",
+                    "GRU_CAUSAL_PERTURBATION_AND_READOUT_MARGIN_CONTROL",
+                    "Z3B_OPTIMIZER_CONFOUNDING_FACTORIAL_BF16_FP64",
+                    "TRUE_GRADIENT_ADAPTER_PARAMETER_STATE_HISTORY_2X2X2",
+                    "SEVEN_WAY_1BIT_HISTORY_ABLATION",
+                ],
+                "notes": "Matched Axis 3 exact (18/20, 3rd consecutive round), crossed Axis 2 >=15 unanimously, and caught optimizer/attractor/parameter-update confounders (R5-P01..R5-P12).",
+            }
+        )
+
     upsert_runs_index(seed_records)
 
 
