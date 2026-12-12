@@ -3,15 +3,15 @@
 > **Usage**: Copy-paste this entire file (<200 lines) to synchronize **Gemini / ChatGPT / Antigravity**.
 > **Canonical SSOT**: `https://github.com/genta2223/project-atlas` (`main`)
 > **Current Mode**: **PURE DISCOVERY PHASE** — Paper/Preprint/Review Mode **STRICTLY FROZEN** (`Discovery-to-Review Gate: 73/100 LOCKED` [Round 4 blind range `73–79`], unlock requires $\ge 85/100$, $\ge 15/20$ all 5 axes, 0 fatal disqualifiers, 2 consecutive new-evidence passes).
-> **Last Automated Sync (UTC)**: `2026-12-11T19:51:02+00:00`
+> **Last Automated Sync (UTC)**: `2026-12-12T09:42:15+00:00`
 
 ---
 
 ## 1. Lineage, Unifying Proposition (FRS / Selective State Mobility), & ToT Round 4 Reconciliation
 - **Predecessor**: `genta2223/project-janus` frozen at `v1.0.0-preprint` (`e5ce53f`, `51/51` SHA-256 PASS). Never touch `project-janus`.
 - **Unifying Backbone**: **Selective State Mobility** under **Future Response Separation (FRS)** — in quantized learning & recurrent systems, sub-grid mobility unlocks small-signal adaptation while risking long-horizon retention diffusion unless controlled by persistent auxiliary memory or selective nonlinear/state gating.
-- **ToT Round 4 Blind Reconciliation (`meta/tot_round4_blind_comparison.md`)**: Gemini pre-committed (`34bc920`: **`79/100`** `[13,14,18,18,16]`) vs ChatGPT blind (**`73/100`** `[10,13,18,17,15]`) — Axis 3 exact match (`18/20`), unanimous first crossing of Axis 5 $\ge 15$ (`16` & `15`), conservative official **`73/100 LOCKED`** (`discovery/discovery_to_review_gate.yaml`; bottlenecks: Axis 1 Novelty `10`, Axis 2 Generality `13`). Prior-art boundary ledger established in `literature/atlas_novelty_matrix.md` (including Sept 2026 `arXiv:2609.04490`, SpinQuant, SR, Error Feedback, Brockett–Liberzon).
-- **Audit Status**: CPU-first (`float64` + `SymPy` + PyTorch `float64` + strict layerwise IEEE `bfloat16`), **`AST assert == 0`** across `26` `.py` files (`PASS`), SHA-256 manifests (`audit/sha256_manifest.txt`, `sprint02..06`) **`116/116` (100% PASS)**, `37` pre-registered predictions (`13` R4 scored in `results/sprint06/prediction_scorecard_r4.json`), `23` logged anomalies, `6` logged ToT runs (`runs_index.jsonl`), `0` `.tex`/`.pdf` files.
+- **ToT Round 4 Reconciled & Round 5 Gemini Blind Pre-Commitment**: Round 4 reconciled at official **`73/100 LOCKED`** (`meta/tot_round4_blind_comparison.md`: Gemini `79` vs ChatGPT `73`; `discovery/discovery_to_review_gate.yaml` kept at `73/100 LOCKED`, prior-art boundaries in `literature/atlas_novelty_matrix.md`). **ToT Round 5 (Post-Sprint 06 `62294c9`) Gemini blind pre-commitment locked** (`meta/independent_predictions/tot_round5_gemini_blind.md`, `meta/exploration_ablation.jsonl`: provisional **`85/100`** `[15,16,18,19,17]` **Pass 1/2 Candidate — STILL STRICTLY `LOCKED`**, highlighting Linear SSM vs Nonlinear GRU `SR-QAT×EF` inversion, `0`-bit$\to$`1`-bit BF16 information threshold, Unlock-Bias guard, & CPU-parallel `S07-W1..W3`; **ChatGPT Round 5 blind response PENDING**).
+- **Audit Status**: CPU-first (`float64` + `SymPy` + PyTorch `float64` + strict layerwise IEEE `bfloat16`), **`AST assert == 0`** across `26` `.py` files (`PASS`), SHA-256 manifests (`audit/sha256_manifest.txt`, `sprint02..06`) **`117/117` (100% PASS)**, `37` pre-registered predictions (`13` R4 scored in `results/sprint06/prediction_scorecard_r4.json`), `23` logged anomalies, `7` logged ToT runs (`runs_index.jsonl`), `0` `.tex`/`.pdf` files.
 
 ---
 
@@ -50,5 +50,5 @@
 
 ---
 
-## 4. Next Steps (ToT Round 5 Blind Re-Evaluation — Official Gate Still `73/100 LOCKED`)
-1. Run independent **6-Persona ToT Round 5** on Sprint 06 discoveries — especially the **Linear SSM (Error-Feedback wins, SR diffuses) vs Nonlinear GRU (`SR-QAT` gate attractors self-stabilize, linear EF destabilizes) split**, the **1-bit `M3` / auxiliary memory bit threshold on strict pure-BF16 $L=8$ MLPs**, and the **honest LTI null pruning of Noise-Order spread** — to re-score Axes 1–5 without unlock bias.
+## 4. Next Steps (ToT Round 5 Blind Reconciliation — Official Gate `73/100 LOCKED`, Gemini Provisional `85/100` Pass 1/2 Candidate `STILL LOCKED`)
+1. Receive & reconcile **ChatGPT ToT Round 5 Blind Response** against Gemini's pre-committed `85/100` (`PASS_1_OF_2_CANDIDATE_STILL_LOCKED`) record (`meta/independent_predictions/tot_round5_gemini_blind.md`), update official `discovery_to_review_gate.yaml` (keeping Paper Mode `LOCKED` until 2 consecutive passes & `DQ-01..DQ-10` audit), and launch CPU-parallelized Sprint 07 (`S07-W1..W3`: `LSTM`/`KV-Attention` replication, GRU staircase Jacobian anatomy, & 23-anomaly triage).

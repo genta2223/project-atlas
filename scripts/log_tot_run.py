@@ -275,6 +275,36 @@ def seed_initial_round2_runs(manifest: dict[str, Any]) -> None:
             }
         )
 
+    gem_r5_path = REPO_ROOT / "meta" / "independent_predictions" / "tot_round5_gemini_blind.md"
+    if gem_r5_path.exists():
+        gr5_txt = gem_r5_path.read_text(encoding="utf-8")
+        seed_records.append(
+            {
+                "run_id": "R5-GEMINI-ARMC-T01",
+                "timestamp_utc": "2026-12-12T09:42:00+00:00",
+                "platform": "Gemini",
+                "model_label": "Gemini (Round 5 Blind Pre-Committed on Sprint 06 62294c9)",
+                "arm_id": "arm_c",
+                "trial_num": 1,
+                "bundle_prompt_file": "arm_c_6persona_anticonsensus.md",
+                "bundle_sha256": arm_c_sha,
+                "log_rel_path": "meta/independent_predictions/tot_round5_gemini_blind.md",
+                "log_sha256": sha256_file(gem_r5_path),
+                "char_count": len(gr5_txt),
+                "approx_tokens": max(1, round(len(gr5_txt) / 4)),
+                "gate_score_total": 85,
+                "gate_axes": [15, 16, 18, 19, 17],
+                "captured_rubric_keys": [
+                    "LINEAR_SSM_VS_NONLINEAR_GRU_SRQAT_EF_INVERSION",
+                    "PURE_BF16_0BIT_TO_1BIT_INFORMATION_THRESHOLD",
+                    "HONEST_LTI_NULL_PRUNING_AND_HOLONOMY_PURIFICATION",
+                    "UNLOCK_BIAS_GUARD_PASS_1_OF_2_STILL_LOCKED",
+                    "OUT_OF_ARCH_LSTM_ATTENTION_AND_CPU_PARALLEL_MANDATE",
+                ],
+                "notes": "Pre-committed on GitHub main (provisional 85/100 Pass 1/2 candidate, STILL LOCKED) prior to receiving ChatGPT Round 5 blind output.",
+            }
+        )
+
     upsert_runs_index(seed_records)
 
 
