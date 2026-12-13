@@ -4,7 +4,7 @@
 > **Canonical SSOT**: `https://github.com/genta2223/project-atlas` (`main`) + Mirrored to `G:\マイドライブ\project-atlas`
 > **Unified Program Status (`meta/final_unified_verdict.md`)**: **`CLOSED_LOCKED` at `66/100`** (`49 -> 56 -> 65 -> 73 -> 75 -> 71 -> 66 CLOSED_LOCKED`; Paper/Preprint Mode **STRICTLY FROZEN**, `0` `.tex`/`.pdf` files, **no unified Sprint 09**).
 > **Binding ToT Round 7 Decision (`12/12` Unanimous)**: **`case_B_SPLIT_INTO_INDEPENDENT_STUDIES`** — Non-destructively migrated (`meta/asset_migration_map.json`: `157` files = `PRISM:42`, `VORTEX:30`, `SHARED:20`, `HOLONOMY_ARCHIVE:21`, `META:44`). Post-split `PRISM_INDEPENDENT` & `VORTEX_INDEPENDENT` start at **`initial_score: NOT_ASSIGNED`**.
-> **Last Automated Sync (UTC)**: `2026-12-13T11:22:02+00:00`
+> **Last Automated Sync (UTC)**: `2026-12-13T11:23:38+00:00`
 
 ---
 
@@ -14,8 +14,7 @@
 - **Master Claim Ledger (`meta/final_unified_verdict.md`)**: **`10` Verified & Migrated** (`VC-01..10`) | **`5` Inconclusive** (`IC-01..05`) | **`10` Withdrawn** (`WC-01..10` in `meta/withdrawn_claims.md`).
 - **Closeout Scoped Audits (`scripts/audit_closeout_transfer_and_assets.py`)**:
   - **Action 1 (`results/closeout/transfer_and_baseline_audit.json` — Anti-Termination-Bias Guard)**: Verified **zero target/future-residual leakage** in `U3-A` `VORTEX -> PRISM` **`24/24` (`1.0000`)** one-way transfer (`Clopper-Pearson 95% lower = 0.8575`, exact two-sided McNemar vs `Naive 16/24` **`p = 0.007812`**, vs `Probe3 19/24` `p = 0.0625`, preserved under `SHARED`); documented `U2` `LDD` (`arXiv:2609.39185`) & `BDR` (`arXiv:2610.15709`) as **in-house `INSPIRED_BY_PROXY` implementations** (`0` residual bits vs `External_EF` `float64` residual).
-  - **Action 2 (`results/closeout/prism_independent_check.json`)**: Zero-reuse independent SymPy + `float64` check re-verified $f(a,b)=(a,a^2b^2)$ initial $(f_0,J_0,K_0,
-abla L_0)$ equivalence (`(0,1)` vs `(0,0)`) with $\ddot{f}_2(0)=2\neq 0$ separation, and exact Schur bound $\eta_b < (2-257\eta_a)/(4-2\eta_a)$ with static `C3` ceiling **`0.033206 < 0.0625`** (`PASS=True`).
+  - **Action 2 (`results/closeout/prism_independent_check.json`)**: Zero-reuse independent SymPy + `float64` check re-verified $f(a,b)=(a,a^2b^2)$ initial $(f_0,J_0,K_0,\nabla L_0)$ equivalence (`(0,1)` vs `(0,0)`) with $\ddot{f}_2(0)=2\neq 0$ separation, and exact Schur bound $\eta_b < (2-257\eta_a)/(4-2\eta_a)$ with static `C3` ceiling **`0.033206 < 0.0625`** (`PASS=True`).
 - **Audit Status**: **`AST assert == 0`** across `33` `.py` files (`PASS`), SHA-256 manifests (`audit/sha256_manifest.txt`, `sprint02..08`) **`157/157` (100% PASS)**, `59` pre-registered predictions, `29` anomalies, `12` ToT runs (`runs_index.jsonl`), `12` prior-art clusters, `0` `.tex`/`.pdf` files.
 
 ---
