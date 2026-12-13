@@ -425,6 +425,36 @@ def seed_initial_round2_runs(manifest: dict[str, Any]) -> None:
             }
         )
 
+    cmp_r7_path = REPO_ROOT / "meta" / "tot_round7_blind_comparison.md"
+    if cmp_r7_path.exists():
+        cr7_txt = cmp_r7_path.read_text(encoding="utf-8")
+        seed_records.append(
+            {
+                "run_id": "R7-CHATGPT-ARMC-T01",
+                "timestamp_utc": "2026-12-13T11:13:00+00:00",
+                "platform": "ChatGPT",
+                "model_label": "ChatGPT (Round 7 Blind Independent — Final 66/100 CLOSED_LOCKED & Anti-Termination-Bias Closeout)",
+                "arm_id": "arm_c",
+                "trial_num": 1,
+                "bundle_prompt_file": "arm_c_6persona_anticonsensus.md",
+                "bundle_sha256": arm_c_sha,
+                "log_rel_path": "meta/tot_round7_blind_comparison.md",
+                "log_sha256": sha256_file(cmp_r7_path),
+                "char_count": len(cr7_txt),
+                "approx_tokens": max(1, round(len(cr7_txt) / 4)),
+                "gate_score_total": 66,
+                "gate_axes": [8, 14, 15, 19, 10],
+                "captured_rubric_keys": [
+                    "UNANIMOUS_CASE_B_SPLIT_INTO_INDEPENDENT_STUDIES",
+                    "EXACT_MATCH_AXIS2_14_AND_AXIS4_19",
+                    "ANTI_TERMINATION_BIAS_24_OF_24_ONE_WAY_TRANSFER_AUDIT",
+                    "U2_PROXY_BASELINE_AND_BIT_BUDGET_DISCLOSURE",
+                    "NO_AUTOMATIC_POST_SPLIT_SCORE_RECOVERY_NOT_ASSIGNED",
+                ],
+                "notes": "Matched Axes 2 (14/20) & 4 (19/20) to exact integer, unanimously adopted case_B split (final unified gate 66/100 CLOSED_LOCKED), and instituted Anti-Termination-Bias closeout audit + NOT_ASSIGNED post-split governance.",
+            }
+        )
+
     upsert_runs_index(seed_records)
 
 

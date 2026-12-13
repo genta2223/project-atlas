@@ -1,0 +1,55 @@
+{
+  "audit_id": "ATLAS-CLOSEOUT-ACTION2-PRISM-INDEPENDENT-CHECK",
+  "timestamp_utc": "2026-12-13T11:21:48+00:00",
+  "code_reuse_from_sprint01_to_08": false,
+  "check1_exact_observable_equivalence_and_future_separation": {
+    "mapping": "f(a, b) = (a, a^2 * b^2)^T, target y = (1, 1)^T",
+    "theta_R": [
+      0,
+      1
+    ],
+    "theta_E": [
+      0,
+      0
+    ],
+    "initial_output_match_zero": true,
+    "initial_jacobian_match_diag_1_0": true,
+    "initial_ntk_match_diag_1_0": true,
+    "initial_gradient_match_minus1_0": true,
+    "first_time_derivative_f2_both_zero": true,
+    "second_time_derivative_f2_at_t0": {
+      "theta_R": 2,
+      "theta_E": 0
+    },
+    "independent_rk4_T15_rollout": {
+      "theta_R_final_f2": 1.000076,
+      "theta_R_final_loss": 4.4e-08,
+      "theta_E_final_f2": 0.0,
+      "theta_E_final_loss": 0.5
+    }
+  },
+  "check2_exact_schur_boundary_and_static_diagonal_ceiling": {
+    "mapping": "f_16(a, b) = (a, a^16 * b^2)^T at global minimum (1, 1)",
+    "exact_hessian_at_1_1": [
+      [
+        257,
+        32
+      ],
+      [
+        32,
+        4
+      ]
+    ],
+    "exact_hessian_det": 4,
+    "jury_p_at_1": "4*eta_a*eta_b",
+    "jury_p_at_minus1": "2*(2*eta_a*eta_b - 257*eta_a - 4*eta_b + 2)",
+    "det_iter_matrix": "4*eta_a*eta_b - 257*eta_a - 4*eta_b + 1",
+    "sympy_derived_eta_b_upper_bound": "(257*eta_a - 2)/(2*(eta_a - 2))",
+    "matches_2_minus_257eta_a_over_4_minus_2eta_a": true,
+    "float64_eigenvalue_boundary_mismatches_over_4000_pts": 0,
+    "static_diagonal_c3_effective_unlock_ceiling": 0.033206,
+    "required_gate_unlock_threshold_Delta_over_4b0": 0.0625,
+    "strictly_below_0p0625": true
+  },
+  "independent_check_passed": true
+}

@@ -1,0 +1,273 @@
+{
+  "audit_id": "ATLAS-CLOSEOUT-ACTION1-TRANSFER-AND-BASELINE-AUDIT",
+  "timestamp_utc": "2026-12-13T11:21:47+00:00",
+  "audited_commit_baseline": "d0df0d2",
+  "source_artifacts": {
+    "u3_json": "results/sprint08/u3/sprint08_u3_bidirectional_mechanism.json",
+    "u3_json_sha256": "7d48bb0cfa4cbd42be1af9e3aff80364260d9a2548a54a0bf6a083d5099bac72",
+    "u3_py": "discovery/E3_response_depth/sprint08_u3_bidirectional_mechanism.py",
+    "u3_py_sha256": "595b0b8edb907ff4b4a47fb84cbb18b16b2ab6bf97395368498f96546097eece",
+    "u2_json": "results/sprint08/u2/sprint08_u2_isomemory_compensation.json",
+    "u2_py": "discovery/E4_natural_models/sprint08_u2_isomemory_compensation.py"
+  },
+  "part1_leakage_and_split_audit": {
+    "calibration_test_domain_disjoint": true,
+    "threshold_calibrated_strictly_on_source_domain": true,
+    "future_residual_or_terminal_label_leak_in_features": false,
+    "feature_provenance": {
+      "subgrid_frac": "Computed strictly at initial step t=0 from 0-bit RN update u_0 (lines 221-222, 250, 341-342, 362).",
+      "sign_coherence": "Computed strictly from 2-step 0-bit RN updates (t=0, t=1) sign agreement (lines 223-224, 251, 343-344, 363).",
+      "exo_over_delta": "Known regime noise-to-grid ratio sigma / Delta (lines 254, 367).",
+      "rho_J": "Known linear operator spectral radius max|eig(J)| (+ fixed 0.15 * kappa_nl structural flag for explicit bistable multi-well maps, lines 252, 365)."
+    },
+    "hand_crafted_weights_caveat": "While 1D threshold tau* is calibrated purely on VORTEX (zero PRISM data access) and zero future EF residuals are leaked, the linear combination weights (0.65, 0.35, -1.35, -4.0) in M_op were specified analytically in code prior to scoring rather than fitted blindly inside a nested CV loop.",
+    "vortex_source_24_breakdown": {
+      "total_conditions": 24,
+      "ef_beneficial_positive": 14,
+      "ef_beneficial_negative": 10,
+      "clustering_note": "6 archetypes x 4 parameter settings = 24 conditions",
+      "archetypes": {
+        "V1": {
+          "count": 4,
+          "ef_positive_count": 4,
+          "regimes": [
+            "V1_subgrid_write_a",
+            "V1_subgrid_write_b",
+            "V1_subgrid_write_c",
+            "V1_subgrid_write_d"
+          ]
+        },
+        "V2": {
+          "count": 4,
+          "ef_positive_count": 1,
+          "regimes": [
+            "V2_oblique_isomem_a",
+            "V2_oblique_isomem_b",
+            "V2_oblique_isomem_c",
+            "V2_oblique_isomem_d"
+          ]
+        },
+        "V3": {
+          "count": 4,
+          "ef_positive_count": 2,
+          "regimes": [
+            "V3_leaky_integrator_a",
+            "V3_leaky_integrator_b",
+            "V3_leaky_integrator_c",
+            "V3_leaky_integrator_d"
+          ]
+        },
+        "V4": {
+          "count": 4,
+          "ef_positive_count": 3,
+          "regimes": [
+            "V4_abovegrid_noisy_ortho_a",
+            "V4_abovegrid_noisy_ortho_b",
+            "V4_abovegrid_noisy_ortho_c",
+            "V4_abovegrid_noisy_ortho_d"
+          ]
+        },
+        "V5": {
+          "count": 4,
+          "ef_positive_count": 0,
+          "regimes": [
+            "V5_bistable_exo_hold_a",
+            "V5_bistable_exo_hold_b",
+            "V5_bistable_exo_hold_c",
+            "V5_bistable_exo_hold_d"
+          ]
+        },
+        "V6": {
+          "count": 4,
+          "ef_positive_count": 4,
+          "regimes": [
+            "V6_unstable_mode_a",
+            "V6_unstable_mode_b",
+            "V6_unstable_mode_c",
+            "V6_unstable_mode_d"
+          ]
+        }
+      }
+    },
+    "prism_target_24_breakdown": {
+      "total_conditions": 24,
+      "ef_beneficial_positive": 12,
+      "ef_beneficial_negative": 12,
+      "clustering_note": "6 archetypes x 4 parameter settings = 24 conditions",
+      "archetypes": {
+        "P1": {
+          "count": 4,
+          "ef_positive_count": 4,
+          "regimes": [
+            "P1_flat_shelf_a",
+            "P1_flat_shelf_b",
+            "P1_flat_shelf_c",
+            "P1_flat_shelf_d"
+          ]
+        },
+        "P2": {
+          "count": 4,
+          "ef_positive_count": 4,
+          "regimes": [
+            "P2_aniso_valley_a",
+            "P2_aniso_valley_b",
+            "P2_aniso_valley_c",
+            "P2_aniso_valley_d"
+          ]
+        },
+        "P3": {
+          "count": 4,
+          "ef_positive_count": 4,
+          "regimes": [
+            "P3_slow_coherent_a",
+            "P3_slow_coherent_b",
+            "P3_slow_coherent_c",
+            "P3_slow_coherent_d"
+          ]
+        },
+        "P4": {
+          "count": 4,
+          "ef_positive_count": 0,
+          "regimes": [
+            "P4_fast_noisy_sgd_a",
+            "P4_fast_noisy_sgd_b",
+            "P4_fast_noisy_sgd_c",
+            "P4_fast_noisy_sgd_d"
+          ]
+        },
+        "P5": {
+          "count": 4,
+          "ef_positive_count": 0,
+          "regimes": [
+            "P5_noisy_well_trap_a",
+            "P5_noisy_well_trap_b",
+            "P5_noisy_well_trap_c",
+            "P5_noisy_well_trap_d"
+          ]
+        },
+        "P6": {
+          "count": 4,
+          "ef_positive_count": 0,
+          "regimes": [
+            "P6_eos_stiff_a",
+            "P6_eos_stiff_b",
+            "P6_eos_stiff_c",
+            "P6_eos_stiff_d"
+          ]
+        }
+      }
+    }
+  },
+  "part2_exact_statistical_audit_vortex_to_prism": {
+    "n_target_conditions": 24,
+    "calibrated_source_thresholds_from_vortex": {
+      "Operator_Isomorphism": -0.172905,
+      "Naive_Update_Ratio": 0.8584,
+      "Short_3Step_Probe": -0.000162
+    },
+    "operator_isomorphism_accuracy": "24/24 (1.0000)",
+    "naive_update_ratio_accuracy": "16/24 (0.6667)",
+    "short_3step_probe_accuracy": "19/24 (0.7917)",
+    "clopper_pearson_exact_95_two_sided_ci": [
+      0.8575,
+      1.0
+    ],
+    "clopper_pearson_exact_95_one_sided_lower_bound": 0.8827,
+    "mcnemar_vs_naive_update_ratio": {
+      "comparator": "Naive_Update_Ratio",
+      "operator_correct": "24/24",
+      "comparator_correct": "16/24",
+      "concordance_2x2": {
+        "both_correct": 16,
+        "operator_only_correct_b": 8,
+        "comparator_only_correct_c": 0,
+        "both_wrong": 0
+      },
+      "exact_two_sided_mcnemar_pvalue_iid_assumption": 0.007812,
+      "regimes_rescued_by_operator": [
+        "P1_flat_shelf_c",
+        "P2_aniso_valley_a",
+        "P2_aniso_valley_b",
+        "P2_aniso_valley_c",
+        "P2_aniso_valley_d",
+        "P3_slow_coherent_a",
+        "P3_slow_coherent_b",
+        "P3_slow_coherent_d"
+      ],
+      "cluster_caveat": "The 24 PRISM regimes comprise 6 archetypes x 4 parameter variants; at the strict archetype-cluster level (N_clusters=6), discordant cluster count is 3/6."
+    },
+    "mcnemar_vs_short_3step_probe": {
+      "comparator": "Short_3Step_Probe",
+      "operator_correct": "24/24",
+      "comparator_correct": "19/24",
+      "concordance_2x2": {
+        "both_correct": 19,
+        "operator_only_correct_b": 5,
+        "comparator_only_correct_c": 0,
+        "both_wrong": 0
+      },
+      "exact_two_sided_mcnemar_pvalue_iid_assumption": 0.0625,
+      "regimes_rescued_by_operator": [
+        "P2_aniso_valley_a",
+        "P2_aniso_valley_b",
+        "P2_aniso_valley_c",
+        "P2_aniso_valley_d",
+        "P6_eos_stiff_a"
+      ],
+      "cluster_caveat": "The 24 PRISM regimes comprise 6 archetypes x 4 parameter variants; at the strict archetype-cluster level (N_clusters=6), discordant cluster count is 2/6."
+    },
+    "reverse_direction_prism_to_vortex_audit": {
+      "calibrated_threshold_from_prism": 0.114055,
+      "zero_shot_accuracy_on_vortex": "16/24 (0.6667)",
+      "misclassified_vortex_regimes": [
+        "V2_oblique_isomem_a",
+        "V2_oblique_isomem_c",
+        "V2_oblique_isomem_d",
+        "V3_leaky_integrator_b",
+        "V3_leaky_integrator_d",
+        "V4_abovegrid_noisy_ortho_a",
+        "V4_abovegrid_noisy_ortho_b",
+        "V4_abovegrid_noisy_ortho_c"
+      ],
+      "structural_cause": "PRISM calibration places tau* = 0.1141 (between -0.2986 and +0.5267), misclassifying V2/V3 subtle oblique/leaky hold cells where RN is already near-optimal and V4 noisy orthogonal writes where EF slightly helps."
+    },
+    "anti_termination_bias_disposition": "Verified zero target/future-residual leakage; Operator_Isomorphism significantly beats Naive_Update_Ratio (24/24 vs 16/24, exact two-sided McNemar p = 0.007812, Clopper-Pearson 95% two-sided lower bound = 0.8575) while missing statistical significance against Short_3Step_Probe at N=24 (24/24 vs 19/24, McNemar p = 0.062500). Preserved honestly under Shared Scientific Assets as a valid one-way operator bridge (not bidirectional unification)."
+  },
+  "part3_u2_competing_baseline_audit": {
+    "external_third_party_repo_imported": false,
+    "overall_classification": "IN_HOUSE_MATHEMATICAL_PROXY_INSPIRED_BY_PREPRINTS",
+    "policies_audited": {
+      "External_EF": {
+        "implementation_type": "Exact standard 1st-order error-feedback recurrence (u_t = A h_t + r_t + w_t; r_{t+1} = u_t - Q(u_t))",
+        "persistent_auxiliary_memory_per_coord": "64 bits (float64 continuous residual r_{t,i}; 128 bits total for 2D state)",
+        "undisturbed_oblique_T128_tangent_mse": 0.0008663
+      },
+      "Bounded_Directional_Rounding (arXiv:2610.15709)": {
+        "implementation_type": "INSPIRED_BY_PROXY (`bounded_directional_round` in `sprint08_u2_isomemory_compensation.py`, lines 63-75, labelled '`arXiv:2610.15709` type'): forces +/- 1-grid-step move whenever Q_RN(z_t) == h_{t-1} and |z_{t,i} - h_{t-1,i}| > tau_frac * Delta (fixed tau_frac = 0.05), without importing author-released code.",
+        "persistent_auxiliary_memory_per_coord": "0 extra residual bits beyond already-stored previous quantized state h_{t-1} on the Delta-grid",
+        "undisturbed_oblique_T128_tangent_mse": 0.0018917,
+        "mse_ratio_vs_External_EF": 2.184,
+        "pre_registered_3x_bar_met": false
+      },
+      "Low_Discrepancy_Dither (arXiv:2609.39185)": {
+        "implementation_type": "INSPIRED_BY_PROXY (`van_der_corput_sequence` base-(2,3) 2D Halton dither + Cranley-Patterson phase shift in `sprint08_u2_isomemory_compensation.py`, lines 48-60 & 181-187, labelled '`arXiv:2609.39185` type'), without importing author-released cache-quantization kernels.",
+        "persistent_auxiliary_memory_per_coord": "0 feedback residual bits (uses shared deterministic step counter t and fixed per-rollout phase seed)",
+        "undisturbed_oblique_T128_tangent_mse": 0.0163545,
+        "mse_ratio_vs_External_EF": 18.88,
+        "pre_registered_3x_bar_met": true
+      },
+      "RN_0bit": {
+        "implementation_type": "Exact IEEE nearest-even grid rounding",
+        "persistent_auxiliary_memory_per_coord": "0 bits",
+        "undisturbed_oblique_T128_tangent_mse": 0.0007828
+      },
+      "SR_0bit": {
+        "implementation_type": "Exact i.i.d. unbiased stochastic rounding",
+        "persistent_auxiliary_memory_per_coord": "0 bits (stateless PRNG draw)",
+        "undisturbed_oblique_T128_tangent_mse": 0.0183853
+      }
+    },
+    "fairness_caveat_for_vortex_independent": "External_EF uses a continuous float64 residual buffer r_t whereas BDR and LDD use 0 feedback-residual bits; future standalone VORTEX evaluation should include quantized k-bit (4-8 bit) residual EF and official upstream code if available."
+  },
+  "audit_passed": true
+}

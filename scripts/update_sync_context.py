@@ -319,6 +319,9 @@ def render_sync_context_markdown(
     anomalies: list[dict[str, Any]],
     predictions: list[dict[str, Any]],
     tot_runs: list[dict[str, Any]],
+    migration_map: dict[str, Any],
+    transfer_audit: dict[str, Any],
+    prism_check: dict[str, Any],
     ast_audit: dict[str, Any],
     tracked_count: int,
 ) -> str:
@@ -334,6 +337,12 @@ def render_sync_context_markdown(
     u2 = s08["u2"]["metrics"]
     u3 = s08["u3"]["metrics"]
     oc = scorecard_r6["outcome_counts"]
+    cat_counts = migration_map.get("category_counts", {})
+    stat_v2p = transfer_audit["part2_exact_statistical_audit_vortex_to_prism"]
+    p_mcn_naive = stat_v2p["mcnemar_vs_naive_update_ratio"]["exact_two_sided_mcnemar_pvalue_iid_assumption"]
+    p_mcn_probe = stat_v2p["mcnemar_vs_short_3step_probe"]["exact_two_sided_mcnemar_pvalue_iid_assumption"]
+    cp95_lo = stat_v2p["clopper_pearson_exact_95_two_sided_ci"][0]
+    c3_ind = prism_check["check2_exact_schur_boundary_and_static_diagonal_ceiling"]["static_diagonal_c3_effective_unlock_ceiling"]
 
     s08_anoms = [a for a in anomalies if a["id"].startswith("ANOM-S08-")]
     prior_anom_count = len(anomalies) - len(s08_anoms)
@@ -347,55 +356,58 @@ def render_sync_context_markdown(
 
 > **Usage**: Copy-paste this entire file (<200 lines) to synchronize **Gemini / ChatGPT / Antigravity**.
 > **Canonical SSOT**: `https://github.com/genta2223/project-atlas` (`main`) + Mirrored to `G:\\マイドライブ\\project-atlas`
-> **Current Mode**: **PURE DISCOVERY PHASE** — Paper/Preprint/Review Mode **STRICTLY FROZEN** (`Discovery-to-Review Gate: 71/100 LOCKED` [`-4` pts honest Round 6 correction, range `71–79`]; unlock requires $\\ge 85/100$, $\\ge 15/20$ all active axes, 0 fatal disqualifiers, 2 consecutive passes).
-> **Active Scope (`meta/track_scope_revision.md`)**: **`PRISM (ACTIVE) × VORTEX (ACTIVE_PRIMARY)` Two-Axis Core** | **`HOLONOMY (ARCHIVED_FROZEN)`** (`10` withdrawn claims & `10` preserved assets in `meta/withdrawn_claims.md`).
+> **Unified Program Status (`meta/final_unified_verdict.md`)**: **`CLOSED_LOCKED` at `66/100`** (`49 -> 56 -> 65 -> 73 -> 75 -> 71 -> 66 CLOSED_LOCKED`; Paper/Preprint Mode **STRICTLY FROZEN**, `0` `.tex`/`.pdf` files, **no unified Sprint 09**).
+> **Binding ToT Round 7 Decision (`12/12` Unanimous)**: **`{scorecard_r6['post_sprint08_decision_tree_indication']}`** — Non-destructively migrated (`meta/asset_migration_map.json`: `{migration_map.get('total_mapped_tracked_files', tracked_count)}` files = `PRISM:{cat_counts.get('PRISM', 0)}`, `VORTEX:{cat_counts.get('VORTEX', 0)}`, `SHARED:{cat_counts.get('SHARED', 0)}`, `HOLONOMY_ARCHIVE:{cat_counts.get('HOLONOMY_ARCHIVE', 0)}`, `META:{cat_counts.get('META', 0)}`). Post-split `PRISM_INDEPENDENT` & `VORTEX_INDEPENDENT` start at **`initial_score: NOT_ASSIGNED`**.
 > **Last Automated Sync (UTC)**: `{now_utc}`
 
 ---
 
-## 1. Two-Axis Unifying Core (`PRISM × VORTEX`) & ToT Round 6–7 Blind Governance
+## 1. Final Closeout Verdict, ToT Round 7 Reconciliation, & Audit Governance
 - **Predecessor**: `genta2223/project-janus` frozen at `v1.0.0-preprint` (`e5ce53f`, `51/51` SHA-256 PASS). Never touch `project-janus`.
-- **Two-Axis Core**: Finite-precision systems separate **Write-Deficit** (sub-grid intentional update erasure, rescued by residual `Error Feedback` / persistent optimizer moments via $s_{{k+1}} = J_k s_k + (I - J_k) r_k$) from **Retention-Corruption** (hold-phase disturbance drift, where `0`-bit nonlinear / normal contraction $|\\lambda|<1$ rejects off-manifold noise while tangent EF bounds internal oblique rounding to $|p^\\top d_t| \\le \\frac{{\\Delta}}{{2}}\\|p\\|_1$).
-- **ToT Round 6 Official Gate (`meta/tot_round6_blind_comparison.md`)**: Gemini pre-committed (`edf25bc`: **`79/100`** `[13,16,18,19,13]`) vs ChatGPT blind (**`71/100`** `[9,15,17,19,11]`) — **Axis 4 exact `19/20` match**, official **`71/100 LOCKED`** (`discovery/discovery_to_review_gate.yaml` untouched pending Round 7 reconciliation).
-- **ToT Round 7 Gemini Blind Pre-Commitment (`meta/independent_predictions/tot_round7_gemini_blind.md`)**: Re-scored unified program at **`68/100 LOCKED`** (`-3` vs `71`: `[11, 14, 16, 19, 8]`) with **unanimous `6/6` recommendation for `{scorecard_r6['post_sprint08_decision_tree_indication']}`** into 3 independent asset packages (`VORTEX`, `PRISM`, `Meta-ToT`); ChatGPT Round 7 blind response **`PENDING`**.
-- **Audit Status**: CPU multi-core (`ProcessPoolExecutor`), **`AST assert == {ast_audit['total_asserts']}`** across `{ast_audit['files_checked']}` `.py` files (`PASS`), SHA-256 manifests (`audit/sha256_manifest.txt`, `sprint02..08`) **`{tracked_count}/{tracked_count}` (100% PASS)**, `{len(predictions)}` pre-registered predictions (`10` R6 scored in `results/sprint08/prediction_scorecard_r6.json`), `{len(anomalies)}` anomalies, `{len(tot_runs)}` ToT runs (`runs_index.jsonl`), `12` prior-art clusters (`literature/atlas_novelty_matrix.md`), `0` `.tex`/`.pdf` files.
+- **ToT Round 7 Final Reconciliation (`meta/tot_round7_blind_comparison.md`)**: Gemini pre-committed (`d0df0d2`: **`68/100`** `[11,14,16,19,8]`) vs ChatGPT blind (**`66/100`** `[8,14,15,19,10]`) — **Axes 2 (`14/20`) & 4 (`19/20`) exact integer match**, unanimous **`case_B_SPLIT_INTO_INDEPENDENT_STUDIES`**, final unified gate **`66/100 CLOSED_LOCKED`**.
+- **Master Claim Ledger (`meta/final_unified_verdict.md`)**: **`10` Verified & Migrated** (`VC-01..10`) | **`5` Inconclusive** (`IC-01..05`) | **`10` Withdrawn** (`WC-01..10` in `meta/withdrawn_claims.md`).
+- **Closeout Scoped Audits (`scripts/audit_closeout_transfer_and_assets.py`)**:
+  - **Action 1 (`results/closeout/transfer_and_baseline_audit.json` — Anti-Termination-Bias Guard)**: Verified **zero target/future-residual leakage** in `U3-A` `VORTEX -> PRISM` **`24/24` (`1.0000`)** one-way transfer (`Clopper-Pearson 95% lower = {cp95_lo:.4f}`, exact two-sided McNemar vs `Naive 16/24` **`p = {p_mcn_naive:.6f}`**, vs `Probe3 19/24` `p = {p_mcn_probe:.4f}`, preserved under `SHARED`); documented `U2` `LDD` (`arXiv:2609.39185`) & `BDR` (`arXiv:2610.15709`) as **in-house `INSPIRED_BY_PROXY` implementations** (`0` residual bits vs `External_EF` `float64` residual).
+  - **Action 2 (`results/closeout/prism_independent_check.json`)**: Zero-reuse independent SymPy + `float64` check re-verified $f(a,b)=(a,a^2b^2)$ initial $(f_0,J_0,K_0,\nabla L_0)$ equivalence (`(0,1)` vs `(0,0)`) with $\\ddot{{f}}_2(0)=2\\neq 0$ separation, and exact Schur bound $\\eta_b < (2-257\\eta_a)/(4-2\\eta_a)$ with static `C3` ceiling **`{c3_ind:.6f} < 0.0625`** (`PASS=True`).
+- **Audit Status**: **`AST assert == {ast_audit['total_asserts']}`** across `{ast_audit['files_checked']}` `.py` files (`PASS`), SHA-256 manifests (`audit/sha256_manifest.txt`, `sprint02..08`) **`{tracked_count}/{tracked_count}` (100% PASS)**, `{len(predictions)}` pre-registered predictions, `{len(anomalies)}` anomalies, `{len(tot_runs)}` ToT runs (`runs_index.jsonl`), `12` prior-art clusters, `0` `.tex`/`.pdf` files.
 
 ---
 
-## 2. Sprints 01–07 Condensed Foundation (`6106269` $\\to$ `f03cd1a`)
+## 2. Sprints 01–07 Condensed Foundation (`6106269` $\\to$ `f03cd1a`, 100% Preserved)
 - **Sprints 01–06**: Exact $(f_0,K_0)$ split; `7400` measure-zero PSFG breakpoints + Schur `{z3['static_C3_exact_schur_ceiling']:.6f} < 0.0625`; fixed-$R=0.032$ radial drift; equal-cov Noise A vs B; SpinQuant Upper-Clip vs Lower-Freeze; SSM (`RN-QAT×EF` `{z1['ssm_ErrorFeedback_J']:.3f}`) vs GRU (`SR-QAT×EF` `{z1['gru_SRQAT_ErrorFeedback_J']:.3f}`).
 - **Sprint 07 (`W1`–`W3`)**: Equal-output-margin shock (`SR_QAT_GRU {w1['sr_gru_margin_shock_sr_recovery']:.4f}` vs `RN_QAT_GRU {w1['rn_gru_margin_shock_sr_recovery']:.4f}`, SSM SR slope `{w1['ssm_sr_loglog_alpha_32_128']:.4f}`); toy Binary (`{w2['w2a_binary_T128_Int_minus_EF_acc']:+.4f}`) vs Continuous (`{w2['w2a_continuous_T128_Int_minus_EF_acc']:+.4f}`) sign flip & $d=16$ `Quantized_LSTM` (`{w2['d16_lstm_binary_0bit_SRQAT_J']:.4f}`); 7-way `1`-bit ablation (`{w3['w3b_actual_1bit_minimax']:.4f}`, `{w3['w3b_gain_over_random_shuffled']:+.4f}`); paired $5\\times 2$ `BF16/FP64` (`momentum` $I_M={w3['w3c_momentum_interaction_I_M']:+.4f}$); `W3-A` `|I_PVH|={w3['w3a_max_abs_3way_interaction_I_PVH']:.4f}` falsification (`HOLONOMY` archived).
 
 ---
 
 <!-- AUTO_STATUS_START -->
-## 3. Latest Execution Status — Sprint 08 Pure Discovery (`U1` / `U2` / `U3` & `R6-P01..P10` Scorecard)
+## 3. Final Unified Sprint Execution Record — Sprint 08 (`U1` / `U2` / `U3` & `R6-P01..P10` Scorecard)
 
 ### U1 — Write-Deficit vs. Retention-Corruption Temporal EF Factorization & 3-Control GRU Shock (`results/sprint08/u1/sprint08_u1_write_hold_factorization.json`)
 - **U1-A (`4×5` Error Condition $\\times$ EF Window on Confirmation $d=16$ `SSM / GRU / Quantized_LSTM` — `R6-P01`)**:
   - Under **Write-Deficit (`W1N0`)**: Write-Only EF (`E10 - E00`) achieves **`{u1['W1N0_E10_write_EF_gain']:+.4f}`** vs Hold-Only EF (`E01 - E00`) **`{u1['W1N0_E01_hold_EF_gain']:+.4f}`** (`{u1['W1N0_E10_over_E01_ratio']:.2f}x` ratio; `W1N1` `E11_reset - E00 = {u1['W1N1_E11_reset_minus_E00']:+.4f}`, `carry - reset = {u1['W1N1_carry_minus_reset']:+.4f}`).
   - Under **Pure Hold Disturbance (`W0N1`)**: `0`-bit `SR-QAT` gated hold (`GRU/LSTM` `E00`) beats `RN-QAT` on Binary by **`{u1['W0N1_binary_gated_SR_minus_RN_E00']:+.4f}`**, while Hold-Only EF (`E01 - E00`) shifts from **`{u1['W0N1_E01_gain_binary_SRQAT']:+.4f}`** (Binary) to **`{u1['W0N1_E01_gain_continuous_SRQAT']:+.4f}`** (Continuous; diff **`{u1['W0N1_E01_cont_minus_bin']:+.4f}`**); exact $\\Delta J$ identity error `{u1['max_decomp_identity_err']:.2e}`.
-- **U1-B (3-Control `SR_QAT_GRU` vs `RN_QAT_GRU` Shock Restoration — `R6-P02`)**: Recovery advantage `SR - RN`: Output-matched **`{u1['GRU_Output_matched_SR_minus_RN_recovery']:+.4f}`**, State-L2-matched **`{u1['GRU_State_matched_SR_minus_RN_recovery']:+.4f}`**, Relative-matched **`{u1['GRU_Relative_matched_SR_minus_RN_recovery']:+.4f}`** (min gap `{u1['GRU_3control_min_recovery_gap']:+.4f}`, max wrong-attractor flip ratio **`{u1['GRU_3control_max_wrong_flip_ratio']:.3f}x`**).
+- **U1-B (3-Control `SR_QAT_GRU` vs `RN_QAT_GRU` Shock Restoration — `R6-P02` FALSIFIED)**: Recovery advantage `SR - RN`: Output-matched **`{u1['GRU_Output_matched_SR_minus_RN_recovery']:+.4f}`**, State-L2-matched **`{u1['GRU_State_matched_SR_minus_RN_recovery']:+.4f}`**, Relative-matched **`{u1['GRU_Relative_matched_SR_minus_RN_recovery']:+.4f}`** (min gap `{u1['GRU_3control_min_recovery_gap']:+.4f}`, max wrong-attractor flip ratio **`{u1['GRU_3control_max_wrong_flip_ratio']:.3f}x`**).
 
-### U2 — 2D Iso-Memory Compensation Phase Diagram vs. 2026 Baselines (`results/sprint08/u2/sprint08_u2_isomemory_compensation.json`)
+### U2 — 2D Iso-Memory Compensation Phase Diagram vs. 2026 Proxy Baselines (`results/sprint08/u2/sprint08_u2_isomemory_compensation.json`)
 - **Exact Bounds & Tangent Noise Limit (`R6-P03..P05`)**: `float64` iso-memory drift `{u2['max_float64_iso_err']:.2e}`; undisturbed `External_EF` bound $|p_\\phi^\\top d_t| \\le \\frac{{\\Delta}}{{2}}\\|p_\\phi\\|_1$ has **`{u2['ef_bound_violations']}` violations** (`max ratio = {u2['max_ef_bound_ratio']:.4f}`); tangent noise $\\mathrm{{MSE}}_{{\\mathrm{{EF}}}}/(T\\sigma_w^2) = {u2['ef_tangent_noise_over_T_sigma2']:.4f}$.
-- **Normal-Contraction $\\times$ Tangent-EF Complementarity & 2026 Baselines (`R6-P06, P07`)**: Under oblique normal noise, `$(\\lambda=0.5 + \\mathrm{{EF}})$` cuts total 2D MSE by **`{u2['oblique_normal_dist_total_mse_ratio_lam1_over_lam05']:.2f}x`** vs `$(\\lambda=1.0 + \\mathrm{{EF}})$` and cuts tangent MSE by **`{u2['oblique_normal_dist_tangent_mse_ratio_0bit_over_EF']:.2f}x`** vs `0`-bit `RN/SR`. On undisturbed oblique $T=128$ hold, `External_EF` beats `Low_Discrepancy_Dither` (`arXiv:2609.39185`) by **`{u2['undisturbed_oblique_LDD_over_EF_mse_ratio']:.2f}x`** and `Bounded_Directional_Rounding` (`arXiv:2610.15709`) by **`{u2['undisturbed_oblique_BDR_over_EF_mse_ratio']:.2f}x`**.
+- **Normal-Contraction $\\times$ Tangent-EF Complementarity & Proxy Baselines (`R6-P06, P07`)**: Under oblique normal noise, `$(\\lambda=0.5 + \\mathrm{{EF}})$` cuts total 2D MSE by **`{u2['oblique_normal_dist_total_mse_ratio_lam1_over_lam05']:.2f}x`** vs `$(\\lambda=1.0 + \\mathrm{{EF}})$` and cuts tangent MSE by **`{u2['oblique_normal_dist_tangent_mse_ratio_0bit_over_EF']:.2f}x`** vs `0`-bit `RN/SR`. On undisturbed oblique $T=128$ hold, `External_EF` (`float64` residual) beats `0`-residual-bit proxy `Low_Discrepancy_Dither` (`arXiv:2609.39185` type) by **`{u2['undisturbed_oblique_LDD_over_EF_mse_ratio']:.2f}x`** and proxy `Bounded_Directional_Rounding` (`arXiv:2610.15709` type) by **`{u2['undisturbed_oblique_BDR_over_EF_mse_ratio']:.2f}x`**.
 
 ### U3 — Unified EF Operator Isomorphism, 48-Pair BF16 Bootstrap CI, & HOLONOMY Closeout (`results/sprint08/u3/sprint08_u3_bidirectional_mechanism.json`)
-- **U3-A (Exact $s_{{k+1}} = J_k s_k + (I - J_k) r_k$ & Zero-Shot Bidirectional Transfer — `R6-P09`)**: Exact operator residual **`{u3['max_operator_identity_err']:.2e}`**; zero-shot `Operator_Isomorphism` sign accuracy **`VORTEX -> PRISM = {u3['VORTEX_to_PRISM_operator_zero_shot_acc']:.4f}`** (`Naive={u3['VORTEX_to_PRISM_naive_ratio_zero_shot_acc']:.4f}`, `Probe3={u3['VORTEX_to_PRISM_probe3_zero_shot_acc']:.4f}`) & **`PRISM -> VORTEX = {u3['PRISM_to_VORTEX_operator_zero_shot_acc']:.4f}`** (`Naive={u3['PRISM_to_VORTEX_naive_ratio_zero_shot_acc']:.4f}`, `Probe3={u3['PRISM_to_VORTEX_probe3_zero_shot_acc']:.4f}`).
+- **U3-A (Exact $s_{{k+1}} = J_k s_k + (I - J_k) r_k$ & One-Way Transfer — `R6-P09`)**: Exact operator residual **`{u3['max_operator_identity_err']:.2e}`**; zero-shot `Operator_Isomorphism` sign accuracy **`VORTEX -> PRISM = {u3['VORTEX_to_PRISM_operator_zero_shot_acc']:.4f}`** (`24/24`, `Naive={u3['VORTEX_to_PRISM_naive_ratio_zero_shot_acc']:.4f}`, `Probe3={u3['VORTEX_to_PRISM_probe3_zero_shot_acc']:.4f}`) & **`PRISM -> VORTEX = {u3['PRISM_to_VORTEX_operator_zero_shot_acc']:.4f}`** (`16/24`, `Naive={u3['PRISM_to_VORTEX_naive_ratio_zero_shot_acc']:.4f}`, `Probe3={u3['PRISM_to_VORTEX_probe3_zero_shot_acc']:.4f}`).
 - **U3-B (Pooled `48`-Pair [`+32` Fresh] $L=8$ `BF16 vs FP64` Bootstrap CI — `R6-P08`)**: `fixed_GD` $\\Delta P_{{\\mathrm{{prec}}}} = {u3['pooled48_fixed_GD_DeltaP_prec']:+.4f}$; `momentum` **$I_M = {u3['pooled48_momentum_I_M']:+.4f}$ (`95% CI [{u3['pooled48_momentum_I_M_ci95_lo']:+.4f}, {u3['pooled48_momentum_I_M_ci95_hi']:+.4f}]`)**; `sign_memory` **$I_M = {u3['pooled48_sign_memory_I_M']:+.4f}$ (`95% CI [{u3['pooled48_sign_memory_I_M_ci95_lo']:+.4f}, {u3['pooled48_sign_memory_I_M_ci95_hi']:+.4f}]`)**.
 - **U3-C (HOLONOMY TOST Closeout — `R6-P10`)**: $\\|\\phi_{{UV}}(0)-\\phi_{{VU}}(0)\\|_2 = {u3['holonomy_step0_phi_L2_diff']:.4f} \\to {u3['holonomy_step16_phi_L2_diff']:.4f}$ at step 16; $\\Delta J(16) = {u3['holonomy_step16_mean_Delta_J']:+.5f}$, `90% CI [{u3['holonomy_step16_ci90_lo']:+.5f}, {u3['holonomy_step16_ci90_hi']:+.5f}]` inside $(-0.02, +0.02)$ (**`TOST p = {u3['holonomy_tost_pvalue']:.2e}`, equivalent=`{u3['holonomy_tost_equivalent']}`**).
 
-### Sprint 08 R6 Scorecard (`results/sprint08/prediction_scorecard_r6.json` — `10` Scored) & Decision Tree Indication
-- **Scorecard**: `CONFIRMED`: `{oc.get('CONFIRMED', 0)}` | `PARTIALLY_CONFIRMED`: `{oc.get('PARTIALLY_CONFIRMED', 0)}` | `FALSIFIED`: `{oc.get('FALSIFIED', 0)}` | **Decision Tree**: **`{scorecard_r6['post_sprint08_decision_tree_indication']}`**.
-- **Prior Anomalies (`{prior_anom_count}`)**: `S03` (`6`), `S04` (`7`), `S05` (`6`), `S06` (`4`), `S07` (`3`); **New in Sprint 08 (`{len(s08_anoms)}`)**:
+### Sprint 08 R6 Scorecard (`results/sprint08/prediction_scorecard_r6.json` — `10` Scored) & Final Disposition
+- **Scorecard**: `CONFIRMED`: `{oc.get('CONFIRMED', 0)}` | `PARTIALLY_CONFIRMED`: `{oc.get('PARTIALLY_CONFIRMED', 0)}` | `FALSIFIED`: `{oc.get('FALSIFIED', 0)}` | **Final Outcome**: **`{scorecard_r6['post_sprint08_decision_tree_indication']}` (`66/100 CLOSED_LOCKED`)**.
+- **Prior Anomalies (`{prior_anom_count}`)**: `S03` (`6`), `S04` (`7`), `S05` (`6`), `S06` (`4`), `S07` (`3`); **Sprint 08 (`{len(s08_anoms)}`)**:
 {s08_anom_bullets}
 <!-- AUTO_STATUS_END -->
 
 ---
 
-## 4. Next Steps (ToT Round 7 Blind Reconciliation Under `meta/track_scope_revision.md` — Official Gate `71/100 LOCKED`)
-1. Receive ChatGPT's independent **6-Persona ToT Round 7** blind response and reconcile against Gemini's pre-committed `TOT-R7-S08` record (`68/100 LOCKED`, unanimous `6/6` `{scorecard_r6['post_sprint08_decision_tree_indication']}` into `VORTEX`, `PRISM`, and `Meta-ToT` independent asset packages).
+## 4. Post-Closeout Independent Study Governance (`initial_score: NOT_ASSIGNED`)
+1. **Unified Project ATLAS is officially closed (`66/100 CLOSED_LOCKED`)**: Do **not** launch a unified Sprint 09 or author unified manuscripts.
+2. **Independent Studies (`Study A: PRISM_INDEPENDENT`, `Study B: VORTEX_INDEPENDENT`)**: Start at `initial_score: NOT_ASSIGNED` (`paper_packaging_frozen: true`), importing verified building blocks from `meta/asset_migration_map.json` only after standalone proposition lock and independent gate evaluation.
 """
     lines = len(content.splitlines())
     if lines > 200:
@@ -431,6 +443,16 @@ def main() -> int:
     predictions = load_jsonl(REPO_ROOT / "discovery" / "prediction_registry.jsonl")
     tot_runs = load_jsonl(REPO_ROOT / "meta" / "tot_benchmarks" / "runs_index.jsonl")
 
+    migration_map_path = REPO_ROOT / "meta" / "asset_migration_map.json"
+    transfer_audit_path = REPO_ROOT / "results" / "closeout" / "transfer_and_baseline_audit.json"
+    prism_check_path = REPO_ROOT / "results" / "closeout" / "prism_independent_check.json"
+    for req_p in (migration_map_path, transfer_audit_path, prism_check_path):
+        if not req_p.exists():
+            raise FileNotFoundError(f"Missing required closeout artifact: {req_p}")
+    migration_map = json.loads(migration_map_path.read_text(encoding="utf-8"))
+    transfer_audit = json.loads(transfer_audit_path.read_text(encoding="utf-8"))
+    prism_check = json.loads(prism_check_path.read_text(encoding="utf-8"))
+
     scorecard_r6 = build_sprint08_r6_scorecard(s08, predictions)
     scorecard_path = REPO_ROOT / "results" / "sprint08" / "prediction_scorecard_r6.json"
     scorecard_path.parent.mkdir(parents=True, exist_ok=True)
@@ -452,6 +474,9 @@ def main() -> int:
         anomalies,
         predictions,
         tot_runs,
+        migration_map,
+        transfer_audit,
+        prism_check,
         ast_audit,
         prelim["total_entries"],
     )
@@ -480,7 +505,7 @@ def main() -> int:
         f"Tree={scorecard_r6['post_sprint08_decision_tree_indication']}"
     )
     print(f"[SYNC] SYNC_CONTEXT.md -> {sync_path} ({sync_lines} lines <= 200)")
-    print(f"[DISCOVERY] Predictions={len(predictions)} | Anomalies={len(anomalies)} | Gate=71/100 LOCKED | Paper artifacts=0")
+    print(f"[DISCOVERY] Predictions={len(predictions)} | Anomalies={len(anomalies)} | Gate=66/100 CLOSED_LOCKED (case_B) | Paper artifacts=0")
     print(f"[AUDIT] AST assert == 0 -> {ast_audit['passed']} ({ast_audit['total_asserts']} asserts across {ast_audit['files_checked']} .py files)")
     for m_rel, rep in reports.items():
         print(f"[AUDIT] {m_rel} -> {rep['verified_entries']}/{rep['total_entries']} PASS={rep['passed']}")

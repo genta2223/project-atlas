@@ -1,0 +1,981 @@
+{
+  "schema": "atlas.asset_migration_map.v1",
+  "generated_at_utc": "2026-12-13T11:21:51+00:00",
+  "unified_program_status": "CLOSED_LOCKED_66_OF_100",
+  "decision_tree_outcome": "case_B_SPLIT_INTO_INDEPENDENT_STUDIES",
+  "non_destructive_guarantee": "Zero Sprint 01-08 files deleted, moved, or mutated; logical partition only.",
+  "post_split_scoring_policy": {
+    "PRISM_INDEPENDENT": {
+      "initial_score": "NOT_ASSIGNED",
+      "paper_packaging_frozen": true
+    },
+    "VORTEX_INDEPENDENT": {
+      "initial_score": "NOT_ASSIGNED",
+      "paper_packaging_frozen": true
+    }
+  },
+  "total_mapped_tracked_files": 157,
+  "category_counts": {
+    "PRISM": 42,
+    "VORTEX": 30,
+    "SHARED": 20,
+    "HOLONOMY_ARCHIVE": 21,
+    "META": 44
+  },
+  "files_by_category": {
+    "PRISM": [
+      "discovery/E1_history_precision/sprint04_x1_equivalence_breaking.py",
+      "discovery/E1_history_precision/sprint05_y1_moment_matched_rounding.py",
+      "discovery/E2_noise_recovery/sprint03_e2_stochastic_escape.py",
+      "discovery/E3_response_depth/sprint03_e3_response_depth.py",
+      "discovery/E3_response_depth/sprint04_x2_precision_stability_window.py",
+      "discovery/E3_response_depth/sprint05_y2_control_rank_precision_shelf.py",
+      "discovery/E3_response_depth/sprint06_z3_control_information_memory.py",
+      "results/closeout/prism_independent_check.json",
+      "results/prism/sprint01_prism.json",
+      "results/sprint02/prism/prism_qg_epsilon_sweep.csv",
+      "results/sprint02/prism/prism_qg_quantized_phase_transition.csv",
+      "results/sprint02/prism/sprint02_prism_qualitative.json",
+      "results/sprint03/e2/e2_part1_stochastic_rounding_harmonic.csv",
+      "results/sprint03/e2/e2_part2_stagnation_diagnostic_matrix.csv",
+      "results/sprint03/e2/e2_part3_history_noise_direction_reversal.csv",
+      "results/sprint03/e2/sprint03_e2_stochastic_escape.json",
+      "results/sprint03/e3/e3_part1_symbolic_response_depth.csv",
+      "results/sprint03/e3/e3_part2_continuous_ode_visibility.csv",
+      "results/sprint03/e3/e3_part2_triple_boundary_quantized.csv",
+      "results/sprint03/e3/sprint03_e3_response_depth.json",
+      "results/sprint04/x1/sprint04_x1_equivalence_breaking.json",
+      "results/sprint04/x1/x1a_dk2_rotational_equivalence_breaking.csv",
+      "results/sprint04/x1/x1b_natural_mlp_history_quantization.csv",
+      "results/sprint04/x2/sprint04_x2_precision_stability_window.json",
+      "results/sprint04/x2/x2a_psfg_phase_grid.csv",
+      "results/sprint04/x2/x2b_interventions.csv",
+      "results/sprint04/x2/x2c_growth_clock_collapse.csv",
+      "results/sprint05/y1/sprint05_y1_moment_matched_rounding.json",
+      "results/sprint05/y1/y1a_fixed_norm_causal_5way.csv",
+      "results/sprint05/y1/y1a_signed_nonconvex_falsification.csv",
+      "results/sprint05/y1/y1b_moment_matched_counterexample.csv",
+      "results/sprint05/y2/sprint05_y2_control_rank_precision_shelf.json",
+      "results/sprint05/y2/y2a_pi_depth_collapse.csv",
+      "results/sprint05/y2/y2a_pure_bf16_depth_sweep.csv",
+      "results/sprint05/y2/y2b_control_hierarchy_c0_c6.csv",
+      "results/sprint05/y2/y2c_deep_natural_mlp_bf16_int8.csv",
+      "results/sprint06/z3/sprint06_z3_control_information_memory.json",
+      "results/sprint06/z3/z3b_pure_bf16_memory_bit_hierarchy.csv",
+      "results/sprint07/w3/w3c_5x2_optimizer_bf16_vs_fp64_factorial.csv",
+      "results/sprint08/u3/u3b_48pair_bf16_fp64_confirmation.csv",
+      "tracks/prism/sprint01_prism_exact_response.py",
+      "tracks/prism/sprint02_prism_qualitative.py"
+    ],
+    "VORTEX": [
+      "discovery/E4_natural_models/sprint04_x3_learned_ssm_transfer.py",
+      "discovery/E4_natural_models/sprint05_y3_cross_track_adversarial_transfer.py",
+      "discovery/E4_natural_models/sprint06_z1_selective_state_mobility.py",
+      "discovery/E4_natural_models/sprint07_w1_causal_restoration.py",
+      "discovery/E4_natural_models/sprint07_w2_compensation_crossover.py",
+      "discovery/E4_natural_models/sprint08_u1_write_hold_factorization.py",
+      "discovery/E4_natural_models/sprint08_u2_isomemory_compensation.py",
+      "results/sprint04/x3/sprint04_x3_learned_ssm_transfer.json",
+      "results/sprint04/x3/x3a_learned_ssm_2x2_precision.csv",
+      "results/sprint04/x3/x3b_orthogonal_rotation_breaking.csv",
+      "results/sprint04/x3/x3c_vortex_ecr_switching.csv",
+      "results/sprint05/y3/y3a_spinquant_rotation_crossover.csv",
+      "results/sprint05/y3/y3c_vortex_moment_matched_noise.csv",
+      "results/sprint06/z1/sprint06_z1_selective_state_mobility.json",
+      "results/sprint06/z1/z1_mobility_retention_frontier_sweep.csv",
+      "results/sprint06/z1/z1_same_system_conflict_all_runs.csv",
+      "results/sprint07/w1/sprint07_w1_causal_restoration.json",
+      "results/sprint07/w1/w1a_model_margin_and_jacobian_intervention.csv",
+      "results/sprint07/w1/w1a_perturbation_contraction_sweep.csv",
+      "results/sprint07/w1/w1b_ssm_sr_variance_growth.csv",
+      "results/sprint07/w2/sprint07_w2_compensation_crossover.json",
+      "results/sprint07/w2/w2a_minimal_compensation_crossover_phase_diagram.csv",
+      "results/sprint07/w2/w2b_3arch_d16_discrete_vs_continuous_crossover.csv",
+      "results/sprint08/u1/sprint08_u1_write_hold_factorization.json",
+      "results/sprint08/u1/u1a_write_hold_4x4_temporal_ef_factorization.csv",
+      "results/sprint08/u1/u1b_gru_3control_shock_restoration.csv",
+      "results/sprint08/u2/sprint08_u2_isomemory_compensation.json",
+      "results/sprint08/u2/u2a_isomemory_phase_diagram.csv",
+      "results/vortex/sprint01_vortex.json",
+      "tracks/vortex/sprint01_vortex_memory_noise.py"
+    ],
+    "SHARED": [
+      "common/__init__.py",
+      "common/audit_utils.py",
+      "common/discovery_ledger.py",
+      "common/ecr_metrics.py",
+      "common/experiment_schema.py",
+      "discovery/E3_response_depth/sprint06_z2_predictor_information_limit.py",
+      "discovery/E3_response_depth/sprint08_u3_bidirectional_mechanism.py",
+      "ensemble/sprint02_frg_litmus.py",
+      "results/closeout/transfer_and_baseline_audit.json",
+      "results/ensemble/sprint01_summary.json",
+      "results/sprint02/ensemble/ensemble_verdict.json",
+      "results/sprint02/ensemble/frg_litmus_dataset.csv",
+      "results/sprint02/ensemble/structural_vs_effective_taxonomy.csv",
+      "results/sprint05/y3/sprint05_y3_cross_track_adversarial_transfer.json",
+      "results/sprint05/y3/y3b_vortex_to_prism_gramian_runs.csv",
+      "results/sprint06/z2/sprint06_z2_predictor_information_limit.json",
+      "results/sprint06/z2/z2a_chi_active_counterexamples.csv",
+      "results/sprint06/z2/z2b_mlp_within_condition_runs.csv",
+      "results/sprint08/u3/sprint08_u3_bidirectional_mechanism.json",
+      "results/sprint08/u3/u3a_bidirectional_ef_operator_transfer.csv"
+    ],
+    "HOLONOMY_ARCHIVE": [
+      "discovery/E1_history_precision/sprint03_e1_history_precision.py",
+      "discovery/E3_response_depth/sprint07_w3_parameter_state_history_integration.py",
+      "results/holonomy/sprint01_holonomy.json",
+      "results/sprint02/prism_holonomy/prism_holonomy_seed_grid.csv",
+      "results/sprint02/prism_holonomy/sprint02_prism_holonomy.json",
+      "results/sprint02/vortex_holonomy/sprint02_vortex_holonomy.json",
+      "results/sprint02/vortex_holonomy/vortex_holonomy_hidden_order_phase_map.csv",
+      "results/sprint02/vortex_holonomy/vortex_holonomy_jsr_precision_sweep.csv",
+      "results/sprint03/e1/e1_part1_single_gate_phase_sweep.csv",
+      "results/sprint03/e1/e1_part2_l2_vs_linf_2d_phase_diagram.csv",
+      "results/sprint03/e1/sprint03_e1_history_precision.json",
+      "results/sprint05/y3/y3c_vortex_noise_order_holonomy.csv",
+      "results/sprint06/z2/z2c_linear_vs_nonnormal_noise_order.csv",
+      "results/sprint06/z3/z3c_1bit_hidden_history_policies.csv",
+      "results/sprint07/w3/sprint07_w3_parameter_state_history_integration.json",
+      "results/sprint07/w3/w3a_3track_rank2_adapter_2x2x2_factorial.csv",
+      "results/sprint07/w3/w3b_7way_1bit_history_ablation.csv",
+      "results/sprint08/u3/u3c_holonomy_tost_closeout.csv",
+      "tracks/holonomy/sprint01_holonomy_hidden_order.py",
+      "tracks/holonomy/sprint02_prism_holonomy.py",
+      "tracks/vortex/sprint02_vortex_holonomy.py"
+    ],
+    "META": [
+      ".gitattributes",
+      ".gitignore",
+      "DECISION_LOG.md",
+      "README.md",
+      "SYNC_CONTEXT.md",
+      "discovery/anomaly_registry.jsonl",
+      "discovery/discovery_to_review_gate.yaml",
+      "discovery/prediction_registry.jsonl",
+      "literature/atlas_novelty_matrix.md",
+      "meta/asset_migration_map.json",
+      "meta/exploration_ablation.jsonl",
+      "meta/final_unified_verdict.md",
+      "meta/independent_predictions/tot_round2_gemini_blind.md",
+      "meta/independent_predictions/tot_round3_gemini_blind.md",
+      "meta/independent_predictions/tot_round4_gemini_blind.md",
+      "meta/independent_predictions/tot_round5_gemini_blind.md",
+      "meta/independent_predictions/tot_round6_gemini_blind.md",
+      "meta/independent_predictions/tot_round7_gemini_blind.md",
+      "meta/tot_ablation_log.md",
+      "meta/tot_benchmarks/r2_frozen_bundle/arm_a_baseline.md",
+      "meta/tot_benchmarks/r2_frozen_bundle/arm_b_standard_tot.md",
+      "meta/tot_benchmarks/r2_frozen_bundle/arm_c_6persona_anticonsensus.md",
+      "meta/tot_benchmarks/r2_frozen_bundle/arm_d_token_matched_control.md",
+      "meta/tot_benchmarks/r2_frozen_bundle/bundle_manifest.json",
+      "meta/tot_benchmarks/r2_frozen_bundle/context_s03_d552cb0.md",
+      "meta/tot_benchmarks/raw_logs/README.md",
+      "meta/tot_benchmarks/raw_logs/_TEMPLATE_RUN.md",
+      "meta/tot_benchmarks/runs_index.jsonl",
+      "meta/tot_round3_blind_comparison.md",
+      "meta/tot_round4_blind_comparison.md",
+      "meta/tot_round5_blind_comparison.md",
+      "meta/tot_round6_blind_comparison.md",
+      "meta/tot_round7_blind_comparison.md",
+      "meta/tot_sprint03_blind_comparison.md",
+      "meta/track_scope_revision.md",
+      "meta/withdrawn_claims.md",
+      "research_charter.md",
+      "results/sprint05/prediction_scorecard.json",
+      "results/sprint06/prediction_scorecard_r4.json",
+      "results/sprint07/prediction_scorecard_r5.json",
+      "results/sprint08/prediction_scorecard_r6.json",
+      "scripts/audit_closeout_transfer_and_assets.py",
+      "scripts/log_tot_run.py",
+      "scripts/update_sync_context.py"
+    ]
+  },
+  "file_ledger": [
+    {
+      "path": ".gitattributes",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": ".gitignore",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "DECISION_LOG.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "README.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "SYNC_CONTEXT.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "common/__init__.py",
+      "category": "SHARED",
+      "rationale": "Shared verification schema, predictor hierarchy, or audited one-way EF operator bridge"
+    },
+    {
+      "path": "common/audit_utils.py",
+      "category": "SHARED",
+      "rationale": "Shared verification schema, predictor hierarchy, or audited one-way EF operator bridge"
+    },
+    {
+      "path": "common/discovery_ledger.py",
+      "category": "SHARED",
+      "rationale": "Shared verification schema, predictor hierarchy, or audited one-way EF operator bridge"
+    },
+    {
+      "path": "common/ecr_metrics.py",
+      "category": "SHARED",
+      "rationale": "Shared verification schema, predictor hierarchy, or audited one-way EF operator bridge"
+    },
+    {
+      "path": "common/experiment_schema.py",
+      "category": "SHARED",
+      "rationale": "Shared verification schema, predictor hierarchy, or audited one-way EF operator bridge"
+    },
+    {
+      "path": "discovery/E1_history_precision/sprint03_e1_history_precision.py",
+      "category": "HOLONOMY_ARCHIVE",
+      "rationale": "Archived Track 3 standalone hidden-order asset, LTI null pruning, or TOST closeout"
+    },
+    {
+      "path": "discovery/E1_history_precision/sprint04_x1_equivalence_breaking.py",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "discovery/E1_history_precision/sprint05_y1_moment_matched_rounding.py",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "discovery/E2_noise_recovery/sprint03_e2_stochastic_escape.py",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "discovery/E3_response_depth/sprint03_e3_response_depth.py",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "discovery/E3_response_depth/sprint04_x2_precision_stability_window.py",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "discovery/E3_response_depth/sprint05_y2_control_rank_precision_shelf.py",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "discovery/E3_response_depth/sprint06_z2_predictor_information_limit.py",
+      "category": "SHARED",
+      "rationale": "Shared verification schema, predictor hierarchy, or audited one-way EF operator bridge"
+    },
+    {
+      "path": "discovery/E3_response_depth/sprint06_z3_control_information_memory.py",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "discovery/E3_response_depth/sprint07_w3_parameter_state_history_integration.py",
+      "category": "HOLONOMY_ARCHIVE",
+      "rationale": "Archived Track 3 standalone hidden-order asset, LTI null pruning, or TOST closeout"
+    },
+    {
+      "path": "discovery/E3_response_depth/sprint08_u3_bidirectional_mechanism.py",
+      "category": "SHARED",
+      "rationale": "Shared verification schema, predictor hierarchy, or audited one-way EF operator bridge"
+    },
+    {
+      "path": "discovery/E4_natural_models/sprint04_x3_learned_ssm_transfer.py",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "discovery/E4_natural_models/sprint05_y3_cross_track_adversarial_transfer.py",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "discovery/E4_natural_models/sprint06_z1_selective_state_mobility.py",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "discovery/E4_natural_models/sprint07_w1_causal_restoration.py",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "discovery/E4_natural_models/sprint07_w2_compensation_crossover.py",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "discovery/E4_natural_models/sprint08_u1_write_hold_factorization.py",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "discovery/E4_natural_models/sprint08_u2_isomemory_compensation.py",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "discovery/anomaly_registry.jsonl",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "discovery/discovery_to_review_gate.yaml",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "discovery/prediction_registry.jsonl",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "ensemble/sprint02_frg_litmus.py",
+      "category": "SHARED",
+      "rationale": "Shared verification schema, predictor hierarchy, or audited one-way EF operator bridge"
+    },
+    {
+      "path": "literature/atlas_novelty_matrix.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/asset_migration_map.json",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/exploration_ablation.jsonl",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/final_unified_verdict.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/independent_predictions/tot_round2_gemini_blind.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/independent_predictions/tot_round3_gemini_blind.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/independent_predictions/tot_round4_gemini_blind.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/independent_predictions/tot_round5_gemini_blind.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/independent_predictions/tot_round6_gemini_blind.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/independent_predictions/tot_round7_gemini_blind.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/tot_ablation_log.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/tot_benchmarks/r2_frozen_bundle/arm_a_baseline.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/tot_benchmarks/r2_frozen_bundle/arm_b_standard_tot.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/tot_benchmarks/r2_frozen_bundle/arm_c_6persona_anticonsensus.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/tot_benchmarks/r2_frozen_bundle/arm_d_token_matched_control.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/tot_benchmarks/r2_frozen_bundle/bundle_manifest.json",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/tot_benchmarks/r2_frozen_bundle/context_s03_d552cb0.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/tot_benchmarks/raw_logs/README.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/tot_benchmarks/raw_logs/_TEMPLATE_RUN.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/tot_benchmarks/runs_index.jsonl",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/tot_round3_blind_comparison.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/tot_round4_blind_comparison.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/tot_round5_blind_comparison.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/tot_round6_blind_comparison.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/tot_round7_blind_comparison.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/tot_sprint03_blind_comparison.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/track_scope_revision.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "meta/withdrawn_claims.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "research_charter.md",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "results/closeout/prism_independent_check.json",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/closeout/transfer_and_baseline_audit.json",
+      "category": "SHARED",
+      "rationale": "Shared verification schema, predictor hierarchy, or audited one-way EF operator bridge"
+    },
+    {
+      "path": "results/ensemble/sprint01_summary.json",
+      "category": "SHARED",
+      "rationale": "Shared verification schema, predictor hierarchy, or audited one-way EF operator bridge"
+    },
+    {
+      "path": "results/holonomy/sprint01_holonomy.json",
+      "category": "HOLONOMY_ARCHIVE",
+      "rationale": "Archived Track 3 standalone hidden-order asset, LTI null pruning, or TOST closeout"
+    },
+    {
+      "path": "results/prism/sprint01_prism.json",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint02/ensemble/ensemble_verdict.json",
+      "category": "SHARED",
+      "rationale": "Shared verification schema, predictor hierarchy, or audited one-way EF operator bridge"
+    },
+    {
+      "path": "results/sprint02/ensemble/frg_litmus_dataset.csv",
+      "category": "SHARED",
+      "rationale": "Shared verification schema, predictor hierarchy, or audited one-way EF operator bridge"
+    },
+    {
+      "path": "results/sprint02/ensemble/structural_vs_effective_taxonomy.csv",
+      "category": "SHARED",
+      "rationale": "Shared verification schema, predictor hierarchy, or audited one-way EF operator bridge"
+    },
+    {
+      "path": "results/sprint02/prism/prism_qg_epsilon_sweep.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint02/prism/prism_qg_quantized_phase_transition.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint02/prism/sprint02_prism_qualitative.json",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint02/prism_holonomy/prism_holonomy_seed_grid.csv",
+      "category": "HOLONOMY_ARCHIVE",
+      "rationale": "Archived Track 3 standalone hidden-order asset, LTI null pruning, or TOST closeout"
+    },
+    {
+      "path": "results/sprint02/prism_holonomy/sprint02_prism_holonomy.json",
+      "category": "HOLONOMY_ARCHIVE",
+      "rationale": "Archived Track 3 standalone hidden-order asset, LTI null pruning, or TOST closeout"
+    },
+    {
+      "path": "results/sprint02/vortex_holonomy/sprint02_vortex_holonomy.json",
+      "category": "HOLONOMY_ARCHIVE",
+      "rationale": "Archived Track 3 standalone hidden-order asset, LTI null pruning, or TOST closeout"
+    },
+    {
+      "path": "results/sprint02/vortex_holonomy/vortex_holonomy_hidden_order_phase_map.csv",
+      "category": "HOLONOMY_ARCHIVE",
+      "rationale": "Archived Track 3 standalone hidden-order asset, LTI null pruning, or TOST closeout"
+    },
+    {
+      "path": "results/sprint02/vortex_holonomy/vortex_holonomy_jsr_precision_sweep.csv",
+      "category": "HOLONOMY_ARCHIVE",
+      "rationale": "Archived Track 3 standalone hidden-order asset, LTI null pruning, or TOST closeout"
+    },
+    {
+      "path": "results/sprint03/e1/e1_part1_single_gate_phase_sweep.csv",
+      "category": "HOLONOMY_ARCHIVE",
+      "rationale": "Archived Track 3 standalone hidden-order asset, LTI null pruning, or TOST closeout"
+    },
+    {
+      "path": "results/sprint03/e1/e1_part2_l2_vs_linf_2d_phase_diagram.csv",
+      "category": "HOLONOMY_ARCHIVE",
+      "rationale": "Archived Track 3 standalone hidden-order asset, LTI null pruning, or TOST closeout"
+    },
+    {
+      "path": "results/sprint03/e1/sprint03_e1_history_precision.json",
+      "category": "HOLONOMY_ARCHIVE",
+      "rationale": "Archived Track 3 standalone hidden-order asset, LTI null pruning, or TOST closeout"
+    },
+    {
+      "path": "results/sprint03/e2/e2_part1_stochastic_rounding_harmonic.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint03/e2/e2_part2_stagnation_diagnostic_matrix.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint03/e2/e2_part3_history_noise_direction_reversal.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint03/e2/sprint03_e2_stochastic_escape.json",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint03/e3/e3_part1_symbolic_response_depth.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint03/e3/e3_part2_continuous_ode_visibility.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint03/e3/e3_part2_triple_boundary_quantized.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint03/e3/sprint03_e3_response_depth.json",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint04/x1/sprint04_x1_equivalence_breaking.json",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint04/x1/x1a_dk2_rotational_equivalence_breaking.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint04/x1/x1b_natural_mlp_history_quantization.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint04/x2/sprint04_x2_precision_stability_window.json",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint04/x2/x2a_psfg_phase_grid.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint04/x2/x2b_interventions.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint04/x2/x2c_growth_clock_collapse.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint04/x3/sprint04_x3_learned_ssm_transfer.json",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "results/sprint04/x3/x3a_learned_ssm_2x2_precision.csv",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "results/sprint04/x3/x3b_orthogonal_rotation_breaking.csv",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "results/sprint04/x3/x3c_vortex_ecr_switching.csv",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "results/sprint05/prediction_scorecard.json",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "results/sprint05/y1/sprint05_y1_moment_matched_rounding.json",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint05/y1/y1a_fixed_norm_causal_5way.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint05/y1/y1a_signed_nonconvex_falsification.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint05/y1/y1b_moment_matched_counterexample.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint05/y2/sprint05_y2_control_rank_precision_shelf.json",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint05/y2/y2a_pi_depth_collapse.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint05/y2/y2a_pure_bf16_depth_sweep.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint05/y2/y2b_control_hierarchy_c0_c6.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint05/y2/y2c_deep_natural_mlp_bf16_int8.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint05/y3/sprint05_y3_cross_track_adversarial_transfer.json",
+      "category": "SHARED",
+      "rationale": "Shared verification schema, predictor hierarchy, or audited one-way EF operator bridge"
+    },
+    {
+      "path": "results/sprint05/y3/y3a_spinquant_rotation_crossover.csv",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "results/sprint05/y3/y3b_vortex_to_prism_gramian_runs.csv",
+      "category": "SHARED",
+      "rationale": "Shared verification schema, predictor hierarchy, or audited one-way EF operator bridge"
+    },
+    {
+      "path": "results/sprint05/y3/y3c_vortex_moment_matched_noise.csv",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "results/sprint05/y3/y3c_vortex_noise_order_holonomy.csv",
+      "category": "HOLONOMY_ARCHIVE",
+      "rationale": "Archived Track 3 standalone hidden-order asset, LTI null pruning, or TOST closeout"
+    },
+    {
+      "path": "results/sprint06/prediction_scorecard_r4.json",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "results/sprint06/z1/sprint06_z1_selective_state_mobility.json",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "results/sprint06/z1/z1_mobility_retention_frontier_sweep.csv",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "results/sprint06/z1/z1_same_system_conflict_all_runs.csv",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "results/sprint06/z2/sprint06_z2_predictor_information_limit.json",
+      "category": "SHARED",
+      "rationale": "Shared verification schema, predictor hierarchy, or audited one-way EF operator bridge"
+    },
+    {
+      "path": "results/sprint06/z2/z2a_chi_active_counterexamples.csv",
+      "category": "SHARED",
+      "rationale": "Shared verification schema, predictor hierarchy, or audited one-way EF operator bridge"
+    },
+    {
+      "path": "results/sprint06/z2/z2b_mlp_within_condition_runs.csv",
+      "category": "SHARED",
+      "rationale": "Shared verification schema, predictor hierarchy, or audited one-way EF operator bridge"
+    },
+    {
+      "path": "results/sprint06/z2/z2c_linear_vs_nonnormal_noise_order.csv",
+      "category": "HOLONOMY_ARCHIVE",
+      "rationale": "Archived Track 3 standalone hidden-order asset, LTI null pruning, or TOST closeout"
+    },
+    {
+      "path": "results/sprint06/z3/sprint06_z3_control_information_memory.json",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint06/z3/z3b_pure_bf16_memory_bit_hierarchy.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint06/z3/z3c_1bit_hidden_history_policies.csv",
+      "category": "HOLONOMY_ARCHIVE",
+      "rationale": "Archived Track 3 standalone hidden-order asset, LTI null pruning, or TOST closeout"
+    },
+    {
+      "path": "results/sprint07/prediction_scorecard_r5.json",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "results/sprint07/w1/sprint07_w1_causal_restoration.json",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "results/sprint07/w1/w1a_model_margin_and_jacobian_intervention.csv",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "results/sprint07/w1/w1a_perturbation_contraction_sweep.csv",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "results/sprint07/w1/w1b_ssm_sr_variance_growth.csv",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "results/sprint07/w2/sprint07_w2_compensation_crossover.json",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "results/sprint07/w2/w2a_minimal_compensation_crossover_phase_diagram.csv",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "results/sprint07/w2/w2b_3arch_d16_discrete_vs_continuous_crossover.csv",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "results/sprint07/w3/sprint07_w3_parameter_state_history_integration.json",
+      "category": "HOLONOMY_ARCHIVE",
+      "rationale": "Archived Track 3 standalone hidden-order asset, LTI null pruning, or TOST closeout"
+    },
+    {
+      "path": "results/sprint07/w3/w3a_3track_rank2_adapter_2x2x2_factorial.csv",
+      "category": "HOLONOMY_ARCHIVE",
+      "rationale": "Archived Track 3 standalone hidden-order asset, LTI null pruning, or TOST closeout"
+    },
+    {
+      "path": "results/sprint07/w3/w3b_7way_1bit_history_ablation.csv",
+      "category": "HOLONOMY_ARCHIVE",
+      "rationale": "Archived Track 3 standalone hidden-order asset, LTI null pruning, or TOST closeout"
+    },
+    {
+      "path": "results/sprint07/w3/w3c_5x2_optimizer_bf16_vs_fp64_factorial.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint08/prediction_scorecard_r6.json",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "results/sprint08/u1/sprint08_u1_write_hold_factorization.json",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "results/sprint08/u1/u1a_write_hold_4x4_temporal_ef_factorization.csv",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "results/sprint08/u1/u1b_gru_3control_shock_restoration.csv",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "results/sprint08/u2/sprint08_u2_isomemory_compensation.json",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "results/sprint08/u2/u2a_isomemory_phase_diagram.csv",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "results/sprint08/u3/sprint08_u3_bidirectional_mechanism.json",
+      "category": "SHARED",
+      "rationale": "Shared verification schema, predictor hierarchy, or audited one-way EF operator bridge"
+    },
+    {
+      "path": "results/sprint08/u3/u3a_bidirectional_ef_operator_transfer.csv",
+      "category": "SHARED",
+      "rationale": "Shared verification schema, predictor hierarchy, or audited one-way EF operator bridge"
+    },
+    {
+      "path": "results/sprint08/u3/u3b_48pair_bf16_fp64_confirmation.csv",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "results/sprint08/u3/u3c_holonomy_tost_closeout.csv",
+      "category": "HOLONOMY_ARCHIVE",
+      "rationale": "Archived Track 3 standalone hidden-order asset, LTI null pruning, or TOST closeout"
+    },
+    {
+      "path": "results/vortex/sprint01_vortex.json",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "scripts/audit_closeout_transfer_and_assets.py",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "scripts/log_tot_run.py",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "scripts/update_sync_context.py",
+      "category": "META",
+      "rationale": "Governance, ToT blind benchmark, pre-registration ledger, or closeout orchestration"
+    },
+    {
+      "path": "tracks/holonomy/sprint01_holonomy_hidden_order.py",
+      "category": "HOLONOMY_ARCHIVE",
+      "rationale": "Archived Track 3 standalone hidden-order asset, LTI null pruning, or TOST closeout"
+    },
+    {
+      "path": "tracks/holonomy/sprint02_prism_holonomy.py",
+      "category": "HOLONOMY_ARCHIVE",
+      "rationale": "Archived Track 3 standalone hidden-order asset, LTI null pruning, or TOST closeout"
+    },
+    {
+      "path": "tracks/prism/sprint01_prism_exact_response.py",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "tracks/prism/sprint02_prism_qualitative.py",
+      "category": "PRISM",
+      "rationale": "Study A (PRISM_INDEPENDENT): Low-precision optimization geometry, PSFG impossibility, & SR dynamics"
+    },
+    {
+      "path": "tracks/vortex/sprint01_vortex_memory_noise.py",
+      "category": "VORTEX",
+      "rationale": "Study B (VORTEX_INDEPENDENT): Quantized state-space & gated recurrent memory compensation"
+    },
+    {
+      "path": "tracks/vortex/sprint02_vortex_holonomy.py",
+      "category": "HOLONOMY_ARCHIVE",
+      "rationale": "Archived Track 3 standalone hidden-order asset, LTI null pruning, or TOST closeout"
+    }
+  ]
+}
