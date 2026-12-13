@@ -395,6 +395,36 @@ def seed_initial_round2_runs(manifest: dict[str, Any]) -> None:
             }
         )
 
+    gem_r7_path = REPO_ROOT / "meta" / "independent_predictions" / "tot_round7_gemini_blind.md"
+    if gem_r7_path.exists():
+        gr7_txt = gem_r7_path.read_text(encoding="utf-8")
+        seed_records.append(
+            {
+                "run_id": "R7-GEMINI-ARMC-T01",
+                "timestamp_utc": "2026-12-13T11:02:00+00:00",
+                "platform": "Gemini",
+                "model_label": "Gemini (Round 7 Blind Pre-Committed on Sprint 08 d8da982 — case_B Unanimous Split)",
+                "arm_id": "arm_c",
+                "trial_num": 1,
+                "bundle_prompt_file": "arm_c_6persona_anticonsensus.md",
+                "bundle_sha256": arm_c_sha,
+                "log_rel_path": "meta/independent_predictions/tot_round7_gemini_blind.md",
+                "log_sha256": sha256_file(gem_r7_path),
+                "char_count": len(gr7_txt),
+                "approx_tokens": max(1, round(len(gr7_txt) / 4)),
+                "gate_score_total": 68,
+                "gate_axes": [11, 14, 16, 19, 8],
+                "captured_rubric_keys": [
+                    "UNANIMOUS_CASE_B_SPLIT_INTO_INDEPENDENT_STUDIES",
+                    "VORTEX_U1A_3P80X_WRITE_HOLD_AND_U2_60X_ISOMEMORY_WIN",
+                    "HONEST_U1B_STATE_SHOCK_AND_U3B_48PAIR_CI_ZERO_CROSSING",
+                    "U3A_ONE_WAY_TRANSFER_ASYMMETRY_1P000_VS_0P667",
+                    "THREE_INDEPENDENT_ASSET_PACKAGES_VORTEX_PRISM_METATOT",
+                ],
+                "notes": "Pre-committed on GitHub main (provisional 68/100 LOCKED [-3 vs 71], unanimous 6/6 recommendation for case_B_SPLIT_INTO_INDEPENDENT_STUDIES) prior to receiving ChatGPT Round 7 blind output.",
+            }
+        )
+
     upsert_runs_index(seed_records)
 
 

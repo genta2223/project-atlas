@@ -318,6 +318,7 @@ def render_sync_context_markdown(
     scorecard_r6: dict[str, Any],
     anomalies: list[dict[str, Any]],
     predictions: list[dict[str, Any]],
+    tot_runs: list[dict[str, Any]],
     ast_audit: dict[str, Any],
     tracked_count: int,
 ) -> str:
@@ -352,11 +353,12 @@ def render_sync_context_markdown(
 
 ---
 
-## 1. Two-Axis Unifying Core (`PRISM × VORTEX`) & ToT Round 6 Reconciliation
+## 1. Two-Axis Unifying Core (`PRISM × VORTEX`) & ToT Round 6–7 Blind Governance
 - **Predecessor**: `genta2223/project-janus` frozen at `v1.0.0-preprint` (`e5ce53f`, `51/51` SHA-256 PASS). Never touch `project-janus`.
 - **Two-Axis Core**: Finite-precision systems separate **Write-Deficit** (sub-grid intentional update erasure, rescued by residual `Error Feedback` / persistent optimizer moments via $s_{{k+1}} = J_k s_k + (I - J_k) r_k$) from **Retention-Corruption** (hold-phase disturbance drift, where `0`-bit nonlinear / normal contraction $|\\lambda|<1$ rejects off-manifold noise while tangent EF bounds internal oblique rounding to $|p^\\top d_t| \\le \\frac{{\\Delta}}{{2}}\\|p\\|_1$).
-- **ToT Round 6 Blind Reconciliation (`meta/tot_round6_blind_comparison.md`)**: Gemini pre-committed (`edf25bc`: **`79/100`** `[13,16,18,19,13]`) vs ChatGPT blind (**`71/100`** `[9,15,17,19,11]`) — **Axis 4 exact `19/20` match**, unanimous Axis-5 deduction after `W3-A` falsification (`|I_PVH|=0.0014`), official **`71/100 LOCKED`** (`-4` pts vs `75`; bottlenecks: Axis 1 `9`, Axis 5 `11`).
-- **Audit Status**: CPU multi-core (`ProcessPoolExecutor`), **`AST assert == {ast_audit['total_asserts']}`** across `{ast_audit['files_checked']}` `.py` files (`PASS`), SHA-256 manifests (`audit/sha256_manifest.txt`, `sprint02..08`) **`{tracked_count}/{tracked_count}` (100% PASS)**, `{len(predictions)}` pre-registered predictions (`10` R6 scored in `results/sprint08/prediction_scorecard_r6.json`), `{len(anomalies)}` anomalies, `10` ToT runs (`runs_index.jsonl`), `12` prior-art clusters (`literature/atlas_novelty_matrix.md`), `0` `.tex`/`.pdf` files.
+- **ToT Round 6 Official Gate (`meta/tot_round6_blind_comparison.md`)**: Gemini pre-committed (`edf25bc`: **`79/100`** `[13,16,18,19,13]`) vs ChatGPT blind (**`71/100`** `[9,15,17,19,11]`) — **Axis 4 exact `19/20` match**, official **`71/100 LOCKED`** (`discovery/discovery_to_review_gate.yaml` untouched pending Round 7 reconciliation).
+- **ToT Round 7 Gemini Blind Pre-Commitment (`meta/independent_predictions/tot_round7_gemini_blind.md`)**: Re-scored unified program at **`68/100 LOCKED`** (`-3` vs `71`: `[11, 14, 16, 19, 8]`) with **unanimous `6/6` recommendation for `{scorecard_r6['post_sprint08_decision_tree_indication']}`** into 3 independent asset packages (`VORTEX`, `PRISM`, `Meta-ToT`); ChatGPT Round 7 blind response **`PENDING`**.
+- **Audit Status**: CPU multi-core (`ProcessPoolExecutor`), **`AST assert == {ast_audit['total_asserts']}`** across `{ast_audit['files_checked']}` `.py` files (`PASS`), SHA-256 manifests (`audit/sha256_manifest.txt`, `sprint02..08`) **`{tracked_count}/{tracked_count}` (100% PASS)**, `{len(predictions)}` pre-registered predictions (`10` R6 scored in `results/sprint08/prediction_scorecard_r6.json`), `{len(anomalies)}` anomalies, `{len(tot_runs)}` ToT runs (`runs_index.jsonl`), `12` prior-art clusters (`literature/atlas_novelty_matrix.md`), `0` `.tex`/`.pdf` files.
 
 ---
 
@@ -392,8 +394,8 @@ def render_sync_context_markdown(
 
 ---
 
-## 4. Next Steps (ToT Round 7 Blind Evaluation Under `meta/track_scope_revision.md` — Official Gate `71/100 LOCKED`)
-1. Run independent **6-Persona ToT Round 7** on Sprint 08 (`U1`–`U3` + `R6-P01..P10` scorecard) to adjudicate `{scorecard_r6['post_sprint08_decision_tree_indication']}` and re-score the purified `PRISM × VORTEX` program.
+## 4. Next Steps (ToT Round 7 Blind Reconciliation Under `meta/track_scope_revision.md` — Official Gate `71/100 LOCKED`)
+1. Receive ChatGPT's independent **6-Persona ToT Round 7** blind response and reconcile against Gemini's pre-committed `TOT-R7-S08` record (`68/100 LOCKED`, unanimous `6/6` `{scorecard_r6['post_sprint08_decision_tree_indication']}` into `VORTEX`, `PRISM`, and `Meta-ToT` independent asset packages).
 """
     lines = len(content.splitlines())
     if lines > 200:
@@ -427,6 +429,7 @@ def main() -> int:
 
     anomalies = load_jsonl(REPO_ROOT / "discovery" / "anomaly_registry.jsonl")
     predictions = load_jsonl(REPO_ROOT / "discovery" / "prediction_registry.jsonl")
+    tot_runs = load_jsonl(REPO_ROOT / "meta" / "tot_benchmarks" / "runs_index.jsonl")
 
     scorecard_r6 = build_sprint08_r6_scorecard(s08, predictions)
     scorecard_path = REPO_ROOT / "results" / "sprint08" / "prediction_scorecard_r6.json"
@@ -448,6 +451,7 @@ def main() -> int:
         scorecard_r6,
         anomalies,
         predictions,
+        tot_runs,
         ast_audit,
         prelim["total_entries"],
     )

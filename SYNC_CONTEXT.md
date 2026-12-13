@@ -4,15 +4,16 @@
 > **Canonical SSOT**: `https://github.com/genta2223/project-atlas` (`main`) + Mirrored to `G:\マイドライブ\project-atlas`
 > **Current Mode**: **PURE DISCOVERY PHASE** — Paper/Preprint/Review Mode **STRICTLY FROZEN** (`Discovery-to-Review Gate: 71/100 LOCKED` [`-4` pts honest Round 6 correction, range `71–79`]; unlock requires $\ge 85/100$, $\ge 15/20$ all active axes, 0 fatal disqualifiers, 2 consecutive passes).
 > **Active Scope (`meta/track_scope_revision.md`)**: **`PRISM (ACTIVE) × VORTEX (ACTIVE_PRIMARY)` Two-Axis Core** | **`HOLONOMY (ARCHIVED_FROZEN)`** (`10` withdrawn claims & `10` preserved assets in `meta/withdrawn_claims.md`).
-> **Last Automated Sync (UTC)**: `2026-12-12T12:03:03+00:00`
+> **Last Automated Sync (UTC)**: `2026-12-13T11:07:13+00:00`
 
 ---
 
-## 1. Two-Axis Unifying Core (`PRISM × VORTEX`) & ToT Round 6 Reconciliation
+## 1. Two-Axis Unifying Core (`PRISM × VORTEX`) & ToT Round 6–7 Blind Governance
 - **Predecessor**: `genta2223/project-janus` frozen at `v1.0.0-preprint` (`e5ce53f`, `51/51` SHA-256 PASS). Never touch `project-janus`.
 - **Two-Axis Core**: Finite-precision systems separate **Write-Deficit** (sub-grid intentional update erasure, rescued by residual `Error Feedback` / persistent optimizer moments via $s_{k+1} = J_k s_k + (I - J_k) r_k$) from **Retention-Corruption** (hold-phase disturbance drift, where `0`-bit nonlinear / normal contraction $|\lambda|<1$ rejects off-manifold noise while tangent EF bounds internal oblique rounding to $|p^\top d_t| \le \frac{\Delta}{2}\|p\|_1$).
-- **ToT Round 6 Blind Reconciliation (`meta/tot_round6_blind_comparison.md`)**: Gemini pre-committed (`edf25bc`: **`79/100`** `[13,16,18,19,13]`) vs ChatGPT blind (**`71/100`** `[9,15,17,19,11]`) — **Axis 4 exact `19/20` match**, unanimous Axis-5 deduction after `W3-A` falsification (`|I_PVH|=0.0014`), official **`71/100 LOCKED`** (`-4` pts vs `75`; bottlenecks: Axis 1 `9`, Axis 5 `11`).
-- **Audit Status**: CPU multi-core (`ProcessPoolExecutor`), **`AST assert == 0`** across `32` `.py` files (`PASS`), SHA-256 manifests (`audit/sha256_manifest.txt`, `sprint02..08`) **`150/150` (100% PASS)**, `59` pre-registered predictions (`10` R6 scored in `results/sprint08/prediction_scorecard_r6.json`), `29` anomalies, `10` ToT runs (`runs_index.jsonl`), `12` prior-art clusters (`literature/atlas_novelty_matrix.md`), `0` `.tex`/`.pdf` files.
+- **ToT Round 6 Official Gate (`meta/tot_round6_blind_comparison.md`)**: Gemini pre-committed (`edf25bc`: **`79/100`** `[13,16,18,19,13]`) vs ChatGPT blind (**`71/100`** `[9,15,17,19,11]`) — **Axis 4 exact `19/20` match**, official **`71/100 LOCKED`** (`discovery/discovery_to_review_gate.yaml` untouched pending Round 7 reconciliation).
+- **ToT Round 7 Gemini Blind Pre-Commitment (`meta/independent_predictions/tot_round7_gemini_blind.md`)**: Re-scored unified program at **`68/100 LOCKED`** (`-3` vs `71`: `[11, 14, 16, 19, 8]`) with **unanimous `6/6` recommendation for `case_B_SPLIT_INTO_INDEPENDENT_STUDIES`** into 3 independent asset packages (`VORTEX`, `PRISM`, `Meta-ToT`); ChatGPT Round 7 blind response **`PENDING`**.
+- **Audit Status**: CPU multi-core (`ProcessPoolExecutor`), **`AST assert == 0`** across `32` `.py` files (`PASS`), SHA-256 manifests (`audit/sha256_manifest.txt`, `sprint02..08`) **`151/151` (100% PASS)**, `59` pre-registered predictions (`10` R6 scored in `results/sprint08/prediction_scorecard_r6.json`), `29` anomalies, `11` ToT runs (`runs_index.jsonl`), `12` prior-art clusters (`literature/atlas_novelty_matrix.md`), `0` `.tex`/`.pdf` files.
 
 ---
 
@@ -50,5 +51,5 @@
 
 ---
 
-## 4. Next Steps (ToT Round 7 Blind Evaluation Under `meta/track_scope_revision.md` — Official Gate `71/100 LOCKED`)
-1. Run independent **6-Persona ToT Round 7** on Sprint 08 (`U1`–`U3` + `R6-P01..P10` scorecard) to adjudicate `case_B_SPLIT_INTO_INDEPENDENT_STUDIES` and re-score the purified `PRISM × VORTEX` program.
+## 4. Next Steps (ToT Round 7 Blind Reconciliation Under `meta/track_scope_revision.md` — Official Gate `71/100 LOCKED`)
+1. Receive ChatGPT's independent **6-Persona ToT Round 7** blind response and reconcile against Gemini's pre-committed `TOT-R7-S08` record (`68/100 LOCKED`, unanimous `6/6` `case_B_SPLIT_INTO_INDEPENDENT_STUDIES` into `VORTEX`, `PRISM`, and `Meta-ToT` independent asset packages).
